@@ -56,8 +56,8 @@ function createEngine() {
   }
   // Original seed vocabulary: indicative difficulty, not certified CEFR labels.
   const vocab = [
-    ["A2","purchase obtain retain require establish modify resolve demonstrate sufficient identify ensure utilize"],
-    ["B2","facilitate subsequent prior approximately indicate implement determine consequence redundant relevant substantial arbitrary prerequisite"],
+    ["B1","purchase obtain retain require establish modify resolve demonstrate sufficient identify ensure"],
+    ["B2","utilize facilitate subsequent prior approximately indicate implement determine consequence redundant relevant substantial arbitrary prerequisite"],
     ["C1","instantiate exacerbate ascertain elucidate delineate notwithstanding promulgate ameliorate ubiquitous conflate mitigate paradigm"],
     ["C2","incommensurable obfuscatory epistemological ontological hermeneutic"],
   ];
@@ -116,7 +116,7 @@ function createEngine() {
   function validate(text,input={}){
     const t=limitText(text), p=profile(input), s=prose(t), lower=s.toLowerCase(), sentences=spans(s), issues=[];
     const kl=levels.indexOf(p.effectiveKnowledgeLevel), ll=languages.indexOf(p.languageLevel);
-    const push=(r,start,end,extra)=>{if(issues.length<200&&end>start)issues.push(issue(r,t,start,end,extra))};
+    const push=(r,start,end,extra)=>{if(issues.length<200&&end>start)issues.push(issue(r,t,start,Math.min(end,start+500),end-start>500?{...extra,spanEnd:end}:extra))};
     const threshold=[12,16,24,30,38,48][ll];
     const terms=new Map(Object.entries(glossary).filter(([k,v])=>v>kl&&!p.knownConcepts.includes(k)));
     for(const k of p.unknownConcepts)terms.set(k,5);
@@ -150,22 +150,22 @@ function createEngine() {
         }
       }
     }
-    const expanded=new Set();
+    const expanded=new Map();
     for(const m of s.matchAll(/\b([A-Za-z][A-Za-z-]*(?:\s+[A-Za-z][A-Za-z-]*){1,9})\s*\(([A-Z][A-Z0-9]{1,9})\)/g)){
       const words=m[1].trim().split(/\s+/), ac=m[2];
-      if(words.length>=ac.length&&words.slice(-ac.length).map(x=>x[0].toUpperCase()).join("")===ac)expanded.add(ac);
+      if(words.length>=ac.length&&words.slice(-ac.length).map(x=>x[0].toUpperCase()).join("")===ac)if(!expanded.has(ac))expanded.set(ac,m.index+m[0].lastIndexOf(ac));
     }
     const seenA=new Set();
     for(const m of s.matchAll(/\b[A-Z][A-Z0-9]{1,9}\b/g)){
       const ac=m[0], term=norm(ac);
-      if(seenA.has(ac)||acronymsIgnore.has(ac)||p.knownConcepts.includes(term)||expanded.has(ac)||kl>=3&&!p.unknownConcepts.includes(term))continue;
+      if(seenA.has(ac)||acronymsIgnore.has(ac)||p.knownConcepts.includes(term)||(expanded.has(ac)&&expanded.get(ac)<=m.index)||kl>=3&&!p.unknownConcepts.includes(term))continue;
       seenA.add(ac);
       if(entries.some(e=>e.m.index===m.index))continue;
-      push("undefined-acronym",m.index,m.index+ac.length);
+      push("undefined-acronym",m.index,m.index+ac.length,expanded.has(ac)?{expansionStart:expanded.get(ac)}:{});
     }
     const seenWords=new Set();
     for(const m of s.matchAll(wordRE)){
-      const w=m[0].toLowerCase(), rank=vocabulary.get(w);
+      const w=m[0].toLowerCase(), rank=vocabulary.get(w)||vocabulary.get(w.replace(/s$/,""))||vocabulary.get(w.replace(/(?:ed|ing)$/,""))||vocabulary.get(w.replace(/(?:ed|ing)$/,"e"));
       if(rank&&languages.indexOf(rank)>ll&&!seenWords.has(w)&&!p.knownConcepts.includes(w)){
         seenWords.add(w);push("difficult-vocabulary",m.index,m.index+m[0].length,{indicativeLevel:rank});
       }

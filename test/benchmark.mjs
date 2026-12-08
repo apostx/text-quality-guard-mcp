@@ -24,7 +24,9 @@ function runCases(api) {
  ["unknown outside glossary","The flow uses a flurbex to stabilize outputs.",{},["undefined-term"]], // deliberately unhandled
  ["implicit missing mechanism","The service makes the data correct by applying the correct procedure.",{},["semantic-abstraction"]], // deliberately unhandled
  ["clean expert","The quorum tolerates one failure.",{knowledgeLevel:"expert"},[]],
- ["decimal","The value is 3.14. It is stored as a number.",{},[]]
+ ["decimal","The value is 3.14. It is stored as a number.",{},[]],
+ ["late acronym","Use the BCP. A Business Continuity Plan (BCP) keeps a company working.",{},["undefined-acronym"]],
+ ["inflected vocabulary","This facilitates the work.",{knowledgeLevel:"expert",languageLevel:"B1"},["difficult-vocabulary"]]
  ];
  const rows=cases.map(([name,t,p,expected])=>{
    const r=api.validate(t,p);const found=[...new Set(r.issues.map(x=>x.rule))];

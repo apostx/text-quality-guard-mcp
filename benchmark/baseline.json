@@ -1,8 +1,8 @@
 {
-  "cases": 24,
-  "ruleCategoryPrecision": 0.9285714285714286,
-  "ruleCategoryRecall": 0.8666666666666667,
-  "tp": 13,
+  "cases": 26,
+  "ruleCategoryPrecision": 0.9375,
+  "ruleCategoryRecall": 0.8823529411764706,
+  "tp": 15,
   "fp": 1,
   "fn": 2,
   "checks": [
@@ -280,6 +280,28 @@
       "name": "decimal",
       "expected": [],
       "found": [],
+      "missing": [],
+      "unexpected": []
+    },
+    {
+      "name": "late acronym",
+      "expected": [
+        "undefined-acronym"
+      ],
+      "found": [
+        "undefined-acronym"
+      ],
+      "missing": [],
+      "unexpected": []
+    },
+    {
+      "name": "inflected vocabulary",
+      "expected": [
+        "difficult-vocabulary"
+      ],
+      "found": [
+        "difficult-vocabulary"
+      ],
       "missing": [],
       "unexpected": []
     }
