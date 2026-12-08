@@ -35,6 +35,7 @@ What this validator cannot do, or does only approximately. Read the results with
 
 - The 40 benchmark cases were written by the same author as the validator, and the development half was used for tuning. The held-out test results are more honest but still likely optimistic. The annotations mark only clear-cut problems.
 - Groups other than terminology have few cases, so their recall numbers are rough.
+- Gaps found by comparing with another implementation (no `unknownConcepts`, no check for a text that starts with "This …", inflected forms missing from the plain-language list, and others) are listed in [the comparison](../benchmark/results/2026-12-08-comparison/README.md#what-each-could-take-from-the-other).
 
 ## Security
 

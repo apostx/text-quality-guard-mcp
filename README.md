@@ -179,11 +179,13 @@ Results on the held-out test cases (details in [docs/BENCHMARK-RESULTS.md](docs/
 | --- | --- | --- |
 | Verdict accuracy | 0.80 | 1.00 |
 | Expected issues found (strict / any group) | 0.48 / 0.56 | 0.85 / 0.91 |
-| Must-not-flag violations | 4 / 40 | 5 / 40 (all low severity) |
+| Must-not-flag violations | 4 / 40 | 5 / 40 (none changed a verdict) |
 | Medium/high findings on clean texts, per text | 0.13 | 0.13 |
 | Mean time per text | 6 ms | 6.9 s |
 
 The cases were written by the same author as the validator, so these numbers show that the approach works, not how it performs on your texts. Adding your own cases is the best way to find out.
+
+A comparison with the implementation on the `implementation-gpt` branch, on these cases and on that implementation's own examples, is in [benchmark/results/2026-12-08-comparison/README.md](benchmark/results/2026-12-08-comparison/README.md).
 
 ## Limitations
 
@@ -216,7 +218,7 @@ npm run benchmark:direct -- --split dev --verbose
 | `src/lexicon/`, `data/` | Word frequencies and word lists |
 | `src/guidelines.ts` | Writing guidelines per reader |
 | `benchmark/` | Implementation-neutral benchmark: cases, scoring, runner, adapters (also kept on its own branch) |
-| `tools/` | In-process benchmark runner for development |
+| `tools/` | In-process benchmark runner for development; a minimal Ollama-compatible endpoint that serves the local model, for benchmarking implementations that expect Ollama |
 | `test/` | Unit, server and security tests |
 | `scripts/` | Generators for the word list and the benchmark cases |
 

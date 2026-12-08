@@ -25,7 +25,7 @@ Recall by group on the test cases with the model: terminology 31/37, language 7/
 On the test cases with the model:
 
 - **Missed terms (6).** Terms that the model did not list and that are not rare enough for the rules: "one-way function", "code verifier", "transaction", "slope of the tangent line", and the figurative phrase "won the race". Common words with a special meaning in a field are the hardest case.
-- **Must-not-flag violations (5).** All five are low-severity findings that did not change a verdict: everyday-tech words rated as uncommon by word frequency ("browser"), a borderline field term for an expert ("concurrency"), "terminate" as a formal word where it is a technical term ("terminate TLS"), and "Central banks" as a low-confidence term.
+- **Must-not-flag violations (5).** None changed a verdict. Four are low-severity findings: everyday-tech words rated as uncommon by word frequency ("browser"), a borderline field term for an expert ("concurrency"), "terminate" as a formal word where it is a technical term ("terminate TLS"), and "Central banks" as a low-confidence term. The fifth is a correct medium-severity finding on a short sentence with a reasoning gap that contains a word that must not be flagged ("unemployment"); the benchmark counts it because the sentence is short.
 
 On the development cases the misses are similar: "three-way handshake", "cluster", "static keys", and legal phrases made of common words ("survives termination", "liability is capped").
 
