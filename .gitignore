@@ -1,0 +1,5 @@
+private-cases.json
+private-results/
+local-models/
+.env
+*.log

@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {score} from './metrics.mjs';
+const cases=[{"id":"fixture-1","group":"example","expected":["X"]},{"id":"fixture-2","group":"example","expected":[]},{"id":"fixture-3","group":"example","expected":["Y"]},{"id":"fixture-4","group":"other","expected":["Z"],"ignore":["N"]}];
+const results=[{"id":"fixture-1","status":"completed","labels":["X","X","EXTRA"]},{"id":"fixture-2","status":"timeout","labels":[]},{"id":"fixture-4","status":"completed","labels":["Z","N"]}];
+const r=score(cases,results);
+assert.equal(r.total.tp,2);
+assert.equal(r.total.fp,1);
+assert.equal(r.total.fn,1);
+assert.equal(r.total.completed,2);
+assert.equal(r.total.exact,1);
+assert.equal(r.total.missing,1);
+assert.equal(r.total.timeout,1);
+assert.equal(r.total.f1,2/3);
+assert.equal(r.total.coverage,0.5);
+assert.equal(score([{id:'clean',group:'g',expected:[]}],[]).total.exact,0);
+assert.equal(score([],[]).total.precision,null);
+for(const invalid of [[...results,results[0]],[{id:'unknown',status:'completed',labels:[]}],[{id:'fixture-1',status:'timeout',labels:['X']}]])assert.throws(()=>score(cases,invalid));
+console.log('Scorer self-tests passed');
