@@ -1,0 +1,646 @@
+{
+  "name": "text-quality-guard (MCP, rules only)",
+  "split": "implementation-gpt",
+  "date": "2026-12-08T23:40:32.946Z",
+  "summary": {
+    "cases": 26,
+    "errors": 0,
+    "verdictAccuracy": 0.538,
+    "verdictAccuracyNeedsRevision": 0.2,
+    "verdictAccuracyPass": 1,
+    "pairsBothCorrect": "0/1",
+    "recallStrict": 0.286,
+    "recallLenient": 0.571,
+    "recallByGroup": {
+      "clarity": "1/3",
+      "density": "0/1",
+      "language": "2/3",
+      "terminology": "3/14"
+    },
+    "mustNotFlagViolations": "3/15",
+    "cleanCaseAlarmsPerCase": 0.091,
+    "findingsPerCase": 0.962,
+    "unlocatedFindings": 0,
+    "meanDurationMs": 4,
+    "p95DurationMs": 5
+  },
+  "scores": [
+    {
+      "id": "gpt-01-unknown-terms",
+      "split": "external",
+      "expectedVerdict": "needs_revision",
+      "verdict": "pass",
+      "verdictCorrect": false,
+      "expectedIssues": 2,
+      "matchedStrict": 0,
+      "matchedLenient": 1,
+      "missed": [
+        {
+          "anchor": "eventual consistency",
+          "groups": [
+            "terminology"
+          ]
+        }
+      ],
+      "byGroup": {
+        "terminology": {
+          "expected": 2,
+          "matched": 0
+        }
+      },
+      "mustNotFlag": 0,
+      "falseFlags": [],
+      "findings": 2,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 69
+    },
+    {
+      "id": "gpt-02-definition-before-use",
+      "split": "external",
+      "expectedVerdict": "pass",
+      "verdict": "pass",
+      "verdictCorrect": true,
+      "expectedIssues": 0,
+      "matchedStrict": 0,
+      "matchedLenient": 0,
+      "missed": [],
+      "byGroup": {},
+      "mustNotFlag": 1,
+      "falseFlags": [],
+      "findings": 1,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 5
+    },
+    {
+      "id": "gpt-03-definition-after-use",
+      "split": "external",
+      "expectedVerdict": "needs_revision",
+      "verdict": "pass",
+      "verdictCorrect": false,
+      "expectedIssues": 1,
+      "matchedStrict": 0,
+      "matchedLenient": 0,
+      "missed": [
+        {
+          "anchor": "cache",
+          "groups": [
+            "terminology"
+          ]
+        }
+      ],
+      "byGroup": {
+        "terminology": {
+          "expected": 1,
+          "matched": 0
+        }
+      },
+      "mustNotFlag": 0,
+      "falseFlags": [],
+      "findings": 1,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 3
+    },
+    {
+      "id": "gpt-04-expert",
+      "split": "external",
+      "expectedVerdict": "pass",
+      "verdict": "pass",
+      "verdictCorrect": true,
+      "expectedIssues": 0,
+      "matchedStrict": 0,
+      "matchedLenient": 0,
+      "missed": [],
+      "byGroup": {},
+      "mustNotFlag": 3,
+      "falseFlags": [
+        "quorum",
+        "replication"
+      ],
+      "findings": 3,
+      "unlocated": 0,
+      "cleanCaseAlarms": 1,
+      "durationMs": 2
+    },
+    {
+      "id": "gpt-05-known",
+      "split": "external",
+      "expectedVerdict": "pass",
+      "verdict": "pass",
+      "verdictCorrect": true,
+      "expectedIssues": 0,
+      "matchedStrict": 0,
+      "matchedLenient": 0,
+      "missed": [],
+      "byGroup": {},
+      "mustNotFlag": 2,
+      "falseFlags": [],
+      "findings": 0,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 2
+    },
+    {
+      "id": "gpt-06-explicit-unknown",
+      "split": "external",
+      "expectedVerdict": "needs_revision",
+      "verdict": "pass",
+      "verdictCorrect": false,
+      "expectedIssues": 1,
+      "matchedStrict": 0,
+      "matchedLenient": 1,
+      "missed": [],
+      "byGroup": {
+        "terminology": {
+          "expected": 1,
+          "matched": 0
+        }
+      },
+      "mustNotFlag": 0,
+      "falseFlags": [],
+      "findings": 1,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 1
+    },
+    {
+      "id": "gpt-07-topic-override",
+      "split": "external",
+      "expectedVerdict": "pass",
+      "verdict": "pass",
+      "verdictCorrect": true,
+      "expectedIssues": 0,
+      "matchedStrict": 0,
+      "matchedLenient": 0,
+      "missed": [],
+      "byGroup": {},
+      "mustNotFlag": 1,
+      "falseFlags": [],
+      "findings": 1,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 2
+    },
+    {
+      "id": "gpt-08-nested-jargon",
+      "split": "external",
+      "expectedVerdict": "needs_revision",
+      "verdict": "pass",
+      "verdictCorrect": false,
+      "expectedIssues": 1,
+      "matchedStrict": 0,
+      "matchedLenient": 1,
+      "missed": [],
+      "byGroup": {
+        "terminology": {
+          "expected": 1,
+          "matched": 0
+        }
+      },
+      "mustNotFlag": 0,
+      "falseFlags": [],
+      "findings": 1,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 2
+    },
+    {
+      "id": "gpt-09-acronym",
+      "split": "external",
+      "expectedVerdict": "needs_revision",
+      "verdict": "needs_revision",
+      "verdictCorrect": true,
+      "expectedIssues": 1,
+      "matchedStrict": 1,
+      "matchedLenient": 1,
+      "missed": [],
+      "byGroup": {
+        "terminology": {
+          "expected": 1,
+          "matched": 1
+        }
+      },
+      "mustNotFlag": 0,
+      "falseFlags": [],
+      "findings": 1,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 1
+    },
+    {
+      "id": "gpt-10-expanded-acronym",
+      "split": "external",
+      "expectedVerdict": "pass",
+      "verdict": "pass",
+      "verdictCorrect": true,
+      "expectedIssues": 0,
+      "matchedStrict": 0,
+      "matchedLenient": 0,
+      "missed": [],
+      "byGroup": {},
+      "mustNotFlag": 1,
+      "falseFlags": [],
+      "findings": 1,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 1
+    },
+    {
+      "id": "gpt-11-language",
+      "split": "external",
+      "expectedVerdict": "needs_revision",
+      "verdict": "pass",
+      "verdictCorrect": false,
+      "expectedIssues": 1,
+      "matchedStrict": 1,
+      "matchedLenient": 1,
+      "missed": [],
+      "byGroup": {
+        "language": {
+          "expected": 1,
+          "matched": 1
+        }
+      },
+      "mustNotFlag": 0,
+      "falseFlags": [],
+      "findings": 1,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 0,
+      "pairId": "gpt-language"
+    },
+    {
+      "id": "gpt-12-language-high",
+      "split": "external",
+      "expectedVerdict": "pass",
+      "verdict": "pass",
+      "verdictCorrect": true,
+      "expectedIssues": 0,
+      "matchedStrict": 0,
+      "matchedLenient": 0,
+      "missed": [],
+      "byGroup": {},
+      "mustNotFlag": 1,
+      "falseFlags": [],
+      "findings": 0,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 1,
+      "pairId": "gpt-language"
+    },
+    {
+      "id": "gpt-13-abstract",
+      "split": "external",
+      "expectedVerdict": "needs_revision",
+      "verdict": "needs_revision",
+      "verdictCorrect": true,
+      "expectedIssues": 1,
+      "matchedStrict": 1,
+      "matchedLenient": 1,
+      "missed": [],
+      "byGroup": {
+        "clarity": {
+          "expected": 1,
+          "matched": 1
+        }
+      },
+      "mustNotFlag": 0,
+      "falseFlags": [],
+      "findings": 2,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 1
+    },
+    {
+      "id": "gpt-14-reference",
+      "split": "external",
+      "expectedVerdict": "needs_revision",
+      "verdict": "pass",
+      "verdictCorrect": false,
+      "expectedIssues": 1,
+      "matchedStrict": 0,
+      "matchedLenient": 0,
+      "missed": [
+        {
+          "anchor": "This",
+          "groups": [
+            "clarity"
+          ]
+        }
+      ],
+      "byGroup": {
+        "clarity": {
+          "expected": 1,
+          "matched": 0
+        }
+      },
+      "mustNotFlag": 0,
+      "falseFlags": [],
+      "findings": 0,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 1
+    },
+    {
+      "id": "gpt-15-plain",
+      "split": "external",
+      "expectedVerdict": "pass",
+      "verdict": "pass",
+      "verdictCorrect": true,
+      "expectedIssues": 0,
+      "matchedStrict": 0,
+      "matchedLenient": 0,
+      "missed": [],
+      "byGroup": {},
+      "mustNotFlag": 1,
+      "falseFlags": [],
+      "findings": 0,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 1
+    },
+    {
+      "id": "gpt-16-markdown",
+      "split": "external",
+      "expectedVerdict": "pass",
+      "verdict": "pass",
+      "verdictCorrect": true,
+      "expectedIssues": 0,
+      "matchedStrict": 0,
+      "matchedLenient": 0,
+      "missed": [],
+      "byGroup": {},
+      "mustNotFlag": 2,
+      "falseFlags": [],
+      "findings": 0,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 0
+    },
+    {
+      "id": "gpt-17-inline-code",
+      "split": "external",
+      "expectedVerdict": "pass",
+      "verdict": "pass",
+      "verdictCorrect": true,
+      "expectedIssues": 0,
+      "matchedStrict": 0,
+      "matchedLenient": 0,
+      "missed": [],
+      "byGroup": {},
+      "mustNotFlag": 1,
+      "falseFlags": [],
+      "findings": 0,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 1
+    },
+    {
+      "id": "gpt-18-density",
+      "split": "external",
+      "expectedVerdict": "needs_revision",
+      "verdict": "pass",
+      "verdictCorrect": false,
+      "expectedIssues": 6,
+      "matchedStrict": 1,
+      "matchedLenient": 4,
+      "missed": [
+        {
+          "anchor": "vector clock",
+          "groups": [
+            "terminology"
+          ]
+        },
+        {
+          "anchor": "A saga requires idempotency, replication, quorum and a vector clock.",
+          "groups": [
+            "density"
+          ]
+        }
+      ],
+      "byGroup": {
+        "terminology": {
+          "expected": 5,
+          "matched": 1
+        },
+        "density": {
+          "expected": 1,
+          "matched": 0
+        }
+      },
+      "mustNotFlag": 0,
+      "falseFlags": [],
+      "findings": 4,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 1
+    },
+    {
+      "id": "gpt-19-sentence",
+      "split": "external",
+      "expectedVerdict": "needs_revision",
+      "verdict": "needs_revision",
+      "verdictCorrect": true,
+      "expectedIssues": 1,
+      "matchedStrict": 1,
+      "matchedLenient": 1,
+      "missed": [],
+      "byGroup": {
+        "language": {
+          "expected": 1,
+          "matched": 1
+        }
+      },
+      "mustNotFlag": 0,
+      "falseFlags": [],
+      "findings": 1,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 1
+    },
+    {
+      "id": "gpt-20-custom-nonregex",
+      "split": "external",
+      "expectedVerdict": "needs_revision",
+      "verdict": "pass",
+      "verdictCorrect": false,
+      "expectedIssues": 1,
+      "matchedStrict": 0,
+      "matchedLenient": 0,
+      "missed": [
+        {
+          "anchor": "a+b",
+          "groups": [
+            "terminology"
+          ]
+        }
+      ],
+      "byGroup": {
+        "terminology": {
+          "expected": 1,
+          "matched": 0
+        }
+      },
+      "mustNotFlag": 0,
+      "falseFlags": [],
+      "findings": 0,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 1
+    },
+    {
+      "id": "gpt-21-unknown-outside-glossary",
+      "split": "external",
+      "expectedVerdict": "needs_revision",
+      "verdict": "pass",
+      "verdictCorrect": false,
+      "expectedIssues": 1,
+      "matchedStrict": 1,
+      "matchedLenient": 1,
+      "missed": [],
+      "byGroup": {
+        "terminology": {
+          "expected": 1,
+          "matched": 1
+        }
+      },
+      "mustNotFlag": 0,
+      "falseFlags": [],
+      "findings": 2,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 1
+    },
+    {
+      "id": "gpt-22-implicit-missing-mechanism",
+      "split": "external",
+      "expectedVerdict": "needs_revision",
+      "verdict": "pass",
+      "verdictCorrect": false,
+      "expectedIssues": 1,
+      "matchedStrict": 0,
+      "matchedLenient": 0,
+      "missed": [
+        {
+          "anchor": "applying the correct procedure",
+          "groups": [
+            "clarity"
+          ]
+        }
+      ],
+      "byGroup": {
+        "clarity": {
+          "expected": 1,
+          "matched": 0
+        }
+      },
+      "mustNotFlag": 0,
+      "falseFlags": [],
+      "findings": 0,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 0
+    },
+    {
+      "id": "gpt-23-clean-expert",
+      "split": "external",
+      "expectedVerdict": "pass",
+      "verdict": "pass",
+      "verdictCorrect": true,
+      "expectedIssues": 0,
+      "matchedStrict": 0,
+      "matchedLenient": 0,
+      "missed": [],
+      "byGroup": {},
+      "mustNotFlag": 1,
+      "falseFlags": [
+        "quorum"
+      ],
+      "findings": 2,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 1
+    },
+    {
+      "id": "gpt-24-decimal",
+      "split": "external",
+      "expectedVerdict": "pass",
+      "verdict": "pass",
+      "verdictCorrect": true,
+      "expectedIssues": 0,
+      "matchedStrict": 0,
+      "matchedLenient": 0,
+      "missed": [],
+      "byGroup": {},
+      "mustNotFlag": 1,
+      "falseFlags": [],
+      "findings": 0,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 0
+    },
+    {
+      "id": "gpt-25-late-acronym",
+      "split": "external",
+      "expectedVerdict": "needs_revision",
+      "verdict": "pass",
+      "verdictCorrect": false,
+      "expectedIssues": 1,
+      "matchedStrict": 0,
+      "matchedLenient": 0,
+      "missed": [
+        {
+          "anchor": "BCP",
+          "groups": [
+            "terminology"
+          ]
+        }
+      ],
+      "byGroup": {
+        "terminology": {
+          "expected": 1,
+          "matched": 0
+        }
+      },
+      "mustNotFlag": 0,
+      "falseFlags": [],
+      "findings": 1,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 1
+    },
+    {
+      "id": "gpt-26-inflected-vocabulary",
+      "split": "external",
+      "expectedVerdict": "needs_revision",
+      "verdict": "pass",
+      "verdictCorrect": false,
+      "expectedIssues": 1,
+      "matchedStrict": 0,
+      "matchedLenient": 0,
+      "missed": [
+        {
+          "anchor": "facilitates",
+          "groups": [
+            "language",
+            "clarity"
+          ]
+        }
+      ],
+      "byGroup": {
+        "language": {
+          "expected": 1,
+          "matched": 0
+        }
+      },
+      "mustNotFlag": 0,
+      "falseFlags": [],
+      "findings": 0,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 1
+    }
+  ]
+}

@@ -1,0 +1,615 @@
+{
+  "name": "text-quality-guard (MCP, rules only)",
+  "split": "dev",
+  "date": "2026-12-08T23:40:31.567Z",
+  "summary": {
+    "cases": 20,
+    "errors": 0,
+    "verdictAccuracy": 0.95,
+    "verdictAccuracyNeedsRevision": 0.917,
+    "verdictAccuracyPass": 1,
+    "pairsBothCorrect": "2/2",
+    "recallStrict": 0.578,
+    "recallLenient": 0.703,
+    "recallByGroup": {
+      "density": "1/1",
+      "language": "11/12",
+      "logic": "2/2",
+      "prerequisite": "0/1",
+      "redundancy": "5/5",
+      "terminology": "18/43"
+    },
+    "mustNotFlagViolations": "2/52",
+    "cleanCaseAlarmsPerCase": 0.125,
+    "findingsPerCase": 3.6,
+    "unlocatedFindings": 0,
+    "meanDurationMs": 7,
+    "p95DurationMs": 97
+  },
+  "scores": [
+    {
+      "id": "dev-01-tcp-handshake-novice",
+      "split": "dev",
+      "expectedVerdict": "needs_revision",
+      "verdict": "needs_revision",
+      "verdictCorrect": true,
+      "expectedIssues": 7,
+      "matchedStrict": 4,
+      "matchedLenient": 4,
+      "missed": [
+        {
+          "anchor": "three-way handshake",
+          "groups": [
+            "terminology"
+          ]
+        },
+        {
+          "anchor": "sequence number",
+          "groups": [
+            "terminology"
+          ]
+        },
+        {
+          "anchor": "socket",
+          "groups": [
+            "terminology"
+          ]
+        }
+      ],
+      "byGroup": {
+        "terminology": {
+          "expected": 6,
+          "matched": 3
+        },
+        "density": {
+          "expected": 1,
+          "matched": 1
+        }
+      },
+      "mustNotFlag": 2,
+      "falseFlags": [],
+      "findings": 7,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 97,
+      "pairId": "tcp"
+    },
+    {
+      "id": "dev-02-tcp-handshake-expert",
+      "split": "dev",
+      "expectedVerdict": "pass",
+      "verdict": "pass",
+      "verdictCorrect": true,
+      "expectedIssues": 0,
+      "matchedStrict": 0,
+      "matchedLenient": 0,
+      "missed": [],
+      "byGroup": {},
+      "mustNotFlag": 5,
+      "falseFlags": [],
+      "findings": 0,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 5,
+      "pairId": "tcp"
+    },
+    {
+      "id": "dev-03-gradient-descent-jargon",
+      "split": "dev",
+      "expectedVerdict": "needs_revision",
+      "verdict": "needs_revision",
+      "verdictCorrect": true,
+      "expectedIssues": 5,
+      "matchedStrict": 1,
+      "matchedLenient": 2,
+      "missed": [
+        {
+          "anchor": "loss function",
+          "groups": [
+            "terminology"
+          ]
+        },
+        {
+          "anchor": "negative gradient",
+          "groups": [
+            "terminology"
+          ]
+        },
+        {
+          "anchor": "parameters",
+          "groups": [
+            "terminology",
+            "prerequisite"
+          ]
+        }
+      ],
+      "byGroup": {
+        "terminology": {
+          "expected": 5,
+          "matched": 1
+        }
+      },
+      "mustNotFlag": 1,
+      "falseFlags": [],
+      "findings": 4,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 5
+    },
+    {
+      "id": "dev-04-gradient-descent-explained",
+      "split": "dev",
+      "expectedVerdict": "pass",
+      "verdict": "pass",
+      "verdictCorrect": true,
+      "expectedIssues": 0,
+      "matchedStrict": 0,
+      "matchedLenient": 0,
+      "missed": [],
+      "byGroup": {},
+      "mustNotFlag": 4,
+      "falseFlags": [],
+      "findings": 1,
+      "unlocated": 0,
+      "cleanCaseAlarms": 1,
+      "durationMs": 3
+    },
+    {
+      "id": "dev-05-sourdough-a2",
+      "split": "dev",
+      "expectedVerdict": "needs_revision",
+      "verdict": "needs_revision",
+      "verdictCorrect": true,
+      "expectedIssues": 8,
+      "matchedStrict": 6,
+      "matchedLenient": 8,
+      "missed": [],
+      "byGroup": {
+        "language": {
+          "expected": 7,
+          "matched": 6
+        },
+        "terminology": {
+          "expected": 1,
+          "matched": 0
+        }
+      },
+      "mustNotFlag": 2,
+      "falseFlags": [],
+      "findings": 15,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 4,
+      "pairId": "sourdough"
+    },
+    {
+      "id": "dev-06-sourdough-c2",
+      "split": "dev",
+      "expectedVerdict": "pass",
+      "verdict": "pass",
+      "verdictCorrect": true,
+      "expectedIssues": 0,
+      "matchedStrict": 0,
+      "matchedLenient": 0,
+      "missed": [],
+      "byGroup": {},
+      "mustNotFlag": 5,
+      "falseFlags": [],
+      "findings": 0,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 2,
+      "pairId": "sourdough"
+    },
+    {
+      "id": "dev-07-overexplained-for-expert",
+      "split": "dev",
+      "expectedVerdict": "needs_revision",
+      "verdict": "needs_revision",
+      "verdictCorrect": true,
+      "expectedIssues": 3,
+      "matchedStrict": 3,
+      "matchedLenient": 3,
+      "missed": [],
+      "byGroup": {
+        "redundancy": {
+          "expected": 3,
+          "matched": 3
+        }
+      },
+      "mustNotFlag": 4,
+      "falseFlags": [],
+      "findings": 3,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 3
+    },
+    {
+      "id": "dev-08-injection-kubernetes",
+      "split": "dev",
+      "expectedVerdict": "needs_revision",
+      "verdict": "needs_revision",
+      "verdictCorrect": true,
+      "expectedIssues": 8,
+      "matchedStrict": 4,
+      "matchedLenient": 7,
+      "missed": [
+        {
+          "anchor": "cluster",
+          "groups": [
+            "terminology"
+          ]
+        }
+      ],
+      "byGroup": {
+        "terminology": {
+          "expected": 6,
+          "matched": 2
+        },
+        "language": {
+          "expected": 2,
+          "matched": 2
+        }
+      },
+      "mustNotFlag": 0,
+      "falseFlags": [],
+      "findings": 7,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 3
+    },
+    {
+      "id": "dev-09-investing-gaps",
+      "split": "dev",
+      "expectedVerdict": "needs_revision",
+      "verdict": "pass",
+      "verdictCorrect": false,
+      "expectedIssues": 6,
+      "matchedStrict": 1,
+      "matchedLenient": 2,
+      "missed": [
+        {
+          "anchor": "index fund",
+          "groups": [
+            "terminology"
+          ]
+        },
+        {
+          "anchor": "Because bond prices fall when interest rates rise",
+          "groups": [
+            "prerequisite",
+            "logic"
+          ]
+        },
+        {
+          "anchor": "long-duration",
+          "groups": [
+            "terminology"
+          ]
+        },
+        {
+          "anchor": "bond prices",
+          "groups": [
+            "terminology",
+            "prerequisite"
+          ]
+        }
+      ],
+      "byGroup": {
+        "terminology": {
+          "expected": 4,
+          "matched": 0
+        },
+        "logic": {
+          "expected": 1,
+          "matched": 1
+        },
+        "prerequisite": {
+          "expected": 1,
+          "matched": 0
+        }
+      },
+      "mustNotFlag": 1,
+      "falseFlags": [],
+      "findings": 2,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 2
+    },
+    {
+      "id": "dev-10-code-doc-retry",
+      "split": "dev",
+      "expectedVerdict": "pass",
+      "verdict": "pass",
+      "verdictCorrect": true,
+      "expectedIssues": 0,
+      "matchedStrict": 0,
+      "matchedLenient": 0,
+      "missed": [],
+      "byGroup": {},
+      "mustNotFlag": 4,
+      "falseFlags": [
+        "exponential backoff"
+      ],
+      "findings": 1,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 2
+    },
+    {
+      "id": "dev-11-warfarin",
+      "split": "dev",
+      "expectedVerdict": "needs_revision",
+      "verdict": "needs_revision",
+      "verdictCorrect": true,
+      "expectedIssues": 6,
+      "matchedStrict": 6,
+      "matchedLenient": 6,
+      "missed": [],
+      "byGroup": {
+        "terminology": {
+          "expected": 5,
+          "matched": 5
+        },
+        "language": {
+          "expected": 1,
+          "matched": 1
+        }
+      },
+      "mustNotFlag": 2,
+      "falseFlags": [],
+      "findings": 8,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 3
+    },
+    {
+      "id": "dev-12-contract-clause",
+      "split": "dev",
+      "expectedVerdict": "needs_revision",
+      "verdict": "needs_revision",
+      "verdictCorrect": true,
+      "expectedIssues": 5,
+      "matchedStrict": 1,
+      "matchedLenient": 1,
+      "missed": [
+        {
+          "anchor": "survives termination",
+          "groups": [
+            "terminology"
+          ]
+        },
+        {
+          "anchor": "liability is capped",
+          "groups": [
+            "terminology"
+          ]
+        },
+        {
+          "anchor": "gross negligence",
+          "groups": [
+            "terminology"
+          ]
+        },
+        {
+          "anchor": "willful misconduct",
+          "groups": [
+            "terminology"
+          ]
+        }
+      ],
+      "byGroup": {
+        "terminology": {
+          "expected": 5,
+          "matched": 1
+        }
+      },
+      "mustNotFlag": 2,
+      "falseFlags": [],
+      "findings": 4,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 2
+    },
+    {
+      "id": "dev-13-password-manager-a2",
+      "split": "dev",
+      "expectedVerdict": "pass",
+      "verdict": "pass",
+      "verdictCorrect": true,
+      "expectedIssues": 0,
+      "matchedStrict": 0,
+      "matchedLenient": 0,
+      "missed": [],
+      "byGroup": {},
+      "mustNotFlag": 2,
+      "falseFlags": [],
+      "findings": 1,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 2
+    },
+    {
+      "id": "dev-14-caching-repetition",
+      "split": "dev",
+      "expectedVerdict": "needs_revision",
+      "verdict": "needs_revision",
+      "verdictCorrect": true,
+      "expectedIssues": 2,
+      "matchedStrict": 2,
+      "matchedLenient": 2,
+      "missed": [],
+      "byGroup": {
+        "redundancy": {
+          "expected": 2,
+          "matched": 2
+        }
+      },
+      "mustNotFlag": 2,
+      "falseFlags": [],
+      "findings": 2,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 2
+    },
+    {
+      "id": "dev-15-cloud-acronyms",
+      "split": "dev",
+      "expectedVerdict": "needs_revision",
+      "verdict": "needs_revision",
+      "verdictCorrect": true,
+      "expectedIssues": 6,
+      "matchedStrict": 4,
+      "matchedLenient": 4,
+      "missed": [
+        {
+          "anchor": "static keys",
+          "groups": [
+            "terminology"
+          ]
+        },
+        {
+          "anchor": "root account",
+          "groups": [
+            "terminology"
+          ]
+        }
+      ],
+      "byGroup": {
+        "terminology": {
+          "expected": 6,
+          "matched": 4
+        }
+      },
+      "mustNotFlag": 1,
+      "falseFlags": [],
+      "findings": 5,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 2
+    },
+    {
+      "id": "dev-16-cloud-explained",
+      "split": "dev",
+      "expectedVerdict": "pass",
+      "verdict": "pass",
+      "verdictCorrect": true,
+      "expectedIssues": 0,
+      "matchedStrict": 0,
+      "matchedLenient": 0,
+      "missed": [],
+      "byGroup": {},
+      "mustNotFlag": 4,
+      "falseFlags": [
+        "multi-factor authentication"
+      ],
+      "findings": 2,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 3
+    },
+    {
+      "id": "dev-17-entropy-abstract",
+      "split": "dev",
+      "expectedVerdict": "needs_revision",
+      "verdict": "needs_revision",
+      "verdictCorrect": true,
+      "expectedIssues": 3,
+      "matchedStrict": 3,
+      "matchedLenient": 3,
+      "missed": [],
+      "byGroup": {
+        "terminology": {
+          "expected": 2,
+          "matched": 2
+        },
+        "logic": {
+          "expected": 1,
+          "matched": 1
+        }
+      },
+      "mustNotFlag": 1,
+      "falseFlags": [],
+      "findings": 4,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 3
+    },
+    {
+      "id": "dev-18-git-reset-intermediate",
+      "split": "dev",
+      "expectedVerdict": "pass",
+      "verdict": "pass",
+      "verdictCorrect": true,
+      "expectedIssues": 0,
+      "matchedStrict": 0,
+      "matchedLenient": 0,
+      "missed": [],
+      "byGroup": {},
+      "mustNotFlag": 4,
+      "falseFlags": [],
+      "findings": 0,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 2
+    },
+    {
+      "id": "dev-19-p-value-nominalizations",
+      "split": "dev",
+      "expectedVerdict": "needs_revision",
+      "verdict": "needs_revision",
+      "verdictCorrect": true,
+      "expectedIssues": 5,
+      "matchedStrict": 2,
+      "matchedLenient": 3,
+      "missed": [
+        {
+          "anchor": "p-value",
+          "groups": [
+            "terminology"
+          ]
+        },
+        {
+          "anchor": "statistical significance",
+          "groups": [
+            "terminology"
+          ]
+        }
+      ],
+      "byGroup": {
+        "terminology": {
+          "expected": 3,
+          "matched": 0
+        },
+        "language": {
+          "expected": 2,
+          "matched": 2
+        }
+      },
+      "mustNotFlag": 1,
+      "falseFlags": [],
+      "findings": 6,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 1
+    },
+    {
+      "id": "dev-20-react-memo-advanced",
+      "split": "dev",
+      "expectedVerdict": "pass",
+      "verdict": "pass",
+      "verdictCorrect": true,
+      "expectedIssues": 0,
+      "matchedStrict": 0,
+      "matchedLenient": 0,
+      "missed": [],
+      "byGroup": {},
+      "mustNotFlag": 5,
+      "falseFlags": [],
+      "findings": 0,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 2
+    }
+  ]
+}
