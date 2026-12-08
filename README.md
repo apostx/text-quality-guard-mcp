@@ -84,10 +84,10 @@ Other small instruct models in GGUF format work too, but the prompts and thresho
 ## Use with Claude Code
 
 ```bash
-claude mcp add --transport stdio --env TQG_MODEL_PATH=/absolute/path/to/models/gemma-4-E2B-it-Q4_0.gguf text-quality-guard -- node /absolute/path/to/text-quality-guard-mcp/dist/src/index.js
+claude mcp add --scope user text-quality-guard -e TQG_MODEL_PATH=/absolute/path/to/models/gemma-4-E2B-it-Q4_0.gguf -- node /absolute/path/to/text-quality-guard-mcp/dist/src/index.js
 ```
 
-Leave out `--env ...` to run with rules only. Any other MCP client can start the server the same way: `node dist/src/index.js` speaks MCP over stdio.
+Leave out `-e ...` to run with rules only; `--scope user` makes the server available in all your projects. Any other MCP client can start the server the same way: `node dist/src/index.js` speaks MCP over stdio.
 
 To have the AI check its own explanations, describe yourself as a reader once, for example in your `CLAUDE.md`:
 
