@@ -1,0 +1,287 @@
+{
+  "cases": 24,
+  "ruleCategoryPrecision": 0.9285714285714286,
+  "ruleCategoryRecall": 0.8666666666666667,
+  "tp": 13,
+  "fp": 1,
+  "fn": 2,
+  "checks": [
+    {
+      "name": "invalid profile rejected",
+      "passed": true
+    },
+    {
+      "name": "unknown keys rejected",
+      "passed": true
+    },
+    {
+      "name": "conflicting knowledge rejected",
+      "passed": true
+    },
+    {
+      "name": "oversized input rejected",
+      "passed": true
+    },
+    {
+      "name": "quantity preservation",
+      "passed": true
+    },
+    {
+      "name": "modality preservation",
+      "passed": true
+    },
+    {
+      "name": "same meaning surface",
+      "passed": true
+    },
+    {
+      "name": "semantic evidence must exist",
+      "passed": true
+    },
+    {
+      "name": "semantic accepted evidence",
+      "passed": true
+    },
+    {
+      "name": "guidelines independent levels",
+      "passed": true
+    },
+    {
+      "name": "large bounded scan",
+      "passed": true
+    },
+    {
+      "name": "no file path option",
+      "passed": true
+    }
+  ],
+  "rows": [
+    {
+      "name": "unknown terms",
+      "expected": [
+        "undefined-term"
+      ],
+      "found": [
+        "undefined-term"
+      ],
+      "missing": [],
+      "unexpected": []
+    },
+    {
+      "name": "definition before use",
+      "expected": [],
+      "found": [],
+      "missing": [],
+      "unexpected": []
+    },
+    {
+      "name": "definition after use",
+      "expected": [
+        "late-definition"
+      ],
+      "found": [
+        "late-definition"
+      ],
+      "missing": [],
+      "unexpected": []
+    },
+    {
+      "name": "expert",
+      "expected": [],
+      "found": [],
+      "missing": [],
+      "unexpected": []
+    },
+    {
+      "name": "known",
+      "expected": [],
+      "found": [],
+      "missing": [],
+      "unexpected": []
+    },
+    {
+      "name": "explicit unknown",
+      "expected": [
+        "undefined-term"
+      ],
+      "found": [
+        "undefined-term"
+      ],
+      "missing": [],
+      "unexpected": []
+    },
+    {
+      "name": "topic override",
+      "expected": [],
+      "found": [],
+      "missing": [],
+      "unexpected": []
+    },
+    {
+      "name": "nested jargon",
+      "expected": [
+        "undefined-term",
+        "definition-dependency"
+      ],
+      "found": [
+        "definition-dependency",
+        "undefined-term"
+      ],
+      "missing": [],
+      "unexpected": []
+    },
+    {
+      "name": "acronym",
+      "expected": [
+        "undefined-acronym"
+      ],
+      "found": [
+        "undefined-acronym"
+      ],
+      "missing": [],
+      "unexpected": []
+    },
+    {
+      "name": "expanded acronym",
+      "expected": [],
+      "found": [],
+      "missing": [],
+      "unexpected": []
+    },
+    {
+      "name": "language",
+      "expected": [
+        "difficult-vocabulary"
+      ],
+      "found": [
+        "difficult-vocabulary"
+      ],
+      "missing": [],
+      "unexpected": []
+    },
+    {
+      "name": "language high",
+      "expected": [],
+      "found": [],
+      "missing": [],
+      "unexpected": []
+    },
+    {
+      "name": "abstract",
+      "expected": [
+        "abstract-phrase"
+      ],
+      "found": [
+        "abstract-phrase",
+        "difficult-vocabulary"
+      ],
+      "missing": [],
+      "unexpected": [
+        "difficult-vocabulary"
+      ]
+    },
+    {
+      "name": "reference",
+      "expected": [
+        "unclear-reference"
+      ],
+      "found": [
+        "unclear-reference"
+      ],
+      "missing": [],
+      "unexpected": []
+    },
+    {
+      "name": "plain",
+      "expected": [],
+      "found": [],
+      "missing": [],
+      "unexpected": []
+    },
+    {
+      "name": "markdown",
+      "expected": [],
+      "found": [],
+      "missing": [],
+      "unexpected": []
+    },
+    {
+      "name": "inline code",
+      "expected": [],
+      "found": [],
+      "missing": [],
+      "unexpected": []
+    },
+    {
+      "name": "density",
+      "expected": [
+        "undefined-term",
+        "dense-sentence"
+      ],
+      "found": [
+        "dense-sentence",
+        "undefined-term"
+      ],
+      "missing": [],
+      "unexpected": []
+    },
+    {
+      "name": "sentence",
+      "expected": [
+        "long-sentence"
+      ],
+      "found": [
+        "long-sentence"
+      ],
+      "missing": [],
+      "unexpected": []
+    },
+    {
+      "name": "custom nonregex",
+      "expected": [
+        "undefined-term"
+      ],
+      "found": [
+        "undefined-term"
+      ],
+      "missing": [],
+      "unexpected": []
+    },
+    {
+      "name": "unknown outside glossary",
+      "expected": [
+        "undefined-term"
+      ],
+      "found": [],
+      "missing": [
+        "undefined-term"
+      ],
+      "unexpected": []
+    },
+    {
+      "name": "implicit missing mechanism",
+      "expected": [
+        "semantic-abstraction"
+      ],
+      "found": [],
+      "missing": [
+        "semantic-abstraction"
+      ],
+      "unexpected": []
+    },
+    {
+      "name": "clean expert",
+      "expected": [],
+      "found": [],
+      "missing": [],
+      "unexpected": []
+    },
+    {
+      "name": "decimal",
+      "expected": [],
+      "found": [],
+      "missing": [],
+      "unexpected": []
+    }
+  ]
+}
