@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "test-07-handwashing-a1",
+  "split": "test",
+  "textType": "how-to",
+  "domain": "health",
+  "audience": {
+    "subjectLevel": "none",
+    "languageLevel": "A1",
+    "detailLevel": "brief",
+    "subject": "hygiene"
+  },
+  "text": "Wash your hands before you cook. Use soap and warm water. Rub your hands for twenty seconds. Then dry them with a clean towel.",
+  "expected": {
+    "verdict": "pass",
+    "issues": [],
+    "mustNotFlag": [
+      {
+        "anchor": "soap"
+      },
+      {
+        "anchor": "towel"
+      },
+      {
+        "anchor": "twenty seconds"
+      }
+    ]
+  }
+}

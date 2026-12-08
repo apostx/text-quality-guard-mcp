@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "test-04-hash-explained",
+  "split": "test",
+  "textType": "explanation",
+  "domain": "cryptography",
+  "audience": {
+    "subjectLevel": "beginner",
+    "languageLevel": "B2",
+    "detailLevel": "standard",
+    "subject": "cryptography"
+  },
+  "text": "A hash function turns any piece of data into a short code of fixed length. This code is called a hash. The data can be a file, a password or anything else. The same input always gives the same hash, but you cannot rebuild the input from the hash. This is why websites store the hash of your password, not the password itself. If the database is stolen, the attackers only get the hashes.",
+  "expected": {
+    "verdict": "pass",
+    "issues": [],
+    "mustNotFlag": [
+      {
+        "anchor": "hash function"
+      },
+      {
+        "anchor": "fixed length"
+      },
+      {
+        "anchor": "attackers"
+      }
+    ]
+  }
+}

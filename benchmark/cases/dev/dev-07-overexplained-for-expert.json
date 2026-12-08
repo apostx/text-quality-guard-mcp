@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "id": "dev-07-overexplained-for-expert",
+  "split": "dev",
+  "textType": "how-to",
+  "domain": "databases",
+  "audience": {
+    "subjectLevel": "expert",
+    "languageLevel": "C1",
+    "detailLevel": "brief",
+    "subject": "relational databases"
+  },
+  "text": "A database is an organized collection of data. SQL, which stands for Structured Query Language, is a language used to talk to databases. To fix the slow report, add a composite index on (customer_id, created_at) so that the planner can avoid a sequential scan. An index is like the index at the back of a book: it helps you find things faster.",
+  "expected": {
+    "verdict": "needs_revision",
+    "issues": [
+      {
+        "anchor": "A database is an organized collection of data.",
+        "groups": [
+          "redundancy"
+        ]
+      },
+      {
+        "anchor": "SQL, which stands for Structured Query Language, is a language used to talk to databases.",
+        "groups": [
+          "redundancy"
+        ]
+      },
+      {
+        "anchor": "An index is like the index at the back of a book",
+        "groups": [
+          "redundancy"
+        ]
+      }
+    ],
+    "mustNotFlag": [
+      {
+        "anchor": "composite index"
+      },
+      {
+        "anchor": "planner"
+      },
+      {
+        "anchor": "sequential scan"
+      },
+      {
+        "anchor": "customer_id"
+      }
+    ]
+  }
+}

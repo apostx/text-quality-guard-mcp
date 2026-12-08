@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "id": "dev-15-cloud-acronyms",
+  "split": "dev",
+  "textType": "how-to",
+  "domain": "cloud infrastructure",
+  "audience": {
+    "subjectLevel": "beginner",
+    "languageLevel": "B2",
+    "detailLevel": "standard",
+    "subject": "cloud hosting"
+  },
+  "text": "Deploy the API behind an ALB, store sessions in ElastiCache, and use IAM roles instead of static keys. Enable MFA for the root account.",
+  "expected": {
+    "verdict": "needs_revision",
+    "issues": [
+      {
+        "anchor": "ALB",
+        "groups": [
+          "terminology"
+        ]
+      },
+      {
+        "anchor": "ElastiCache",
+        "groups": [
+          "terminology"
+        ]
+      },
+      {
+        "anchor": "IAM roles",
+        "groups": [
+          "terminology"
+        ]
+      },
+      {
+        "anchor": "static keys",
+        "groups": [
+          "terminology"
+        ]
+      },
+      {
+        "anchor": "MFA",
+        "groups": [
+          "terminology"
+        ]
+      },
+      {
+        "anchor": "root account",
+        "groups": [
+          "terminology"
+        ]
+      }
+    ],
+    "mustNotFlag": [
+      {
+        "anchor": "Enable"
+      }
+    ]
+  }
+}

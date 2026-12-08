@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "test-16-cancel-subscription",
+  "split": "test",
+  "textType": "explanation",
+  "domain": "consumer contracts",
+  "audience": {
+    "subjectLevel": "none",
+    "languageLevel": "B1",
+    "detailLevel": "standard",
+    "subject": "subscriptions"
+  },
+  "text": "You can cancel your subscription at any time. If you cancel, you can use the service until the end of the month. You have already paid for that month. We will not ask you for more money after that.",
+  "expected": {
+    "verdict": "pass",
+    "issues": [],
+    "mustNotFlag": [
+      {
+        "anchor": "cancel"
+      },
+      {
+        "anchor": "money"
+      }
+    ]
+  }
+}

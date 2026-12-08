@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "id": "test-18-derivative-prereq",
+  "split": "test",
+  "textType": "explanation",
+  "domain": "mathematics",
+  "audience": {
+    "subjectLevel": "none",
+    "languageLevel": "B2",
+    "detailLevel": "standard",
+    "subject": "calculus"
+  },
+  "text": "To find the derivative of x squared, bring down the exponent and subtract one: the result is 2x. This tells you the slope of the tangent line at any point.",
+  "expected": {
+    "verdict": "needs_revision",
+    "issues": [
+      {
+        "anchor": "derivative",
+        "groups": [
+          "terminology",
+          "prerequisite"
+        ]
+      },
+      {
+        "anchor": "slope of the tangent line",
+        "groups": [
+          "terminology",
+          "prerequisite"
+        ]
+      },
+      {
+        "anchor": "bring down the exponent and subtract one",
+        "groups": [
+          "prerequisite",
+          "clarity"
+        ],
+        "note": "a rule without any reason or intuition"
+      }
+    ],
+    "mustNotFlag": [
+      {
+        "anchor": "result"
+      }
+    ]
+  }
+}

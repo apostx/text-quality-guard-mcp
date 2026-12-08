@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "id": "test-09-occ-beginner",
+  "split": "test",
+  "textType": "how-to",
+  "domain": "databases",
+  "audience": {
+    "subjectLevel": "beginner",
+    "languageLevel": "B2",
+    "detailLevel": "standard",
+    "subject": "databases"
+  },
+  "text": "Use optimistic concurrency control: read the row's version column, and include it in the UPDATE's WHERE clause; if zero rows are affected, another transaction won the race, so retry.",
+  "expected": {
+    "verdict": "needs_revision",
+    "issues": [
+      {
+        "anchor": "optimistic concurrency control",
+        "groups": [
+          "terminology"
+        ]
+      },
+      {
+        "anchor": "version column",
+        "groups": [
+          "terminology"
+        ]
+      },
+      {
+        "anchor": "WHERE clause",
+        "groups": [
+          "terminology"
+        ]
+      },
+      {
+        "anchor": "transaction",
+        "groups": [
+          "terminology"
+        ]
+      },
+      {
+        "anchor": "won the race",
+        "groups": [
+          "terminology",
+          "language"
+        ],
+        "note": "'race' here means a race condition"
+      },
+      {
+        "anchor": "if zero rows are affected, another transaction won the race",
+        "groups": [
+          "language",
+          "density"
+        ],
+        "note": "29 words with a colon and a semicolon"
+      }
+    ],
+    "mustNotFlag": [
+      {
+        "anchor": "retry"
+      }
+    ]
+  },
+  "pairId": "occ"
+}

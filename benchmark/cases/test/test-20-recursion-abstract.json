@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "test-20-recursion-abstract",
+  "split": "test",
+  "textType": "explanation",
+  "domain": "programming",
+  "audience": {
+    "subjectLevel": "none",
+    "languageLevel": "B2",
+    "detailLevel": "detailed",
+    "subject": "programming"
+  },
+  "text": "Recursion is when a function calls itself to solve a smaller instance of the same problem until a base case is reached.",
+  "expected": {
+    "verdict": "needs_revision",
+    "issues": [
+      {
+        "anchor": "base case",
+        "groups": [
+          "terminology"
+        ]
+      },
+      {
+        "anchor": "function",
+        "groups": [
+          "terminology",
+          "prerequisite"
+        ]
+      },
+      {
+        "anchor": "smaller instance of the same problem",
+        "groups": [
+          "clarity",
+          "prerequisite"
+        ],
+        "note": "abstract; a detailed explanation for a novice needs an example"
+      }
+    ],
+    "mustNotFlag": []
+  }
+}

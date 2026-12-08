@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "test-02-dns-advanced",
+  "split": "test",
+  "textType": "explanation",
+  "domain": "networking",
+  "audience": {
+    "subjectLevel": "advanced",
+    "languageLevel": "C2",
+    "detailLevel": "standard",
+    "subject": "networking"
+  },
+  "text": "When you type a web address, your browser queries a recursive resolver, which walks the DNS hierarchy from the root servers to the authoritative nameserver and returns an A record with the IP address.",
+  "expected": {
+    "verdict": "pass",
+    "issues": [],
+    "mustNotFlag": [
+      {
+        "anchor": "recursive resolver"
+      },
+      {
+        "anchor": "authoritative nameserver"
+      },
+      {
+        "anchor": "A record"
+      },
+      {
+        "anchor": "DNS"
+      }
+    ]
+  },
+  "pairId": "dns"
+}

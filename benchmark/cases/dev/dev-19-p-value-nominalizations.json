@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "id": "dev-19-p-value-nominalizations",
+  "split": "dev",
+  "textType": "analysis",
+  "domain": "statistics",
+  "audience": {
+    "subjectLevel": "beginner",
+    "languageLevel": "B1",
+    "detailLevel": "standard",
+    "subject": "statistics"
+  },
+  "text": "The utilization of a p-value threshold of 0.05 for the determination of statistical significance results in the identification of an effect as significant even in situations where the probability of observing such data under the null hypothesis is merely slightly lower than the arbitrary cutoff.",
+  "expected": {
+    "verdict": "needs_revision",
+    "issues": [
+      {
+        "anchor": "p-value",
+        "groups": [
+          "terminology"
+        ]
+      },
+      {
+        "anchor": "statistical significance",
+        "groups": [
+          "terminology"
+        ]
+      },
+      {
+        "anchor": "null hypothesis",
+        "groups": [
+          "terminology"
+        ]
+      },
+      {
+        "anchor": "utilization",
+        "groups": [
+          "language",
+          "clarity"
+        ]
+      },
+      {
+        "anchor": "results in the identification of an effect as significant even in situations where",
+        "groups": [
+          "language",
+          "clarity"
+        ],
+        "note": "one 44-word sentence built from nominalizations"
+      }
+    ],
+    "mustNotFlag": [
+      {
+        "anchor": "0.05"
+      }
+    ]
+  }
+}

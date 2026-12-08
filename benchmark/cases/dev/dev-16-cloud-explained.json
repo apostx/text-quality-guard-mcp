@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "dev-16-cloud-explained",
+  "split": "dev",
+  "textType": "how-to",
+  "domain": "cloud infrastructure",
+  "audience": {
+    "subjectLevel": "beginner",
+    "languageLevel": "B2",
+    "detailLevel": "standard",
+    "subject": "cloud hosting"
+  },
+  "text": "Your app's API is the part that other programs talk to. Put it behind a load balancer. A load balancer is a service that spreads incoming requests across several servers, so that no single server gets too busy. Also turn on multi-factor authentication (MFA). With MFA, you need your password and a code from your phone to log in.",
+  "expected": {
+    "verdict": "pass",
+    "issues": [],
+    "mustNotFlag": [
+      {
+        "anchor": "API"
+      },
+      {
+        "anchor": "load balancer"
+      },
+      {
+        "anchor": "MFA"
+      },
+      {
+        "anchor": "multi-factor authentication"
+      }
+    ]
+  }
+}

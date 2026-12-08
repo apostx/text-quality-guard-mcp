@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "id": "dev-09-investing-gaps",
+  "split": "dev",
+  "textType": "analysis",
+  "domain": "personal finance",
+  "audience": {
+    "subjectLevel": "none",
+    "languageLevel": "B2",
+    "detailLevel": "standard",
+    "subject": "investing"
+  },
+  "text": "To reduce risk, investors diversify. Therefore, holding an index fund is usually safer than holding a few individual stocks. Because bond prices fall when interest rates rise, a long-duration bond fund lost value in 2022.",
+  "expected": {
+    "verdict": "needs_revision",
+    "issues": [
+      {
+        "anchor": "diversify",
+        "groups": [
+          "terminology",
+          "prerequisite"
+        ]
+      },
+      {
+        "anchor": "index fund",
+        "groups": [
+          "terminology"
+        ]
+      },
+      {
+        "anchor": "Therefore, holding an index fund is usually safer",
+        "groups": [
+          "logic"
+        ],
+        "note": "the link between diversification and index funds is never stated"
+      },
+      {
+        "anchor": "Because bond prices fall when interest rates rise",
+        "groups": [
+          "prerequisite",
+          "logic"
+        ],
+        "note": "assumes the reader knows why bond prices move against interest rates"
+      },
+      {
+        "anchor": "long-duration",
+        "groups": [
+          "terminology"
+        ]
+      },
+      {
+        "anchor": "bond prices",
+        "groups": [
+          "terminology",
+          "prerequisite"
+        ]
+      }
+    ],
+    "mustNotFlag": [
+      {
+        "anchor": "investors"
+      }
+    ]
+  }
+}

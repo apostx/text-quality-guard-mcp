@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "dev-04-gradient-descent-explained",
+  "split": "dev",
+  "textType": "explanation",
+  "domain": "machine learning",
+  "audience": {
+    "subjectLevel": "beginner",
+    "languageLevel": "B2",
+    "detailLevel": "standard",
+    "subject": "machine learning"
+  },
+  "text": "Training a model means adjusting its internal numbers so that its predictions get better. To do this, we measure how wrong the model is with a single score called the loss: a high loss means bad predictions. Gradient descent is a method that lowers the loss step by step. At each step, it checks which small change to the numbers would reduce the loss the most, and makes that change. The learning rate decides how big each step is. For example, if the steps are too big, the model may jump past the best values.",
+  "expected": {
+    "verdict": "pass",
+    "issues": [],
+    "mustNotFlag": [
+      {
+        "anchor": "Gradient descent"
+      },
+      {
+        "anchor": "loss"
+      },
+      {
+        "anchor": "learning rate"
+      },
+      {
+        "anchor": "predictions"
+      }
+    ]
+  }
+}

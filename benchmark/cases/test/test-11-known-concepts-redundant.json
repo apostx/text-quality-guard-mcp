@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "id": "test-11-known-concepts-redundant",
+  "split": "test",
+  "textType": "how-to",
+  "domain": "web servers",
+  "audience": {
+    "subjectLevel": "advanced",
+    "languageLevel": "C1",
+    "detailLevel": "brief",
+    "subject": "web servers",
+    "knownConcepts": [
+      "HTTP",
+      "TLS"
+    ]
+  },
+  "text": "HTTP, the Hypertext Transfer Protocol, is the protocol browsers use to fetch web pages. TLS, or Transport Layer Security, encrypts the connection. To enable HTTP/2, terminate TLS at the proxy and set `http2 on;` in the server block.",
+  "expected": {
+    "verdict": "needs_revision",
+    "issues": [
+      {
+        "anchor": "HTTP, the Hypertext Transfer Protocol, is the protocol browsers use to fetch web pages.",
+        "groups": [
+          "redundancy"
+        ]
+      },
+      {
+        "anchor": "TLS, or Transport Layer Security, encrypts the connection.",
+        "groups": [
+          "redundancy"
+        ]
+      }
+    ],
+    "mustNotFlag": [
+      {
+        "anchor": "terminate TLS"
+      },
+      {
+        "anchor": "server block"
+      },
+      {
+        "anchor": "proxy"
+      }
+    ]
+  }
+}

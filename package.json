@@ -1,0 +1,29 @@
+{
+  "name": "text-understandability-benchmark",
+  "version": "1.0.0",
+  "description": "Implementation-neutral benchmark for MCP servers that check whether a text is understandable for a given reader.",
+  "type": "module",
+  "license": "UNLICENSED",
+  "private": true,
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "check-cases": "node dist/benchmark/run.js --check-cases",
+    "benchmark": "node dist/benchmark/run.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/apostx/text-quality-guard-mcp.git"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}

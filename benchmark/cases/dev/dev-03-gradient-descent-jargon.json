@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "id": "dev-03-gradient-descent-jargon",
+  "split": "dev",
+  "textType": "explanation",
+  "domain": "machine learning",
+  "audience": {
+    "subjectLevel": "beginner",
+    "languageLevel": "B2",
+    "detailLevel": "standard",
+    "subject": "machine learning"
+  },
+  "text": "Gradient descent is an iterative optimization algorithm that minimizes a loss function by updating parameters in the direction of the negative gradient. The learning rate is a hyperparameter that controls the step size.",
+  "expected": {
+    "verdict": "needs_revision",
+    "issues": [
+      {
+        "anchor": "iterative optimization algorithm",
+        "groups": [
+          "terminology",
+          "language"
+        ]
+      },
+      {
+        "anchor": "loss function",
+        "groups": [
+          "terminology"
+        ],
+        "note": "the definition of gradient descent relies on this unexplained term"
+      },
+      {
+        "anchor": "negative gradient",
+        "groups": [
+          "terminology"
+        ]
+      },
+      {
+        "anchor": "parameters",
+        "groups": [
+          "terminology",
+          "prerequisite"
+        ]
+      },
+      {
+        "anchor": "hyperparameter",
+        "groups": [
+          "terminology"
+        ],
+        "note": "the definition of learning rate relies on this unexplained term"
+      }
+    ],
+    "mustNotFlag": [
+      {
+        "anchor": "controls"
+      }
+    ]
+  }
+}

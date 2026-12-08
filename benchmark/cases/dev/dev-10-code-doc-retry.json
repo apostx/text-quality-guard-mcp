@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "dev-10-code-doc-retry",
+  "split": "dev",
+  "textType": "documentation",
+  "domain": "JavaScript",
+  "audience": {
+    "subjectLevel": "intermediate",
+    "languageLevel": "B2",
+    "detailLevel": "standard",
+    "subject": "JavaScript"
+  },
+  "text": "## Retrying failed requests\n\nWrap the call in `withRetry()` to retry it when the server is temporarily unavailable:\n\n```js\nconst res = await withRetry(() => fetch(url), { retries: 3, backoffMs: 200 });\n```\n\nEach retry waits twice as long as the previous one (exponential backoff), so the server gets time to recover. After three failed attempts, the original error is thrown.",
+  "expected": {
+    "verdict": "pass",
+    "issues": [],
+    "mustNotFlag": [
+      {
+        "anchor": "withRetry"
+      },
+      {
+        "anchor": "backoffMs"
+      },
+      {
+        "anchor": "fetch(url)"
+      },
+      {
+        "anchor": "exponential backoff"
+      }
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "id": "dev-12-contract-clause",
+  "split": "dev",
+  "textType": "analysis",
+  "domain": "law",
+  "audience": {
+    "subjectLevel": "beginner",
+    "languageLevel": "B2",
+    "detailLevel": "standard",
+    "subject": "contracts"
+  },
+  "text": "The indemnification clause survives termination, and liability is capped at fees paid in the preceding twelve months, except for gross negligence or willful misconduct.",
+  "expected": {
+    "verdict": "needs_revision",
+    "issues": [
+      {
+        "anchor": "indemnification clause",
+        "groups": [
+          "terminology"
+        ]
+      },
+      {
+        "anchor": "survives termination",
+        "groups": [
+          "terminology"
+        ]
+      },
+      {
+        "anchor": "liability is capped",
+        "groups": [
+          "terminology"
+        ]
+      },
+      {
+        "anchor": "gross negligence",
+        "groups": [
+          "terminology"
+        ]
+      },
+      {
+        "anchor": "willful misconduct",
+        "groups": [
+          "terminology"
+        ]
+      }
+    ],
+    "mustNotFlag": [
+      {
+        "anchor": "twelve months"
+      },
+      {
+        "anchor": "fees"
+      }
+    ]
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "id": "test-06-rates-logic-gaps",
+  "split": "test",
+  "textType": "analysis",
+  "domain": "economics",
+  "audience": {
+    "subjectLevel": "beginner",
+    "languageLevel": "B2",
+    "detailLevel": "standard",
+    "subject": "economics"
+  },
+  "text": "Central banks raise interest rates to fight inflation. As a result, unemployment often rises a year later. This is why the yield curve inverted before most recessions.",
+  "expected": {
+    "verdict": "needs_revision",
+    "issues": [
+      {
+        "anchor": "As a result, unemployment often rises a year later.",
+        "groups": [
+          "logic"
+        ],
+        "note": "the chain rates -> borrowing -> spending -> jobs is missing"
+      },
+      {
+        "anchor": "This is why the yield curve inverted before most recessions.",
+        "groups": [
+          "logic",
+          "prerequisite"
+        ],
+        "note": "non-sequitur; the yield curve is never introduced"
+      },
+      {
+        "anchor": "yield curve",
+        "groups": [
+          "terminology",
+          "prerequisite"
+        ]
+      }
+    ],
+    "mustNotFlag": [
+      {
+        "anchor": "Central banks"
+      },
+      {
+        "anchor": "unemployment"
+      }
+    ]
+  }
+}
