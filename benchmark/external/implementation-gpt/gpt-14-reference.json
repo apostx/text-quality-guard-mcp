@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "gpt-14-reference",
+  "split": "external",
+  "textType": "example sentence",
+  "domain": "mixed",
+  "audience": {
+    "subjectLevel": "none",
+    "languageLevel": "B1",
+    "detailLevel": "standard"
+  },
+  "text": "This enables faster processing.",
+  "expected": {
+    "verdict": "needs_revision",
+    "issues": [
+      {
+        "anchor": "This",
+        "groups": [
+          "clarity"
+        ]
+      }
+    ],
+    "mustNotFlag": []
+  },
+  "annotationNotes": "From implementation-gpt test/benchmark.mjs, case \"reference\"; expected rule kinds there: unclear-reference."
+}

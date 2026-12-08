@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "gpt-07-topic-override",
+  "split": "external",
+  "textType": "example sentence",
+  "domain": "mixed",
+  "audience": {
+    "subjectLevel": "expert",
+    "languageLevel": "B1",
+    "detailLevel": "standard",
+    "subject": "Data"
+  },
+  "text": "Idempotency prevents duplicate effects.",
+  "expected": {
+    "verdict": "pass",
+    "issues": [],
+    "mustNotFlag": [
+      {
+        "anchor": "Idempotency"
+      }
+    ]
+  },
+  "annotationNotes": "From implementation-gpt test/benchmark.mjs, case \"topic override\"; expected rule kinds there: none."
+}

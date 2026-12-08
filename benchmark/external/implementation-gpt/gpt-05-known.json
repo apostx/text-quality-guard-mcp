@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "gpt-05-known",
+  "split": "external",
+  "textType": "example sentence",
+  "domain": "mixed",
+  "audience": {
+    "subjectLevel": "none",
+    "languageLevel": "B1",
+    "detailLevel": "standard",
+    "knownConcepts": [
+      "cache",
+      "latency"
+    ]
+  },
+  "text": "A cache reduces latency.",
+  "expected": {
+    "verdict": "pass",
+    "issues": [],
+    "mustNotFlag": [
+      {
+        "anchor": "cache"
+      },
+      {
+        "anchor": "latency"
+      }
+    ]
+  },
+  "annotationNotes": "From implementation-gpt test/benchmark.mjs, case \"known\"; expected rule kinds there: none."
+}

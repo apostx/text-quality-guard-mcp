@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "gpt-01-unknown-terms",
+  "split": "external",
+  "textType": "example sentence",
+  "domain": "mixed",
+  "audience": {
+    "subjectLevel": "none",
+    "languageLevel": "B1",
+    "detailLevel": "standard"
+  },
+  "text": "The service uses a saga to ensure eventual consistency.",
+  "expected": {
+    "verdict": "needs_revision",
+    "issues": [
+      {
+        "anchor": "saga",
+        "groups": [
+          "terminology"
+        ]
+      },
+      {
+        "anchor": "eventual consistency",
+        "groups": [
+          "terminology"
+        ]
+      }
+    ],
+    "mustNotFlag": []
+  },
+  "annotationNotes": "From implementation-gpt test/benchmark.mjs, case \"unknown terms\"; expected rule kinds there: undefined-term."
+}

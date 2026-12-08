@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "gpt-04-expert",
+  "split": "external",
+  "textType": "example sentence",
+  "domain": "mixed",
+  "audience": {
+    "subjectLevel": "expert",
+    "languageLevel": "B1",
+    "detailLevel": "standard"
+  },
+  "text": "Idempotency and quorum constrain replication.",
+  "expected": {
+    "verdict": "pass",
+    "issues": [],
+    "mustNotFlag": [
+      {
+        "anchor": "Idempotency"
+      },
+      {
+        "anchor": "quorum"
+      },
+      {
+        "anchor": "replication"
+      }
+    ]
+  },
+  "annotationNotes": "From implementation-gpt test/benchmark.mjs, case \"expert\"; expected rule kinds there: none."
+}

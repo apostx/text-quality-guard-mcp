@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "id": "gpt-18-density",
+  "split": "external",
+  "textType": "example sentence",
+  "domain": "mixed",
+  "audience": {
+    "subjectLevel": "none",
+    "languageLevel": "B1",
+    "detailLevel": "standard"
+  },
+  "text": "A saga requires idempotency, replication, quorum and a vector clock.",
+  "expected": {
+    "verdict": "needs_revision",
+    "issues": [
+      {
+        "anchor": "saga",
+        "groups": [
+          "terminology"
+        ]
+      },
+      {
+        "anchor": "idempotency",
+        "groups": [
+          "terminology"
+        ]
+      },
+      {
+        "anchor": "replication",
+        "groups": [
+          "terminology"
+        ]
+      },
+      {
+        "anchor": "quorum",
+        "groups": [
+          "terminology"
+        ]
+      },
+      {
+        "anchor": "vector clock",
+        "groups": [
+          "terminology"
+        ]
+      },
+      {
+        "anchor": "A saga requires idempotency, replication, quorum and a vector clock.",
+        "groups": [
+          "density"
+        ]
+      }
+    ],
+    "mustNotFlag": []
+  },
+  "annotationNotes": "From implementation-gpt test/benchmark.mjs, case \"density\"; expected rule kinds there: undefined-term, dense-sentence."
+}

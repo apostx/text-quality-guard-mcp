@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "gpt-09-acronym",
+  "split": "external",
+  "textType": "example sentence",
+  "domain": "mixed",
+  "audience": {
+    "subjectLevel": "none",
+    "languageLevel": "B1",
+    "detailLevel": "standard"
+  },
+  "text": "Use the XYZ when a request fails.",
+  "expected": {
+    "verdict": "needs_revision",
+    "issues": [
+      {
+        "anchor": "XYZ",
+        "groups": [
+          "terminology"
+        ]
+      }
+    ],
+    "mustNotFlag": []
+  },
+  "annotationNotes": "From implementation-gpt test/benchmark.mjs, case \"acronym\"; expected rule kinds there: undefined-acronym."
+}

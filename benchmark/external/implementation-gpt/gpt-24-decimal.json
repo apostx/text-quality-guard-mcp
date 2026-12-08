@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "gpt-24-decimal",
+  "split": "external",
+  "textType": "example sentence",
+  "domain": "mixed",
+  "audience": {
+    "subjectLevel": "none",
+    "languageLevel": "B1",
+    "detailLevel": "standard"
+  },
+  "text": "The value is 3.14. It is stored as a number.",
+  "expected": {
+    "verdict": "pass",
+    "issues": [],
+    "mustNotFlag": [
+      {
+        "anchor": "3.14"
+      }
+    ]
+  },
+  "annotationNotes": "From implementation-gpt test/benchmark.mjs, case \"decimal\"; expected rule kinds there: none."
+}

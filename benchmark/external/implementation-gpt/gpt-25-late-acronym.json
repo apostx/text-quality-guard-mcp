@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "gpt-25-late-acronym",
+  "split": "external",
+  "textType": "example sentence",
+  "domain": "mixed",
+  "audience": {
+    "subjectLevel": "none",
+    "languageLevel": "B1",
+    "detailLevel": "standard"
+  },
+  "text": "Use the BCP. A Business Continuity Plan (BCP) keeps a company working.",
+  "expected": {
+    "verdict": "needs_revision",
+    "issues": [
+      {
+        "anchor": "BCP",
+        "groups": [
+          "terminology"
+        ]
+      }
+    ],
+    "mustNotFlag": []
+  },
+  "annotationNotes": "From implementation-gpt test/benchmark.mjs, case \"late acronym\"; expected rule kinds there: undefined-acronym."
+}

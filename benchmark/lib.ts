@@ -18,7 +18,8 @@ export interface ExpectedIssue {
 export interface BenchmarkCase {
   schemaVersion: 1;
   id: string;
-  split: "dev" | "test";
+  /** "dev" and "test" are the main sets; other case sets may use their own name. */
+  split: string;
   textType: string;
   domain: string;
   audience: {
@@ -63,6 +64,14 @@ export function loadCases(root: string, split: "dev" | "test" | "all"): Benchmar
     }
   }
   return cases;
+}
+
+/** All cases in one directory (for case sets outside dev/test, e.g. another implementation's examples). */
+export function loadCaseDirectory(dir: string): BenchmarkCase[] {
+  return readdirSync(dir)
+    .filter((f) => f.endsWith(".json"))
+    .sort()
+    .map((file) => JSON.parse(readFileSync(join(dir, file), "utf8")) as BenchmarkCase);
 }
 
 export function checkCases(cases: BenchmarkCase[]): string[] {

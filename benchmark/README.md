@@ -31,13 +31,18 @@ node dist/benchmark/run.js --adapter path/to/adapter.mjs --split test --out benc
 | `--case <text>` | Only cases whose id contains the text. |
 | `--verbose` | Print every case with its missed issues, false flags and findings. |
 | `--out <file>` | Also write the per-case scores and the summary as JSON. |
-| `--check-cases` | Check that the case files are valid. |
+| `--cases <directory>` | Run another case set instead of `cases/` (for example `external/implementation-gpt`). |
+| `--check-cases` | Check that the case files are valid (with `--cases`, those). |
 
 `adapters/text-quality-guard.mjs` is the adapter for the text-quality-guard server. It runs the server from the current repository, or from the checkout given in `TQG_SERVER_DIR`, and passes the environment on (so `TQG_MODEL_PATH` or `TQG_NO_MODEL=1` decide whether its local model is used):
 
 ```bash
 TQG_SERVER_DIR=/path/to/text-quality-guard-mcp node dist/benchmark/run.js --adapter benchmark/adapters/text-quality-guard.mjs --split test
 ```
+
+`adapters/implementation-gpt.mjs` does the same for the implementation on the `implementation-gpt` branch (`GPT_SERVER_DIR`; optionally `GPT_LOCAL_MODEL` to request its semantic review from an Ollama-compatible endpoint on 127.0.0.1:11434).
+
+Other case sets live in `external/`: `external/implementation-gpt/` holds the other implementation's own examples, converted to this format (see its README). The comparison of the two implementations, with the JSON report of every run, is in [results/2026-12-08-comparison/](results/2026-12-08-comparison/README.md); `results/local/` is ignored by git, for your own runs.
 
 ## Cases
 

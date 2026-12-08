@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "gpt-26-inflected-vocabulary",
+  "split": "external",
+  "textType": "example sentence",
+  "domain": "mixed",
+  "audience": {
+    "subjectLevel": "expert",
+    "languageLevel": "B1",
+    "detailLevel": "standard"
+  },
+  "text": "This facilitates the work.",
+  "expected": {
+    "verdict": "needs_revision",
+    "issues": [
+      {
+        "anchor": "facilitates",
+        "groups": [
+          "language",
+          "clarity"
+        ]
+      }
+    ],
+    "mustNotFlag": []
+  },
+  "annotationNotes": "From implementation-gpt test/benchmark.mjs, case \"inflected vocabulary\"; expected rule kinds there: difficult-vocabulary."
+}

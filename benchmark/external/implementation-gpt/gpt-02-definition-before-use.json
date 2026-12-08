@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "gpt-02-definition-before-use",
+  "split": "external",
+  "textType": "example sentence",
+  "domain": "mixed",
+  "audience": {
+    "subjectLevel": "none",
+    "languageLevel": "B1",
+    "detailLevel": "standard"
+  },
+  "text": "A message queue is a place where messages wait until another program reads them. The message queue stores messages.",
+  "expected": {
+    "verdict": "pass",
+    "issues": [],
+    "mustNotFlag": [
+      {
+        "anchor": "message queue"
+      }
+    ]
+  },
+  "annotationNotes": "From implementation-gpt test/benchmark.mjs, case \"definition before use\"; expected rule kinds there: none."
+}

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "gpt-10-expanded-acronym",
+  "split": "external",
+  "textType": "example sentence",
+  "domain": "mixed",
+  "audience": {
+    "subjectLevel": "none",
+    "languageLevel": "B1",
+    "detailLevel": "standard"
+  },
+  "text": "Business Continuity Plan (BCP) is a plan for keeping a company working. Follow the BCP.",
+  "expected": {
+    "verdict": "pass",
+    "issues": [],
+    "mustNotFlag": [
+      {
+        "anchor": "BCP"
+      }
+    ]
+  },
+  "annotationNotes": "From implementation-gpt test/benchmark.mjs, case \"expanded acronym\"; expected rule kinds there: none."
+}

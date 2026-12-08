@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "gpt-21-unknown-outside-glossary",
+  "split": "external",
+  "textType": "example sentence",
+  "domain": "mixed",
+  "audience": {
+    "subjectLevel": "none",
+    "languageLevel": "B1",
+    "detailLevel": "standard"
+  },
+  "text": "The flow uses a flurbex to stabilize outputs.",
+  "expected": {
+    "verdict": "needs_revision",
+    "issues": [
+      {
+        "anchor": "flurbex",
+        "groups": [
+          "terminology"
+        ]
+      }
+    ],
+    "mustNotFlag": []
+  },
+  "annotationNotes": "From implementation-gpt test/benchmark.mjs, case \"unknown outside glossary\"; expected rule kinds there: undefined-term."
+}
