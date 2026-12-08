@@ -15,5 +15,5 @@
     "skipLibCheck": true,
     "resolveJsonModule": true
   },
-  "include": ["src/**/*.ts", "benchmark/**/*.ts"]
+  "include": ["src/**/*.ts", "benchmark/**/*.ts", "tools/**/*.ts"]
 }

@@ -6,6 +6,12 @@ Any MCP server can be measured: an adapter starts the server, maps each case to 
 
 ## Running
 
+The benchmark is a small Node.js project (Node.js 20 or newer). In a checkout that contains it:
+
+```bash
+npm ci
+```
+
 ```bash
 npm run build
 ```
@@ -15,22 +21,23 @@ node dist/benchmark/run.js --check-cases
 ```
 
 ```bash
-node dist/benchmark/run.js --split test --out benchmark/results/local/test.json
-```
-
-```bash
-node dist/benchmark/run.js --split test --adapter path/to/other-adapter.mjs
+node dist/benchmark/run.js --adapter path/to/adapter.mjs --split test --out benchmark/results/local/test.json
 ```
 
 | Option | Meaning |
 | --- | --- |
+| `--adapter <file>` | Adapter module for the implementation to measure (required). |
 | `--split dev\|test\|all` | Which cases to run (default `all`). |
 | `--case <text>` | Only cases whose id contains the text. |
-| `--adapter <file>` | Adapter module (default: `benchmark/adapters/text-quality-guard.mjs`, this repository's server). |
+| `--verbose` | Print every case with its missed issues, false flags and findings. |
 | `--out <file>` | Also write the per-case scores and the summary as JSON. |
-| `--direct [--no-model] [--model <file>] [--verbose]` | This repository only: run the validator in-process, optionally printing every finding. |
+| `--check-cases` | Check that the case files are valid. |
 
-The default adapter passes the environment to the server, so `TQG_MODEL_PATH=... node dist/benchmark/run.js` measures this server with its local model, and `TQG_NO_MODEL=1` without it.
+`adapters/text-quality-guard.mjs` is the adapter for the text-quality-guard server. It runs the server from the current repository, or from the checkout given in `TQG_SERVER_DIR`, and passes the environment on (so `TQG_MODEL_PATH` or `TQG_NO_MODEL=1` decide whether its local model is used):
+
+```bash
+TQG_SERVER_DIR=/path/to/text-quality-guard-mcp node dist/benchmark/run.js --adapter benchmark/adapters/text-quality-guard.mjs --split test
+```
 
 ## Cases
 
@@ -87,7 +94,7 @@ A finding is located by its character offsets (`start`, `end`), or by its `quote
 
 ## Writing an adapter
 
-An adapter is an ES module whose default export has this shape (see `adapters/text-quality-guard.mjs`):
+An adapter is an ES module whose default export has this shape (see `adapters/text-quality-guard.mjs` for a complete one):
 
 ```js
 export default {

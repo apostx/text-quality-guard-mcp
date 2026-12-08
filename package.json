@@ -15,9 +15,10 @@
     "build": "tsc -p tsconfig.json",
     "start": "node dist/src/index.js",
     "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.test.json",
     "check-cases": "node dist/benchmark/run.js --check-cases",
-    "benchmark": "node dist/benchmark/run.js",
-    "typecheck": "tsc -p tsconfig.test.json"
+    "benchmark": "node dist/benchmark/run.js --adapter benchmark/adapters/text-quality-guard.mjs",
+    "benchmark:direct": "node dist/tools/benchmark-direct.js"
   },
   "repository": {
     "type": "git",

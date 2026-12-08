@@ -1,6 +1,6 @@
 # Benchmark results
 
-Results of this repository's validator (version 0.1.0) on the cases in `cases/`, measured on a 4-core CPU without GPU. Model: `gemma-4-E2B-it-Q4_0.gguf` (see the README). The model's comprehension audit (`TQG_MODEL_AUDIT`) was off, as by default.
+Results of this repository's validator (version 0.1.0) on the benchmark cases in `benchmark/cases/`, measured on a 4-core CPU without GPU. Model: `gemma-4-E2B-it-Q4_0.gguf` (see the README). The model's comprehension audit (`TQG_MODEL_AUDIT`) was off, as by default.
 
 The development cases were used to tune the rules and thresholds; the test cases were not looked at while tuning, so the test columns are the fairer estimate. All cases were written by the author of the validator, which favors it; an independently written case set will give lower numbers.
 
@@ -38,11 +38,13 @@ In development runs, the extra model check for reasoning gaps and missing backgr
 ## Reproducing
 
 ```bash
-node dist/benchmark/run.js --direct --no-model --split test
+TQG_NO_MODEL=1 npm run benchmark -- --split test
 ```
 
 ```bash
-TQG_MODEL_PATH=models/gemma-4-E2B-it-Q4_0.gguf node dist/benchmark/run.js --split test
+TQG_MODEL_PATH=models/gemma-4-E2B-it-Q4_0.gguf npm run benchmark -- --split test
 ```
+
+`npm run benchmark:direct -- --split test --verbose` runs the validator in-process and prints every finding with its category, confidence and source.
 
 Results are deterministic for a given model file and machine type (greedy decoding with a fixed seed); timings vary with the CPU.

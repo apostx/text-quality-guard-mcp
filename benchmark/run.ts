@@ -1,11 +1,10 @@
 /**
- * Benchmark runner.
+ * Benchmark runner: measures any MCP server through an adapter.
  *
  *   node dist/benchmark/run.js --check-cases
- *   node dist/benchmark/run.js [--split dev|test|all] [--adapter path/to/adapter.mjs] [--out results.json]
- *   node dist/benchmark/run.js --direct [--no-model] [--model path.gguf]   (this repository only, in-process)
+ *   node dist/benchmark/run.js --adapter path/to/adapter.mjs [--split dev|test|all] [--case <id part>] [--verbose] [--out results.json]
  *
- * An adapter starts any MCP server over stdio and maps cases to its tool; see benchmark/README.md.
+ * An adapter starts the MCP server over stdio and maps cases to its tool; see benchmark/README.md.
  */
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, isAbsolute, join, resolve } from "node:path";
@@ -32,9 +31,14 @@ export interface Adapter {
   fromResult(result: unknown, testCase: BenchmarkCase): NormalizedResult;
 }
 
+const USAGE = `Usage:
+  node dist/benchmark/run.js --check-cases
+  node dist/benchmark/run.js --adapter <adapter.mjs> [--split dev|test|all] [--case <id part>] [--verbose] [--out <file.json>]`;
+
+// Compiled to dist/benchmark/run.js; the cases stay in benchmark/cases.
 const here = dirname(fileURLToPath(import.meta.url));
-const repoRoot = resolve(here, "..", "..");
-const casesRoot = join(repoRoot, "benchmark", "cases");
+export const repoRoot = resolve(here, "..", "..");
+export const casesRoot = join(repoRoot, "benchmark", "cases");
 
 function arg(name: string): string | undefined {
   const argv = process.argv.slice(2);
@@ -46,7 +50,20 @@ function flag(name: string): boolean {
   return process.argv.slice(2).includes(name);
 }
 
-async function runWithMcp(adapter: Adapter, cases: BenchmarkCase[]): Promise<CaseScore[]> {
+/** Prints what an implementation reported for one case (with --verbose). */
+export function reportCase(testCase: BenchmarkCase, score: CaseScore, result: NormalizedResult | null): void {
+  const lines = [
+    `## ${testCase.id} verdict=${score.verdict} (expected ${score.expectedVerdict}) missed=${JSON.stringify(score.missed.map((m) => m.anchor))} falseFlags=${JSON.stringify(score.falseFlags)}`,
+  ];
+  for (const f of result?.findings ?? []) {
+    const passage = f.quote ?? (typeof f.start === "number" && typeof f.end === "number" ? testCase.text.slice(f.start, f.end) : "");
+    lines.push(`   ${f.severity ?? "-"} ${f.group ?? "-"} "${passage}"`);
+  }
+  if (score.error) lines.push(`   error: ${score.error}`);
+  process.stderr.write(`\n${lines.join("\n")}\n`);
+}
+
+async function runWithMcp(adapter: Adapter, cases: BenchmarkCase[], verbose: boolean): Promise<CaseScore[]> {
   const transport = new StdioClientTransport({
     command: adapter.server.command,
     args: adapter.server.args ?? [],
@@ -60,18 +77,23 @@ async function runWithMcp(adapter: Adapter, cases: BenchmarkCase[]): Promise<Cas
   try {
     for (const testCase of cases) {
       const started = Date.now();
+      let normalized: NormalizedResult | null = null;
+      let score: CaseScore;
       try {
         const result = await client.callTool(
           { name: adapter.toolName, arguments: adapter.toArguments(testCase) },
           undefined,
           { timeout: adapter.timeoutMs ?? 300_000 },
         );
-        scores.push(scoreCase(testCase, adapter.fromResult(result, testCase), Date.now() - started));
+        normalized = adapter.fromResult(result, testCase);
+        score = scoreCase(testCase, normalized, Date.now() - started);
       } catch (error) {
         const message = error instanceof Error ? error.message : String(error);
-        scores.push(scoreCase(testCase, null, Date.now() - started, message));
+        score = scoreCase(testCase, null, Date.now() - started, message);
       }
-      process.stderr.write(".");
+      scores.push(score);
+      if (verbose) reportCase(testCase, score, normalized);
+      else process.stderr.write(".");
     }
   } finally {
     process.stderr.write("\n");
@@ -80,75 +102,10 @@ async function runWithMcp(adapter: Adapter, cases: BenchmarkCase[]): Promise<Cas
   return scores;
 }
 
-async function runDirect(cases: BenchmarkCase[]): Promise<{ name: string; scores: CaseScore[] }> {
-  const { validateText } = await import("../src/validate.js");
-  const { loadConfig, createModel } = await import("../src/config.js");
-  const argv = process.argv.slice(2);
-  const config = loadConfig(process.env, argv);
-  const setup = createModel(config);
-  const scores: CaseScore[] = [];
-  try {
-    for (const testCase of cases) {
-      const started = Date.now();
-      const result = await validateText(
-        testCase.text,
-        testCase.audience as Parameters<typeof validateText>[1],
-        { model: setup.analyzer, ...(setup.reason ? { modelUnavailableReason: setup.reason } : {}) },
-        { maxFindings: config.maxFindings },
-      );
-      const normalized: NormalizedResult = {
-        verdict: result.verdict,
-        findings: result.findings.map((f) => ({ start: f.start, end: f.end, quote: f.quote, group: f.group, severity: f.severity })),
-      };
-      const score = scoreCase(testCase, normalized, Date.now() - started);
-      scores.push(score);
-      if (flag("--verbose")) {
-        process.stderr.write(
-          `\n## ${testCase.id} verdict=${result.verdict} (expected ${testCase.expected.verdict}) missed=${JSON.stringify(score.missed.map((m) => m.anchor))} falseFlags=${JSON.stringify(score.falseFlags)}\n` +
-            result.findings.map((f) => `   ${f.severity}/${f.confidence} ${f.category} [${f.source}] "${f.quote}"`).join("\n") +
-            "\n",
-        );
-      } else {
-        process.stderr.write(".");
-      }
-    }
-  } finally {
-    process.stderr.write("\n");
-    await setup.model?.unload();
-  }
-  const name = `text-quality-guard (direct, ${setup.analyzer ? `model: ${setup.analyzer.modelName}` : "rules only"})`;
-  return { name, scores };
-}
-
-async function main(): Promise<void> {
-  const split = (arg("--split") ?? "all") as "dev" | "test" | "all";
-  const cases = loadCases(casesRoot, split);
-  if (flag("--check-cases")) {
-    const errors = checkCases(loadCases(casesRoot, "all"));
-    if (errors.length > 0) {
-      console.error(errors.join("\n"));
-      process.exitCode = 1;
-    } else {
-      console.log(`${cases.length} cases OK`);
-    }
-    return;
-  }
-  const only = arg("--case");
-  const selected = only ? cases.filter((c) => c.id.includes(only)) : cases;
-
-  let name: string;
-  let scores: CaseScore[];
-  if (flag("--direct")) {
-    ({ name, scores } = await runDirect(selected));
-  } else {
-    const adapterPath = arg("--adapter") ?? join(repoRoot, "benchmark", "adapters", "text-quality-guard.mjs");
-    const url = pathToFileURL(isAbsolute(adapterPath) ? adapterPath : resolve(adapterPath)).href;
-    const adapter = (await import(url)).default as Adapter;
-    name = adapter.name;
-    scores = await runWithMcp(adapter, selected);
-  }
+/** Prints the summary and writes the JSON report if --out is given. */
+export function finish(name: string, splitLabel: string, split: string, scores: CaseScore[]): void {
   const summary = summarize(scores);
-  console.log(formatSummary(name, only ? `${split}, filter "${only}"` : split, summary));
+  console.log(formatSummary(name, splitLabel, summary));
   const out = arg("--out");
   if (out) {
     mkdirSync(dirname(resolve(out)), { recursive: true });
@@ -156,7 +113,47 @@ async function main(): Promise<void> {
   }
 }
 
-main().catch((error: unknown) => {
-  console.error(error);
-  process.exitCode = 1;
-});
+/** Cases selected by --split and --case. */
+export function selectCases(): { cases: BenchmarkCase[]; split: string; label: string } {
+  const split = (arg("--split") ?? "all") as "dev" | "test" | "all";
+  const cases = loadCases(casesRoot, split);
+  const only = arg("--case");
+  return {
+    cases: only ? cases.filter((c) => c.id.includes(only)) : cases,
+    split,
+    label: only ? `${split}, filter "${only}"` : split,
+  };
+}
+
+async function main(): Promise<void> {
+  if (flag("--check-cases")) {
+    const all = loadCases(casesRoot, "all");
+    const errors = checkCases(all);
+    if (errors.length > 0) {
+      console.error(errors.join("\n"));
+      process.exitCode = 1;
+    } else {
+      console.log(`${all.length} cases OK`);
+    }
+    return;
+  }
+  const adapterPath = arg("--adapter");
+  if (!adapterPath) {
+    console.error(USAGE);
+    process.exitCode = 2;
+    return;
+  }
+  const { cases, split, label } = selectCases();
+  const url = pathToFileURL(isAbsolute(adapterPath) ? adapterPath : resolve(adapterPath)).href;
+  const adapter = (await import(url)).default as Adapter;
+  const scores = await runWithMcp(adapter, cases, flag("--verbose"));
+  finish(adapter.name, label, split, scores);
+}
+
+// Run only when executed directly, not when imported by other tools.
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main().catch((error: unknown) => {
+    console.error(error);
+    process.exitCode = 1;
+  });
+}

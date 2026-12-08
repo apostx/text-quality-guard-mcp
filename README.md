@@ -173,7 +173,7 @@ Configuration comes from whoever starts the server (environment variables or arg
 
 `benchmark/` holds 40 annotated cases (20 for development, 20 held out for testing) across subjects, reader profiles and text types, including pairs of the same text for different readers and prompt-injection attempts. The runner can test any MCP server through a small adapter, so other implementations can be measured the same way. See [benchmark/README.md](benchmark/README.md).
 
-Results on the held-out test cases (details in [benchmark/RESULTS.md](benchmark/RESULTS.md)):
+Results on the held-out test cases (details in [docs/BENCHMARK-RESULTS.md](docs/BENCHMARK-RESULTS.md)):
 
 | | Rules only | With local model |
 | --- | --- | --- |
@@ -203,6 +203,10 @@ npm run typecheck
 npm run benchmark -- --split dev
 ```
 
+```bash
+npm run benchmark:direct -- --split dev --verbose
+```
+
 | Path | Content |
 | --- | --- |
 | `src/index.ts`, `src/server.ts` | MCP server (stdio), tools and prompt |
@@ -211,7 +215,8 @@ npm run benchmark -- --split dev
 | `src/model/` | Local model engine and the model tasks |
 | `src/lexicon/`, `data/` | Word frequencies and word lists |
 | `src/guidelines.ts` | Writing guidelines per reader |
-| `benchmark/` | Cases, scoring, runner, adapters |
+| `benchmark/` | Implementation-neutral benchmark: cases, scoring, runner, adapters (also kept on its own branch) |
+| `tools/` | In-process benchmark runner for development |
 | `test/` | Unit, server and security tests |
 | `scripts/` | Generators for the word list and the benchmark cases |
 
