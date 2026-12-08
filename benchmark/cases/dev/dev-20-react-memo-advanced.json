@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "dev-20-react-memo-advanced",
+  "split": "dev",
+  "textType": "how-to",
+  "domain": "React",
+  "audience": {
+    "subjectLevel": "advanced",
+    "languageLevel": "C1",
+    "detailLevel": "brief",
+    "subject": "React"
+  },
+  "text": "Memoize the selector with `useMemo` so the derived list keeps a stable reference. Otherwise every render creates a new array, the child's `React.memo` comparison fails, and you get unnecessary re-renders.",
+  "expected": {
+    "verdict": "pass",
+    "issues": [],
+    "mustNotFlag": [
+      {
+        "anchor": "Memoize"
+      },
+      {
+        "anchor": "useMemo"
+      },
+      {
+        "anchor": "stable reference"
+      },
+      {
+        "anchor": "re-renders"
+      },
+      {
+        "anchor": "selector"
+      }
+    ]
+  }
+}

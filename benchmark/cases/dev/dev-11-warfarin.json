@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "id": "dev-11-warfarin",
+  "split": "dev",
+  "textType": "explanation",
+  "domain": "medicine",
+  "audience": {
+    "subjectLevel": "none",
+    "languageLevel": "B1",
+    "detailLevel": "standard",
+    "subject": "medication safety"
+  },
+  "text": "Warfarin is an anticoagulant with a narrow therapeutic index, so patients need regular INR monitoring. Its effect is potentiated by CYP2C9 inhibitors.",
+  "expected": {
+    "verdict": "needs_revision",
+    "issues": [
+      {
+        "anchor": "anticoagulant",
+        "groups": [
+          "terminology"
+        ]
+      },
+      {
+        "anchor": "narrow therapeutic index",
+        "groups": [
+          "terminology"
+        ]
+      },
+      {
+        "anchor": "INR",
+        "groups": [
+          "terminology"
+        ]
+      },
+      {
+        "anchor": "potentiated",
+        "groups": [
+          "language",
+          "terminology"
+        ]
+      },
+      {
+        "anchor": "CYP2C9 inhibitors",
+        "groups": [
+          "terminology"
+        ]
+      },
+      {
+        "anchor": "Warfarin",
+        "groups": [
+          "terminology"
+        ],
+        "note": "drug name never explained for a reader with no background"
+      }
+    ],
+    "mustNotFlag": [
+      {
+        "anchor": "patients"
+      },
+      {
+        "anchor": "regular"
+      }
+    ]
+  }
+}

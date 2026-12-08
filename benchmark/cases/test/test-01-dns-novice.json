@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "id": "test-01-dns-novice",
+  "split": "test",
+  "textType": "explanation",
+  "domain": "networking",
+  "audience": {
+    "subjectLevel": "none",
+    "languageLevel": "B1",
+    "detailLevel": "standard",
+    "subject": "how the internet works"
+  },
+  "text": "When you type a web address, your browser queries a recursive resolver, which walks the DNS hierarchy from the root servers to the authoritative nameserver and returns an A record with the IP address.",
+  "expected": {
+    "verdict": "needs_revision",
+    "issues": [
+      {
+        "anchor": "recursive resolver",
+        "groups": [
+          "terminology"
+        ]
+      },
+      {
+        "anchor": "DNS hierarchy",
+        "groups": [
+          "terminology"
+        ]
+      },
+      {
+        "anchor": "root servers",
+        "groups": [
+          "terminology"
+        ]
+      },
+      {
+        "anchor": "authoritative nameserver",
+        "groups": [
+          "terminology"
+        ]
+      },
+      {
+        "anchor": "A record",
+        "groups": [
+          "terminology"
+        ]
+      },
+      {
+        "anchor": "which walks the DNS hierarchy from the root servers to the authoritative nameserver",
+        "groups": [
+          "language",
+          "density"
+        ],
+        "note": "34 words and five new terms in one sentence for a B1 reader"
+      }
+    ],
+    "mustNotFlag": [
+      {
+        "anchor": "web address"
+      },
+      {
+        "anchor": "browser"
+      }
+    ]
+  },
+  "pairId": "dns"
+}

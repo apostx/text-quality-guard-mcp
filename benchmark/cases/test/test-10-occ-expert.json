@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "test-10-occ-expert",
+  "split": "test",
+  "textType": "how-to",
+  "domain": "databases",
+  "audience": {
+    "subjectLevel": "expert",
+    "languageLevel": "C1",
+    "detailLevel": "brief",
+    "subject": "databases"
+  },
+  "text": "Use optimistic concurrency control: read the row's version column, and include it in the UPDATE's WHERE clause; if zero rows are affected, another transaction won the race, so retry.",
+  "expected": {
+    "verdict": "pass",
+    "issues": [],
+    "mustNotFlag": [
+      {
+        "anchor": "optimistic concurrency control"
+      },
+      {
+        "anchor": "WHERE clause"
+      },
+      {
+        "anchor": "transaction"
+      },
+      {
+        "anchor": "version column"
+      }
+    ]
+  },
+  "pairId": "occ"
+}

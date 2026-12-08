@@ -1,0 +1,42 @@
+{
+  "name": "text-quality-guard-mcp",
+  "version": "0.1.0",
+  "description": "Local MCP server that checks whether a text is understandable for a given reader (subject knowledge, English level, detail).",
+  "type": "module",
+  "license": "UNLICENSED",
+  "private": true,
+  "bin": {
+    "text-quality-guard-mcp": "dist/src/index.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/src/index.js",
+    "test": "vitest run",
+    "check-cases": "node dist/benchmark/run.js --check-cases",
+    "benchmark": "node dist/benchmark/run.js",
+    "typecheck": "tsc -p tsconfig.test.json"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/apostx/text-quality-guard-mcp.git"
+  },
+  "config": {
+    "nodeLlamaCppPostinstall": "skip"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "node-llama-cpp": "3.22.4",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  },
+  "overrides": {
+    "tar": "8.1.5"
+  }
+}

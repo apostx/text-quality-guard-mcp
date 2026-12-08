@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "dev-02-tcp-handshake-expert",
+  "split": "dev",
+  "textType": "explanation",
+  "domain": "networking",
+  "audience": {
+    "subjectLevel": "expert",
+    "languageLevel": "C1",
+    "detailLevel": "standard",
+    "subject": "computer networking"
+  },
+  "text": "TCP establishes a connection using a three-way handshake. The client sends a SYN packet with an initial sequence number, the server replies with a SYN-ACK, and the client confirms with an ACK. Only then can data flow over the socket.",
+  "expected": {
+    "verdict": "pass",
+    "issues": [],
+    "mustNotFlag": [
+      {
+        "anchor": "TCP"
+      },
+      {
+        "anchor": "SYN packet"
+      },
+      {
+        "anchor": "SYN-ACK"
+      },
+      {
+        "anchor": "socket"
+      },
+      {
+        "anchor": "sequence number"
+      }
+    ]
+  },
+  "pairId": "tcp"
+}

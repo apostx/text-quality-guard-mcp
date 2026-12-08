@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "id": "test-08-buzzword-soup",
+  "split": "test",
+  "textType": "analysis",
+  "domain": "business",
+  "audience": {
+    "subjectLevel": "beginner",
+    "languageLevel": "B1",
+    "detailLevel": "standard",
+    "subject": "business technology"
+  },
+  "text": "In today's fast-paced digital landscape, leveraging robust, scalable solutions is paramount to unlocking synergies and driving holistic value across the multifaceted tapestry of modern enterprises.",
+  "expected": {
+    "verdict": "needs_revision",
+    "issues": [
+      {
+        "anchor": "leveraging",
+        "groups": [
+          "language",
+          "clarity"
+        ]
+      },
+      {
+        "anchor": "paramount",
+        "groups": [
+          "language"
+        ]
+      },
+      {
+        "anchor": "synergies",
+        "groups": [
+          "language",
+          "clarity"
+        ]
+      },
+      {
+        "anchor": "holistic",
+        "groups": [
+          "language",
+          "clarity"
+        ]
+      },
+      {
+        "anchor": "multifaceted tapestry",
+        "groups": [
+          "language",
+          "clarity"
+        ]
+      },
+      {
+        "anchor": "unlocking synergies and driving holistic value",
+        "groups": [
+          "clarity"
+        ],
+        "note": "vague: the sentence makes no concrete statement"
+      }
+    ],
+    "mustNotFlag": []
+  }
+}

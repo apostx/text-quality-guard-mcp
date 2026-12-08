@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "dev-14-caching-repetition",
+  "split": "dev",
+  "textType": "explanation",
+  "domain": "software performance",
+  "audience": {
+    "subjectLevel": "intermediate",
+    "languageLevel": "B2",
+    "detailLevel": "brief",
+    "subject": "software performance"
+  },
+  "text": "Caching stores the results of expensive operations so they can be reused. In other words, a cache keeps results of costly work so that it can be used again later. This means that caching saves the results of expensive operations for reuse. Use a cache when the same data is requested often.",
+  "expected": {
+    "verdict": "needs_revision",
+    "issues": [
+      {
+        "anchor": "In other words, a cache keeps results of costly work so that it can be used again later.",
+        "groups": [
+          "redundancy"
+        ]
+      },
+      {
+        "anchor": "This means that caching saves the results of expensive operations for reuse.",
+        "groups": [
+          "redundancy"
+        ]
+      }
+    ],
+    "mustNotFlag": [
+      {
+        "anchor": "Caching"
+      },
+      {
+        "anchor": "expensive operations"
+      }
+    ]
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "id": "dev-17-entropy-abstract",
+  "split": "dev",
+  "textType": "explanation",
+  "domain": "physics",
+  "audience": {
+    "subjectLevel": "none",
+    "languageLevel": "B2",
+    "detailLevel": "standard",
+    "subject": "thermodynamics"
+  },
+  "text": "Entropy is a measure of the number of microstates compatible with a given macrostate. Systems evolve toward macrostates with more microstates simply because there are more of them.",
+  "expected": {
+    "verdict": "needs_revision",
+    "issues": [
+      {
+        "anchor": "microstates",
+        "groups": [
+          "terminology"
+        ],
+        "note": "used to define entropy without being explained"
+      },
+      {
+        "anchor": "macrostate",
+        "groups": [
+          "terminology"
+        ]
+      },
+      {
+        "anchor": "simply because there are more of them",
+        "groups": [
+          "logic",
+          "clarity"
+        ],
+        "note": "the key idea is asserted, not explained; no example"
+      }
+    ],
+    "mustNotFlag": [
+      {
+        "anchor": "number"
+      }
+    ]
+  }
+}

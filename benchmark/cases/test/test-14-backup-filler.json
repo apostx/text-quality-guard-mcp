@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "test-14-backup-filler",
+  "split": "test",
+  "textType": "explanation",
+  "domain": "IT basics",
+  "audience": {
+    "subjectLevel": "beginner",
+    "languageLevel": "B2",
+    "detailLevel": "brief",
+    "subject": "computer basics"
+  },
+  "text": "It is important to note that backups are important. Backups are copies of your files. It is worth mentioning that backups are copies that you keep in case your files are lost. Keep at least one backup in a different place.",
+  "expected": {
+    "verdict": "needs_revision",
+    "issues": [
+      {
+        "anchor": "It is important to note that backups are important.",
+        "groups": [
+          "redundancy",
+          "clarity"
+        ]
+      },
+      {
+        "anchor": "It is worth mentioning that backups are copies that you keep in case your files are lost.",
+        "groups": [
+          "redundancy"
+        ]
+      }
+    ],
+    "mustNotFlag": [
+      {
+        "anchor": "Backups are copies of your files."
+      }
+    ]
+  }
+}

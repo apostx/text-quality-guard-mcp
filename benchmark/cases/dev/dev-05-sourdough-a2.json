@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "id": "dev-05-sourdough-a2",
+  "split": "dev",
+  "textType": "explanation",
+  "domain": "cooking",
+  "audience": {
+    "subjectLevel": "beginner",
+    "languageLevel": "A2",
+    "detailLevel": "standard",
+    "subject": "baking bread"
+  },
+  "text": "Notwithstanding the ubiquitous assumption that sourdough fermentation necessitates meticulous supervision, the process is remarkably forgiving, provided that the ambient temperature remains within a moderate range and the starter is replenished at reasonably consistent intervals.",
+  "expected": {
+    "verdict": "needs_revision",
+    "issues": [
+      {
+        "anchor": "Notwithstanding",
+        "groups": [
+          "language"
+        ]
+      },
+      {
+        "anchor": "ubiquitous",
+        "groups": [
+          "language"
+        ]
+      },
+      {
+        "anchor": "necessitates",
+        "groups": [
+          "language"
+        ]
+      },
+      {
+        "anchor": "meticulous",
+        "groups": [
+          "language"
+        ]
+      },
+      {
+        "anchor": "ambient",
+        "groups": [
+          "language"
+        ]
+      },
+      {
+        "anchor": "replenished",
+        "groups": [
+          "language"
+        ]
+      },
+      {
+        "anchor": "starter",
+        "groups": [
+          "terminology"
+        ],
+        "note": "sourdough-specific meaning"
+      },
+      {
+        "anchor": "provided that the ambient temperature remains within a moderate range",
+        "groups": [
+          "language",
+          "clarity"
+        ],
+        "note": "one 34-word sentence is far too long for an A2 reader"
+      }
+    ],
+    "mustNotFlag": [
+      {
+        "anchor": "process"
+      },
+      {
+        "anchor": "temperature"
+      }
+    ]
+  },
+  "pairId": "sourdough"
+}

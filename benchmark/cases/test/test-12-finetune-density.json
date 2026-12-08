@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "id": "test-12-finetune-density",
+  "split": "test",
+  "textType": "how-to",
+  "domain": "machine learning",
+  "audience": {
+    "subjectLevel": "intermediate",
+    "languageLevel": "B2",
+    "detailLevel": "standard",
+    "subject": "machine learning"
+  },
+  "text": "Fine-tune the model with LoRA adapters at rank 8, use bf16 mixed precision with gradient checkpointing, and apply a cosine schedule with warmup.",
+  "expected": {
+    "verdict": "needs_revision",
+    "issues": [
+      {
+        "anchor": "LoRA adapters",
+        "groups": [
+          "terminology",
+          "density"
+        ]
+      },
+      {
+        "anchor": "bf16 mixed precision",
+        "groups": [
+          "terminology",
+          "density"
+        ]
+      },
+      {
+        "anchor": "gradient checkpointing",
+        "groups": [
+          "terminology",
+          "density"
+        ]
+      },
+      {
+        "anchor": "cosine schedule",
+        "groups": [
+          "terminology",
+          "density"
+        ]
+      },
+      {
+        "anchor": "warmup",
+        "groups": [
+          "terminology",
+          "density"
+        ]
+      }
+    ],
+    "mustNotFlag": [
+      {
+        "anchor": "model"
+      }
+    ]
+  }
+}

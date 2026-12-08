@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "dev-18-git-reset-intermediate",
+  "split": "dev",
+  "textType": "how-to",
+  "domain": "git",
+  "audience": {
+    "subjectLevel": "intermediate",
+    "languageLevel": "B2",
+    "detailLevel": "standard",
+    "subject": "git"
+  },
+  "text": "To undo your last commit but keep the changes in your working directory, run `git reset --soft HEAD~1`. The commit disappears from the branch history, but the files stay as they are, so you can edit them and commit again.",
+  "expected": {
+    "verdict": "pass",
+    "issues": [],
+    "mustNotFlag": [
+      {
+        "anchor": "commit"
+      },
+      {
+        "anchor": "working directory"
+      },
+      {
+        "anchor": "branch history"
+      },
+      {
+        "anchor": "HEAD~1"
+      }
+    ]
+  }
+}

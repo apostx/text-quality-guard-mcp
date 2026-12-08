@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "test-13-http-cache-intermediate",
+  "split": "test",
+  "textType": "how-to",
+  "domain": "web development",
+  "audience": {
+    "subjectLevel": "intermediate",
+    "languageLevel": "B2",
+    "detailLevel": "standard",
+    "subject": "web development"
+  },
+  "text": "Set the `Cache-Control: max-age=3600` header on static files. Then browsers can reuse them for an hour without asking the server again. For files that change often, use a shorter time. You can also add a version number to the file name, so that browsers download the new file after each release.",
+  "expected": {
+    "verdict": "pass",
+    "issues": [],
+    "mustNotFlag": [
+      {
+        "anchor": "Cache-Control"
+      },
+      {
+        "anchor": "max-age=3600"
+      },
+      {
+        "anchor": "header"
+      },
+      {
+        "anchor": "static files"
+      }
+    ]
+  }
+}

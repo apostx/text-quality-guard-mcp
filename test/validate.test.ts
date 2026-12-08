@@ -1,0 +1,106 @@
+import { describe, expect, it } from "vitest";
+import { validateText } from "../src/validate.js";
+import type { ValidationResult } from "../src/types.js";
+
+const rulesOnly = { model: null, modelUnavailableReason: "no local model configured" };
+
+function expectExactOffsets(text: string, result: ValidationResult) {
+  for (const f of result.findings) {
+    expect(f.start).toBeGreaterThanOrEqual(0);
+    expect(f.end).toBeLessThanOrEqual(text.length);
+    expect(f.end).toBeGreaterThan(f.start);
+    const passage = text.slice(f.start, f.end).replace(/\s+/g, " ").trim();
+    expect(passage.startsWith(f.quote.split(" ... ")[0]!)).toBe(true);
+  }
+}
+
+const TCP = "TCP establishes a connection using a three-way handshake. The client sends a SYN packet, the server replies with a SYN-ACK, and the client confirms with an ACK.";
+
+describe("validateText (rules only)", () => {
+  it("reports unexplained acronyms for a reader with no background", async () => {
+    const result = await validateText(TCP, { subjectLevel: "none", languageLevel: "B2", subject: "computer networking" }, rulesOnly);
+    expect(result.verdict).toBe("needs_revision");
+    const terms = result.findings.filter((f) => f.category === "unexplained_term").map((f) => f.quote);
+    expect(terms).toEqual(expect.arrayContaining(["TCP", "SYN-ACK", "ACK"]));
+    expectExactOffsets(TCP, result);
+    expect(result.reliability.model).toBeNull();
+    expect(result.reliability.checksSkipped).toContain("model_term_rating");
+  });
+
+  it("does not ask an expert for definitions", async () => {
+    const result = await validateText(TCP, { subjectLevel: "expert", languageLevel: "C2", subject: "computer networking" }, rulesOnly);
+    expect(result.findings.filter((f) => f.group === "terminology")).toEqual([]);
+    expect(result.verdict).toBe("pass");
+  });
+
+  it("respects concepts the reader already knows", async () => {
+    const result = await validateText(
+      TCP,
+      { subjectLevel: "none", languageLevel: "B2", knownConcepts: ["TCP", "SYN packet", "SYN-ACK", "ACK"] },
+      rulesOnly,
+    );
+    const quotes = result.findings.filter((f) => f.group === "terminology").map((f) => f.quote);
+    expect(quotes).not.toContain("TCP");
+    expect(quotes).not.toContain("ACK");
+  });
+
+  it("reports unnecessary definitions for experts", async () => {
+    const text = "A database is an organized collection of data. Add an index to the orders table to speed up the query.";
+    const result = await validateText(text, { subjectLevel: "expert", languageLevel: "C2", detailLevel: "brief" }, rulesOnly);
+    expect(result.findings.map((f) => f.category)).toContain("unnecessary_explanation");
+  });
+
+  it("adapts sentence checks to the English level", async () => {
+    const text =
+      "Although the starter may look inactive after a cold night, it usually recovers within a few hours once it is moved to a warmer place and fed with fresh flour and water.";
+    const a2 = await validateText(text, { subjectLevel: "beginner", languageLevel: "A2" }, rulesOnly);
+    const c2 = await validateText(text, { subjectLevel: "beginner", languageLevel: "C2" }, rulesOnly);
+    expect(a2.findings.map((f) => f.category)).toContain("complex_sentence");
+    expect(c2.findings.map((f) => f.category)).not.toContain("complex_sentence");
+  });
+
+  it("reports filler phrases and plain-language alternatives", async () => {
+    const text = "It is important to note that you should utilize the backup tool in order to keep your files safe.";
+    const result = await validateText(text, { subjectLevel: "beginner", languageLevel: "B1" }, rulesOnly);
+    const categories = result.findings.map((f) => f.category);
+    expect(categories).toContain("filler_phrase");
+    expect(categories).toContain("unnecessary_complexity");
+    expectExactOffsets(text, result);
+  });
+
+  it("ignores code blocks and inline code", async () => {
+    const text = "Run the command below to list the files.\n\n```\nkubectl get pods -n kube-system --field-selector=status.phase!=Running\n```\n";
+    const result = await validateText(text, { subjectLevel: "none", languageLevel: "B1" }, rulesOnly);
+    for (const f of result.findings) expect(f.start).toBeLessThan(text.indexOf("```"));
+  });
+
+  it("says when the text is not English or too short", async () => {
+    const hungarian = await validateText(
+      "Ez egy magyar nyelvű szöveg, amelyet a validátor nem tud megbízhatóan ellenőrizni, mert csak angolul működik.",
+      undefined,
+      rulesOnly,
+    );
+    expect(hungarian.reliability.level).toBe("low");
+    const short = await validateText("Hello there.", undefined, rulesOnly);
+    expect(short.reliability.level).toBe("low");
+  });
+
+  it("handles empty-ish input without failing", async () => {
+    const result = await validateText("   \n\n  ", undefined, rulesOnly);
+    expect(result.findings).toEqual([]);
+    expect(result.verdict).toBe("pass");
+  });
+
+  it("limits the number of findings and counts the rest", async () => {
+    const text = Array.from({ length: 30 }, (_, i) => `Configure the XQ${i}Z module.`).join(" ");
+    const result = await validateText(text, { subjectLevel: "none" }, rulesOnly, { maxFindings: 3 });
+    expect(result.findings.length).toBe(3);
+    expect(result.omittedFindings).toBeGreaterThan(0);
+  });
+
+  it("is deterministic", async () => {
+    const a = await validateText(TCP, { subjectLevel: "beginner" }, rulesOnly);
+    const b = await validateText(TCP, { subjectLevel: "beginner" }, rulesOnly);
+    expect({ ...a, durationMs: 0 }).toEqual({ ...b, durationMs: 0 });
+  });
+});

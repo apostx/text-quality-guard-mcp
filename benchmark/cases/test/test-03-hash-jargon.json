@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "id": "test-03-hash-jargon",
+  "split": "test",
+  "textType": "explanation",
+  "domain": "cryptography",
+  "audience": {
+    "subjectLevel": "beginner",
+    "languageLevel": "B2",
+    "detailLevel": "standard",
+    "subject": "cryptography"
+  },
+  "text": "A hash function is a one-way function that maps input of arbitrary length to a fixed-size digest, and a good one is collision-resistant.",
+  "expected": {
+    "verdict": "needs_revision",
+    "issues": [
+      {
+        "anchor": "one-way function",
+        "groups": [
+          "terminology"
+        ],
+        "note": "the definition relies on another unexplained term"
+      },
+      {
+        "anchor": "digest",
+        "groups": [
+          "terminology"
+        ]
+      },
+      {
+        "anchor": "collision-resistant",
+        "groups": [
+          "terminology"
+        ]
+      }
+    ],
+    "mustNotFlag": [
+      {
+        "anchor": "input"
+      }
+    ]
+  }
+}

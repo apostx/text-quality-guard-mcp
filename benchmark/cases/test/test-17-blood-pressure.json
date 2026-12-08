@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "test-17-blood-pressure",
+  "split": "test",
+  "textType": "explanation",
+  "domain": "medicine",
+  "audience": {
+    "subjectLevel": "none",
+    "languageLevel": "B1",
+    "detailLevel": "standard",
+    "subject": "health"
+  },
+  "text": "Blood pressure is the force of your blood pushing against the walls of your blood vessels. Blood vessels are the tubes that carry blood around your body. It is written as two numbers, for example 120/80. The first number is the pressure when your heart beats. The second number is the pressure when your heart rests.",
+  "expected": {
+    "verdict": "pass",
+    "issues": [],
+    "mustNotFlag": [
+      {
+        "anchor": "Blood pressure"
+      },
+      {
+        "anchor": "blood vessels"
+      },
+      {
+        "anchor": "120/80"
+      }
+    ]
+  }
+}

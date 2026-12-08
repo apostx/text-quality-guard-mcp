@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "id": "test-05-crispr",
+  "split": "test",
+  "textType": "explanation",
+  "domain": "biology",
+  "audience": {
+    "subjectLevel": "none",
+    "languageLevel": "B1",
+    "detailLevel": "standard",
+    "subject": "gene editing"
+  },
+  "text": "CRISPR-Cas9 uses a guide RNA to direct the Cas9 nuclease to a complementary DNA sequence adjacent to a PAM site, where it introduces a double-strand break that is repaired by NHEJ or HDR.",
+  "expected": {
+    "verdict": "needs_revision",
+    "issues": [
+      {
+        "anchor": "CRISPR-Cas9",
+        "groups": [
+          "terminology"
+        ]
+      },
+      {
+        "anchor": "guide RNA",
+        "groups": [
+          "terminology"
+        ]
+      },
+      {
+        "anchor": "Cas9 nuclease",
+        "groups": [
+          "terminology"
+        ]
+      },
+      {
+        "anchor": "complementary DNA sequence",
+        "groups": [
+          "terminology"
+        ]
+      },
+      {
+        "anchor": "PAM site",
+        "groups": [
+          "terminology"
+        ]
+      },
+      {
+        "anchor": "double-strand break",
+        "groups": [
+          "terminology"
+        ]
+      },
+      {
+        "anchor": "NHEJ",
+        "groups": [
+          "terminology"
+        ]
+      },
+      {
+        "anchor": "HDR",
+        "groups": [
+          "terminology"
+        ]
+      },
+      {
+        "anchor": "where it introduces a double-strand break that is repaired by NHEJ or HDR",
+        "groups": [
+          "language",
+          "density"
+        ],
+        "note": "35 words and eight new terms in one sentence for a B1 reader"
+      }
+    ],
+    "mustNotFlag": [
+      {
+        "anchor": "repaired"
+      }
+    ]
+  }
+}

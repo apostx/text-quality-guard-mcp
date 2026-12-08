@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "test-19-readme-intermediate",
+  "split": "test",
+  "textType": "documentation",
+  "domain": "Node.js",
+  "audience": {
+    "subjectLevel": "intermediate",
+    "languageLevel": "B2",
+    "detailLevel": "standard",
+    "subject": "Node.js"
+  },
+  "text": "## Installation\n\nInstall the package with npm:\n\n```bash\nnpm install --save-exact left-pad-ng\n```\n\n## Usage\n\nImport the function and call it with the text, the target length and the padding character. The function adds the padding character to the left side of the text until the text reaches the target length.\n\n```js\nimport { leftPad } from 'left-pad-ng';\nleftPad('7', 3, '0'); // returns '007'\n```",
+  "expected": {
+    "verdict": "pass",
+    "issues": [],
+    "mustNotFlag": [
+      {
+        "anchor": "left-pad-ng"
+      },
+      {
+        "anchor": "leftPad"
+      },
+      {
+        "anchor": "--save-exact"
+      },
+      {
+        "anchor": "padding character"
+      }
+    ]
+  }
+}
