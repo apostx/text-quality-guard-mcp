@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "gpt-15-plain",
+  "split": "external",
+  "textType": "example sentence",
+  "domain": "mixed",
+  "audience": {
+    "subjectLevel": "none",
+    "languageLevel": "B1",
+    "detailLevel": "standard"
+  },
+  "text": "A shop sends a message to another shop. The second shop reads it later.",
+  "expected": {
+    "verdict": "pass",
+    "issues": [],
+    "mustNotFlag": [
+      {
+        "anchor": "shop"
+      }
+    ]
+  },
+  "annotationNotes": "From implementation-gpt test/benchmark.mjs, case \"plain\"; expected rule kinds there: none."
+}

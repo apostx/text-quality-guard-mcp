@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "gpt-22-implicit-missing-mechanism",
+  "split": "external",
+  "textType": "example sentence",
+  "domain": "mixed",
+  "audience": {
+    "subjectLevel": "none",
+    "languageLevel": "B1",
+    "detailLevel": "standard"
+  },
+  "text": "The service makes the data correct by applying the correct procedure.",
+  "expected": {
+    "verdict": "needs_revision",
+    "issues": [
+      {
+        "anchor": "applying the correct procedure",
+        "groups": [
+          "clarity"
+        ]
+      }
+    ],
+    "mustNotFlag": []
+  },
+  "annotationNotes": "From implementation-gpt test/benchmark.mjs, case \"implicit missing mechanism\"; expected rule kinds there: semantic-abstraction."
+}

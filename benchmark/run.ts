@@ -7,13 +7,14 @@
  * An adapter starts the MCP server over stdio and maps cases to its tool; see benchmark/README.md.
  */
 import { mkdirSync, writeFileSync } from "node:fs";
-import { dirname, isAbsolute, join, resolve } from "node:path";
+import { basename, dirname, isAbsolute, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
 import {
   checkCases,
   formatSummary,
+  loadCaseDirectory,
   loadCases,
   scoreCase,
   summarize,
@@ -33,7 +34,8 @@ export interface Adapter {
 
 const USAGE = `Usage:
   node dist/benchmark/run.js --check-cases
-  node dist/benchmark/run.js --adapter <adapter.mjs> [--split dev|test|all] [--case <id part>] [--verbose] [--out <file.json>]`;
+  node dist/benchmark/run.js --adapter <adapter.mjs> [--split dev|test|all] [--case <id part>] [--verbose] [--out <file.json>]
+  node dist/benchmark/run.js --adapter <adapter.mjs> --cases <directory>   (another case set, e.g. benchmark/external/...)`;
 
 // Compiled to dist/benchmark/run.js; the cases stay in benchmark/cases.
 const here = dirname(fileURLToPath(import.meta.url));
@@ -113,10 +115,11 @@ export function finish(name: string, splitLabel: string, split: string, scores: 
   }
 }
 
-/** Cases selected by --split and --case. */
+/** Cases selected by --cases or --split, and --case. */
 export function selectCases(): { cases: BenchmarkCase[]; split: string; label: string } {
-  const split = (arg("--split") ?? "all") as "dev" | "test" | "all";
-  const cases = loadCases(casesRoot, split);
+  const directory = arg("--cases");
+  const split = directory ? basename(resolve(directory)) : ((arg("--split") ?? "all") as "dev" | "test" | "all");
+  const cases = directory ? loadCaseDirectory(resolve(directory)) : loadCases(casesRoot, split as "dev" | "test" | "all");
   const only = arg("--case");
   return {
     cases: only ? cases.filter((c) => c.id.includes(only)) : cases,
@@ -127,7 +130,8 @@ export function selectCases(): { cases: BenchmarkCase[]; split: string; label: s
 
 async function main(): Promise<void> {
   if (flag("--check-cases")) {
-    const all = loadCases(casesRoot, "all");
+    const directory = arg("--cases");
+    const all = directory ? loadCaseDirectory(resolve(directory)) : loadCases(casesRoot, "all");
     const errors = checkCases(all);
     if (errors.length > 0) {
       console.error(errors.join("\n"));

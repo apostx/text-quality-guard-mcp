@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "gpt-03-definition-after-use",
+  "split": "external",
+  "textType": "example sentence",
+  "domain": "mixed",
+  "audience": {
+    "subjectLevel": "none",
+    "languageLevel": "B1",
+    "detailLevel": "standard"
+  },
+  "text": "The cache speeds up reads. A cache is a place where frequently used data is kept.",
+  "expected": {
+    "verdict": "needs_revision",
+    "issues": [
+      {
+        "anchor": "cache",
+        "groups": [
+          "terminology"
+        ]
+      }
+    ],
+    "mustNotFlag": []
+  },
+  "annotationNotes": "From implementation-gpt test/benchmark.mjs, case \"definition after use\"; expected rule kinds there: late-definition."
+}

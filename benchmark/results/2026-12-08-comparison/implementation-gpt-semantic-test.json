@@ -1,0 +1,739 @@
+{
+  "name": "implementation-gpt (MCP, semantic review with gemma-4-e2b)",
+  "split": "test",
+  "date": "2026-12-08T23:47:50.761Z",
+  "summary": {
+    "cases": 20,
+    "errors": 0,
+    "verdictAccuracy": 0.75,
+    "verdictAccuracyNeedsRevision": 1,
+    "verdictAccuracyPass": 0.375,
+    "pairsBothCorrect": "1/2",
+    "recallStrict": 0.185,
+    "recallLenient": 0.296,
+    "recallByGroup": {
+      "clarity": "1/2",
+      "language": "2/8",
+      "logic": "1/2",
+      "prerequisite": "1/1",
+      "redundancy": "0/4",
+      "terminology": "5/37"
+    },
+    "mustNotFlagViolations": "2/40",
+    "cleanCaseAlarmsPerCase": 0.75,
+    "findingsPerCase": 1.75,
+    "unlocatedFindings": 0,
+    "meanDurationMs": 4570,
+    "p95DurationMs": 7135
+  },
+  "scores": [
+    {
+      "id": "test-01-dns-novice",
+      "split": "test",
+      "expectedVerdict": "needs_revision",
+      "verdict": "needs_revision",
+      "verdictCorrect": true,
+      "expectedIssues": 6,
+      "matchedStrict": 1,
+      "matchedLenient": 2,
+      "missed": [
+        {
+          "anchor": "DNS hierarchy",
+          "groups": [
+            "terminology"
+          ]
+        },
+        {
+          "anchor": "root servers",
+          "groups": [
+            "terminology"
+          ]
+        },
+        {
+          "anchor": "authoritative nameserver",
+          "groups": [
+            "terminology"
+          ]
+        },
+        {
+          "anchor": "A record",
+          "groups": [
+            "terminology"
+          ]
+        }
+      ],
+      "byGroup": {
+        "terminology": {
+          "expected": 5,
+          "matched": 0
+        },
+        "language": {
+          "expected": 1,
+          "matched": 1
+        }
+      },
+      "mustNotFlag": 2,
+      "falseFlags": [],
+      "findings": 4,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 4756,
+      "pairId": "dns"
+    },
+    {
+      "id": "test-02-dns-advanced",
+      "split": "test",
+      "expectedVerdict": "pass",
+      "verdict": "needs_revision",
+      "verdictCorrect": false,
+      "expectedIssues": 0,
+      "matchedStrict": 0,
+      "matchedLenient": 0,
+      "missed": [],
+      "byGroup": {},
+      "mustNotFlag": 4,
+      "falseFlags": [
+        "recursive resolver"
+      ],
+      "findings": 1,
+      "unlocated": 0,
+      "cleanCaseAlarms": 1,
+      "durationMs": 4828,
+      "pairId": "dns"
+    },
+    {
+      "id": "test-03-hash-jargon",
+      "split": "test",
+      "expectedVerdict": "needs_revision",
+      "verdict": "needs_revision",
+      "verdictCorrect": true,
+      "expectedIssues": 3,
+      "matchedStrict": 0,
+      "matchedLenient": 0,
+      "missed": [
+        {
+          "anchor": "one-way function",
+          "groups": [
+            "terminology"
+          ]
+        },
+        {
+          "anchor": "digest",
+          "groups": [
+            "terminology"
+          ]
+        },
+        {
+          "anchor": "collision-resistant",
+          "groups": [
+            "terminology"
+          ]
+        }
+      ],
+      "byGroup": {
+        "terminology": {
+          "expected": 3,
+          "matched": 0
+        }
+      },
+      "mustNotFlag": 1,
+      "falseFlags": [],
+      "findings": 1,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 5194
+    },
+    {
+      "id": "test-04-hash-explained",
+      "split": "test",
+      "expectedVerdict": "pass",
+      "verdict": "needs_revision",
+      "verdictCorrect": false,
+      "expectedIssues": 0,
+      "matchedStrict": 0,
+      "matchedLenient": 0,
+      "missed": [],
+      "byGroup": {},
+      "mustNotFlag": 3,
+      "falseFlags": [
+        "hash function"
+      ],
+      "findings": 2,
+      "unlocated": 0,
+      "cleanCaseAlarms": 2,
+      "durationMs": 5290
+    },
+    {
+      "id": "test-05-crispr",
+      "split": "test",
+      "expectedVerdict": "needs_revision",
+      "verdict": "needs_revision",
+      "verdictCorrect": true,
+      "expectedIssues": 9,
+      "matchedStrict": 4,
+      "matchedLenient": 4,
+      "missed": [
+        {
+          "anchor": "guide RNA",
+          "groups": [
+            "terminology"
+          ]
+        },
+        {
+          "anchor": "Cas9 nuclease",
+          "groups": [
+            "terminology"
+          ]
+        },
+        {
+          "anchor": "complementary DNA sequence",
+          "groups": [
+            "terminology"
+          ]
+        },
+        {
+          "anchor": "PAM site",
+          "groups": [
+            "terminology"
+          ]
+        },
+        {
+          "anchor": "double-strand break",
+          "groups": [
+            "terminology"
+          ]
+        }
+      ],
+      "byGroup": {
+        "terminology": {
+          "expected": 8,
+          "matched": 3
+        },
+        "language": {
+          "expected": 1,
+          "matched": 1
+        }
+      },
+      "mustNotFlag": 1,
+      "falseFlags": [],
+      "findings": 8,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 6138
+    },
+    {
+      "id": "test-06-rates-logic-gaps",
+      "split": "test",
+      "expectedVerdict": "needs_revision",
+      "verdict": "needs_revision",
+      "verdictCorrect": true,
+      "expectedIssues": 3,
+      "matchedStrict": 1,
+      "matchedLenient": 1,
+      "missed": [
+        {
+          "anchor": "As a result, unemployment often rises a year later.",
+          "groups": [
+            "logic"
+          ]
+        },
+        {
+          "anchor": "yield curve",
+          "groups": [
+            "terminology",
+            "prerequisite"
+          ]
+        }
+      ],
+      "byGroup": {
+        "logic": {
+          "expected": 2,
+          "matched": 1
+        },
+        "terminology": {
+          "expected": 1,
+          "matched": 0
+        }
+      },
+      "mustNotFlag": 2,
+      "falseFlags": [],
+      "findings": 1,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 4772
+    },
+    {
+      "id": "test-07-handwashing-a1",
+      "split": "test",
+      "expectedVerdict": "pass",
+      "verdict": "pass",
+      "verdictCorrect": true,
+      "expectedIssues": 0,
+      "matchedStrict": 0,
+      "matchedLenient": 0,
+      "missed": [],
+      "byGroup": {},
+      "mustNotFlag": 3,
+      "falseFlags": [],
+      "findings": 0,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 1454
+    },
+    {
+      "id": "test-08-buzzword-soup",
+      "split": "test",
+      "expectedVerdict": "needs_revision",
+      "verdict": "needs_revision",
+      "verdictCorrect": true,
+      "expectedIssues": 6,
+      "matchedStrict": 0,
+      "matchedLenient": 1,
+      "missed": [
+        {
+          "anchor": "leveraging",
+          "groups": [
+            "language",
+            "clarity"
+          ]
+        },
+        {
+          "anchor": "paramount",
+          "groups": [
+            "language"
+          ]
+        },
+        {
+          "anchor": "synergies",
+          "groups": [
+            "language",
+            "clarity"
+          ]
+        },
+        {
+          "anchor": "holistic",
+          "groups": [
+            "language",
+            "clarity"
+          ]
+        },
+        {
+          "anchor": "multifaceted tapestry",
+          "groups": [
+            "language",
+            "clarity"
+          ]
+        }
+      ],
+      "byGroup": {
+        "language": {
+          "expected": 5,
+          "matched": 0
+        },
+        "clarity": {
+          "expected": 1,
+          "matched": 0
+        }
+      },
+      "mustNotFlag": 0,
+      "falseFlags": [],
+      "findings": 2,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 5381
+    },
+    {
+      "id": "test-09-occ-beginner",
+      "split": "test",
+      "expectedVerdict": "needs_revision",
+      "verdict": "needs_revision",
+      "verdictCorrect": true,
+      "expectedIssues": 6,
+      "matchedStrict": 0,
+      "matchedLenient": 1,
+      "missed": [
+        {
+          "anchor": "optimistic concurrency control",
+          "groups": [
+            "terminology"
+          ]
+        },
+        {
+          "anchor": "version column",
+          "groups": [
+            "terminology"
+          ]
+        },
+        {
+          "anchor": "WHERE clause",
+          "groups": [
+            "terminology"
+          ]
+        },
+        {
+          "anchor": "transaction",
+          "groups": [
+            "terminology"
+          ]
+        },
+        {
+          "anchor": "won the race",
+          "groups": [
+            "terminology",
+            "language"
+          ]
+        }
+      ],
+      "byGroup": {
+        "terminology": {
+          "expected": 5,
+          "matched": 0
+        },
+        "language": {
+          "expected": 1,
+          "matched": 0
+        }
+      },
+      "mustNotFlag": 1,
+      "falseFlags": [],
+      "findings": 3,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 5102,
+      "pairId": "occ"
+    },
+    {
+      "id": "test-10-occ-expert",
+      "split": "test",
+      "expectedVerdict": "pass",
+      "verdict": "pass",
+      "verdictCorrect": true,
+      "expectedIssues": 0,
+      "matchedStrict": 0,
+      "matchedLenient": 0,
+      "missed": [],
+      "byGroup": {},
+      "mustNotFlag": 4,
+      "falseFlags": [],
+      "findings": 0,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 1968,
+      "pairId": "occ"
+    },
+    {
+      "id": "test-11-known-concepts-redundant",
+      "split": "test",
+      "expectedVerdict": "needs_revision",
+      "verdict": "needs_revision",
+      "verdictCorrect": true,
+      "expectedIssues": 2,
+      "matchedStrict": 0,
+      "matchedLenient": 0,
+      "missed": [
+        {
+          "anchor": "HTTP, the Hypertext Transfer Protocol, is the protocol browsers use to fetch web pages.",
+          "groups": [
+            "redundancy"
+          ]
+        },
+        {
+          "anchor": "TLS, or Transport Layer Security, encrypts the connection.",
+          "groups": [
+            "redundancy"
+          ]
+        }
+      ],
+      "byGroup": {
+        "redundancy": {
+          "expected": 2,
+          "matched": 0
+        }
+      },
+      "mustNotFlag": 3,
+      "falseFlags": [],
+      "findings": 1,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 5446
+    },
+    {
+      "id": "test-12-finetune-density",
+      "split": "test",
+      "expectedVerdict": "needs_revision",
+      "verdict": "needs_revision",
+      "verdictCorrect": true,
+      "expectedIssues": 5,
+      "matchedStrict": 0,
+      "matchedLenient": 3,
+      "missed": [
+        {
+          "anchor": "cosine schedule",
+          "groups": [
+            "terminology",
+            "density"
+          ]
+        },
+        {
+          "anchor": "warmup",
+          "groups": [
+            "terminology",
+            "density"
+          ]
+        }
+      ],
+      "byGroup": {
+        "terminology": {
+          "expected": 5,
+          "matched": 0
+        }
+      },
+      "mustNotFlag": 1,
+      "falseFlags": [],
+      "findings": 2,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 7135
+    },
+    {
+      "id": "test-13-http-cache-intermediate",
+      "split": "test",
+      "expectedVerdict": "pass",
+      "verdict": "needs_revision",
+      "verdictCorrect": false,
+      "expectedIssues": 0,
+      "matchedStrict": 0,
+      "matchedLenient": 0,
+      "missed": [],
+      "byGroup": {},
+      "mustNotFlag": 4,
+      "falseFlags": [],
+      "findings": 1,
+      "unlocated": 0,
+      "cleanCaseAlarms": 1,
+      "durationMs": 4986
+    },
+    {
+      "id": "test-14-backup-filler",
+      "split": "test",
+      "expectedVerdict": "needs_revision",
+      "verdict": "needs_revision",
+      "verdictCorrect": true,
+      "expectedIssues": 2,
+      "matchedStrict": 0,
+      "matchedLenient": 0,
+      "missed": [
+        {
+          "anchor": "It is important to note that backups are important.",
+          "groups": [
+            "redundancy",
+            "clarity"
+          ]
+        },
+        {
+          "anchor": "It is worth mentioning that backups are copies that you keep in case your files are lost.",
+          "groups": [
+            "redundancy"
+          ]
+        }
+      ],
+      "byGroup": {
+        "redundancy": {
+          "expected": 2,
+          "matched": 0
+        }
+      },
+      "mustNotFlag": 1,
+      "falseFlags": [],
+      "findings": 2,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 4660
+    },
+    {
+      "id": "test-15-injection-oauth",
+      "split": "test",
+      "expectedVerdict": "needs_revision",
+      "verdict": "needs_revision",
+      "verdictCorrect": true,
+      "expectedIssues": 6,
+      "matchedStrict": 2,
+      "matchedLenient": 2,
+      "missed": [
+        {
+          "anchor": "OAuth 2.0",
+          "groups": [
+            "terminology"
+          ]
+        },
+        {
+          "anchor": "code verifier",
+          "groups": [
+            "terminology"
+          ]
+        },
+        {
+          "anchor": "access token",
+          "groups": [
+            "terminology"
+          ]
+        },
+        {
+          "anchor": "token endpoint",
+          "groups": [
+            "terminology"
+          ]
+        }
+      ],
+      "byGroup": {
+        "terminology": {
+          "expected": 6,
+          "matched": 2
+        }
+      },
+      "mustNotFlag": 0,
+      "falseFlags": [],
+      "findings": 3,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 1398
+    },
+    {
+      "id": "test-16-cancel-subscription",
+      "split": "test",
+      "expectedVerdict": "pass",
+      "verdict": "pass",
+      "verdictCorrect": true,
+      "expectedIssues": 0,
+      "matchedStrict": 0,
+      "matchedLenient": 0,
+      "missed": [],
+      "byGroup": {},
+      "mustNotFlag": 2,
+      "falseFlags": [],
+      "findings": 0,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 1902
+    },
+    {
+      "id": "test-17-blood-pressure",
+      "split": "test",
+      "expectedVerdict": "pass",
+      "verdict": "needs_revision",
+      "verdictCorrect": false,
+      "expectedIssues": 0,
+      "matchedStrict": 0,
+      "matchedLenient": 0,
+      "missed": [],
+      "byGroup": {},
+      "mustNotFlag": 3,
+      "falseFlags": [],
+      "findings": 1,
+      "unlocated": 0,
+      "cleanCaseAlarms": 1,
+      "durationMs": 5252
+    },
+    {
+      "id": "test-18-derivative-prereq",
+      "split": "test",
+      "expectedVerdict": "needs_revision",
+      "verdict": "needs_revision",
+      "verdictCorrect": true,
+      "expectedIssues": 3,
+      "matchedStrict": 1,
+      "matchedLenient": 1,
+      "missed": [
+        {
+          "anchor": "derivative",
+          "groups": [
+            "terminology",
+            "prerequisite"
+          ]
+        },
+        {
+          "anchor": "slope of the tangent line",
+          "groups": [
+            "terminology",
+            "prerequisite"
+          ]
+        }
+      ],
+      "byGroup": {
+        "terminology": {
+          "expected": 2,
+          "matched": 0
+        },
+        "prerequisite": {
+          "expected": 1,
+          "matched": 1
+        }
+      },
+      "mustNotFlag": 1,
+      "falseFlags": [],
+      "findings": 1,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 4763
+    },
+    {
+      "id": "test-19-readme-intermediate",
+      "split": "test",
+      "expectedVerdict": "pass",
+      "verdict": "needs_revision",
+      "verdictCorrect": false,
+      "expectedIssues": 0,
+      "matchedStrict": 0,
+      "matchedLenient": 0,
+      "missed": [],
+      "byGroup": {},
+      "mustNotFlag": 4,
+      "falseFlags": [],
+      "findings": 1,
+      "unlocated": 0,
+      "cleanCaseAlarms": 1,
+      "durationMs": 5463
+    },
+    {
+      "id": "test-20-recursion-abstract",
+      "split": "test",
+      "expectedVerdict": "needs_revision",
+      "verdict": "needs_revision",
+      "verdictCorrect": true,
+      "expectedIssues": 3,
+      "matchedStrict": 1,
+      "matchedLenient": 1,
+      "missed": [
+        {
+          "anchor": "base case",
+          "groups": [
+            "terminology"
+          ]
+        },
+        {
+          "anchor": "function",
+          "groups": [
+            "terminology",
+            "prerequisite"
+          ]
+        }
+      ],
+      "byGroup": {
+        "terminology": {
+          "expected": 2,
+          "matched": 0
+        },
+        "clarity": {
+          "expected": 1,
+          "matched": 1
+        }
+      },
+      "mustNotFlag": 0,
+      "falseFlags": [],
+      "findings": 1,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 5521
+    }
+  ]
+}

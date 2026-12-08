@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "gpt-19-sentence",
+  "split": "external",
+  "textType": "example sentence",
+  "domain": "mixed",
+  "audience": {
+    "subjectLevel": "expert",
+    "languageLevel": "A2",
+    "detailLevel": "standard"
+  },
+  "text": "A worker reads a message from another program and then checks each field before saving the result in a file which is later read by a different worker.",
+  "expected": {
+    "verdict": "needs_revision",
+    "issues": [
+      {
+        "anchor": "A worker reads a message from another program and then checks each field before saving the result in a file which is later read by a different worker.",
+        "groups": [
+          "language"
+        ]
+      }
+    ],
+    "mustNotFlag": []
+  },
+  "annotationNotes": "From implementation-gpt test/benchmark.mjs, case \"sentence\"; expected rule kinds there: long-sentence."
+}

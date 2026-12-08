@@ -1,9 +1,10 @@
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { checkCases, loadCases, matchesAnchor, scoreCase, violatesAnchor } from "../benchmark/lib.js";
+import { checkCases, loadCaseDirectory, loadCases, matchesAnchor, scoreCase, violatesAnchor } from "../benchmark/lib.js";
 
-const casesRoot = join(dirname(fileURLToPath(import.meta.url)), "..", "benchmark", "cases");
+const benchmarkRoot = join(dirname(fileURLToPath(import.meta.url)), "..", "benchmark");
+const casesRoot = join(benchmarkRoot, "cases");
 
 describe("benchmark cases", () => {
   it("are valid and balanced across the splits", () => {
@@ -11,6 +12,12 @@ describe("benchmark cases", () => {
     expect(checkCases(cases)).toEqual([]);
     expect(cases.filter((c) => c.split === "dev").length).toBe(20);
     expect(cases.filter((c) => c.split === "test").length).toBe(20);
+  });
+
+  it("include a valid external case set", () => {
+    const cases = loadCaseDirectory(join(benchmarkRoot, "external", "implementation-gpt"));
+    expect(cases.length).toBe(26);
+    expect(checkCases(cases)).toEqual([]);
   });
 });
 

@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "gpt-23-clean-expert",
+  "split": "external",
+  "textType": "example sentence",
+  "domain": "mixed",
+  "audience": {
+    "subjectLevel": "expert",
+    "languageLevel": "B1",
+    "detailLevel": "standard"
+  },
+  "text": "The quorum tolerates one failure.",
+  "expected": {
+    "verdict": "pass",
+    "issues": [],
+    "mustNotFlag": [
+      {
+        "anchor": "quorum"
+      }
+    ]
+  },
+  "annotationNotes": "From implementation-gpt test/benchmark.mjs, case \"clean expert\"; expected rule kinds there: none."
+}

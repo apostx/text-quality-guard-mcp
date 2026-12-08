@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "gpt-16-markdown",
+  "split": "external",
+  "textType": "example sentence",
+  "domain": "mixed",
+  "audience": {
+    "subjectLevel": "none",
+    "languageLevel": "B1",
+    "detailLevel": "standard"
+  },
+  "text": "Read the example.\n```js\nconst API = 42; // idempotency\n```\nUse it as a guide.",
+  "expected": {
+    "verdict": "pass",
+    "issues": [],
+    "mustNotFlag": [
+      {
+        "anchor": "API"
+      },
+      {
+        "anchor": "idempotency"
+      }
+    ]
+  },
+  "annotationNotes": "From implementation-gpt test/benchmark.mjs, case \"markdown\"; expected rule kinds there: none."
+}

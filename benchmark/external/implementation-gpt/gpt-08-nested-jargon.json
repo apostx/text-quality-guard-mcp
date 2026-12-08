@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "gpt-08-nested-jargon",
+  "split": "external",
+  "textType": "example sentence",
+  "domain": "mixed",
+  "audience": {
+    "subjectLevel": "none",
+    "languageLevel": "B1",
+    "detailLevel": "standard"
+  },
+  "text": "A cache is a type of replication mechanism.",
+  "expected": {
+    "verdict": "needs_revision",
+    "issues": [
+      {
+        "anchor": "replication",
+        "groups": [
+          "terminology"
+        ]
+      }
+    ],
+    "mustNotFlag": []
+  },
+  "annotationNotes": "From implementation-gpt test/benchmark.mjs, case \"nested jargon\"; expected rule kinds there: undefined-term, definition-dependency."
+}

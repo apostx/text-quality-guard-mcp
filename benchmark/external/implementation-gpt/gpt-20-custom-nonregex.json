@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "gpt-20-custom-nonregex",
+  "split": "external",
+  "textType": "example sentence",
+  "domain": "mixed",
+  "audience": {
+    "subjectLevel": "none",
+    "languageLevel": "B1",
+    "detailLevel": "standard",
+    "unknownConcepts": [
+      "a+b"
+    ]
+  },
+  "text": "Use a+b carefully.",
+  "expected": {
+    "verdict": "needs_revision",
+    "issues": [
+      {
+        "anchor": "a+b",
+        "groups": [
+          "terminology"
+        ]
+      }
+    ],
+    "mustNotFlag": []
+  },
+  "annotationNotes": "From implementation-gpt test/benchmark.mjs, case \"custom nonregex\"; expected rule kinds there: undefined-term."
+}

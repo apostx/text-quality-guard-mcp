@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "gpt-06-explicit-unknown",
+  "split": "external",
+  "textType": "example sentence",
+  "domain": "mixed",
+  "audience": {
+    "subjectLevel": "expert",
+    "languageLevel": "B1",
+    "detailLevel": "standard",
+    "unknownConcepts": [
+      "blue widget"
+    ]
+  },
+  "text": "The blue widget stores a file.",
+  "expected": {
+    "verdict": "needs_revision",
+    "issues": [
+      {
+        "anchor": "blue widget",
+        "groups": [
+          "terminology"
+        ]
+      }
+    ],
+    "mustNotFlag": []
+  },
+  "annotationNotes": "From implementation-gpt test/benchmark.mjs, case \"explicit unknown\"; expected rule kinds there: undefined-term."
+}

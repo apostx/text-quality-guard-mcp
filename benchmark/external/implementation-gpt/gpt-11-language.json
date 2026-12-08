@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "gpt-11-language",
+  "split": "external",
+  "textType": "example sentence",
+  "domain": "mixed",
+  "audience": {
+    "subjectLevel": "expert",
+    "languageLevel": "B1",
+    "detailLevel": "standard"
+  },
+  "text": "We must ascertain the underlying cause.",
+  "expected": {
+    "verdict": "needs_revision",
+    "issues": [
+      {
+        "anchor": "ascertain",
+        "groups": [
+          "language",
+          "clarity"
+        ]
+      }
+    ],
+    "mustNotFlag": []
+  },
+  "annotationNotes": "From implementation-gpt test/benchmark.mjs, case \"language\"; expected rule kinds there: difficult-vocabulary.",
+  "pairId": "gpt-language"
+}
