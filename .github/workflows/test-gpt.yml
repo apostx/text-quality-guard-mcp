@@ -1,0 +1,23 @@
+name: Text Quality Guard GPT tests
+on:
+  push:
+    branches:
+      - implementation-gpt
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Fetch exact public source commit
+        shell: bash
+        run: |
+          git init .
+          git fetch --depth=1 https://github.com/apostx/text-quality-guard-mcp.git "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
+      - name: Run dependency-free test suite
+        run: |
+          node --version
+          npm test
