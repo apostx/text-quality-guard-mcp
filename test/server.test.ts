@@ -20,10 +20,10 @@ afterEach(async () => {
 });
 
 describe("MCP server", () => {
-  it("offers exactly two read-only tools without file or command parameters", async () => {
+  it("offers exactly three read-only tools without file or command parameters", async () => {
     const client = await connect();
     const { tools } = await client.listTools();
-    expect(tools.map((t) => t.name).sort()).toEqual(["get_writing_guidelines", "validate_text"]);
+    expect(tools.map((t) => t.name).sort()).toEqual(["compare_texts", "get_writing_guidelines", "validate_text"]);
     for (const tool of tools) {
       expect(tool.annotations?.readOnlyHint).toBe(true);
       expect(tool.annotations?.openWorldHint).toBe(false);
@@ -49,6 +49,30 @@ describe("MCP server", () => {
     expect(content[0]!.text).toContain("Suggestion:");
   });
 
+  it("compares a revision with its source", async () => {
+    const client = await connect();
+    const source = "Passwords must have at least 12 characters. Only admins can reset them.";
+    const revision = "Passwords should have 12 characters. Admins can reset them.";
+    const result = await client.callTool({ name: "compare_texts", arguments: { source, revision } });
+    expect(result.isError).toBeFalsy();
+    const data = result.structuredContent as {
+      verdict: string;
+      findings: Array<{ category: string; change: string; source: { start: number; end: number; quote: string } | null; revision: { start: number; end: number; quote: string } | null }>;
+    };
+    expect(data.verdict).toBe("check_changes");
+    expect(data.findings.map((f) => `${f.category}:${f.change}`)).toEqual(
+      expect.arrayContaining(["modality:weakened", "number:changed", "scope:lost"]),
+    );
+    for (const f of data.findings) {
+      if (f.source) expect(source.slice(f.source.start, f.source.end)).toBe(f.source.quote);
+      if (f.revision) expect(revision.slice(f.revision.start, f.revision.end)).toBe(f.revision.quote);
+    }
+    expect((result.content as Array<{ text: string }>)[0]!.text).toMatch(/^Verdict: check_changes/);
+    const same = await client.callTool({ name: "compare_texts", arguments: { source, revision: source } });
+    expect((same.structuredContent as { verdict: string; findings: unknown[] }).findings).toEqual([]);
+    expect((same.structuredContent as { verdict: string }).verdict).toBe("no_changes_found");
+  });
+
   it("rejects oversized and invalid input", async () => {
     const client = await connect(100);
     const tooLong = await client.callTool({ name: "validate_text", arguments: { text: "a ".repeat(200) } });
@@ -64,6 +88,10 @@ describe("MCP server", () => {
     });
     expect(conflict.isError).toBe(true);
     expect(JSON.stringify(conflict.content)).toContain("both known and unknown");
+    const longRevision = await client.callTool({ name: "compare_texts", arguments: { source: "Hello.", revision: "a ".repeat(200) } });
+    expect(longRevision.isError).toBe(true);
+    const missingSource = await client.callTool({ name: "compare_texts", arguments: { revision: "Hello." } });
+    expect(missingSource.isError).toBe(true);
   });
 
   it("returns writing guidelines and a prompt for a reader", async () => {

@@ -47,13 +47,14 @@ export interface ValidatorDeps {
 const SEVERITY_WEIGHT: Record<Level3, number> = { high: 3, medium: 2, low: 0.5 };
 const CONFIDENCE_WEIGHT: Record<Level3, number> = { high: 1, medium: 0.8, low: 0.5 };
 
-function weight(finding: Pick<Finding, "severity" | "confidence">): number {
+/** How much a finding counts towards the verdict. */
+export function findingWeight(finding: Pick<Finding, "severity" | "confidence">): number {
   return SEVERITY_WEIGHT[finding.severity] * CONFIDENCE_WEIGHT[finding.confidence];
 }
 
 /** Removes duplicates: same category and overlapping span -> keep the stronger one. */
 function merge(drafts: FindingDraft[]): FindingDraft[] {
-  const sorted = [...drafts].sort((a, b) => weight(b) - weight(a) || a.start - b.start);
+  const sorted = [...drafts].sort((a, b) => findingWeight(b) - findingWeight(a) || a.start - b.start);
   const kept: FindingDraft[] = [];
   for (const draft of sorted) {
     // Same category and (nearly) the same passage; findings of different granularity stay separate.
@@ -117,7 +118,7 @@ function modelIssueDrafts(analysis: ModelAnalysis, existing: FindingDraft[]): Fi
  */
 function decideVerdict(findings: Finding[]): Verdict {
   const blocking = findings.some((f) => f.severity === "high" && f.confidence !== "low");
-  const score = findings.reduce((sum, f) => sum + weight(f), 0);
+  const score = findings.reduce((sum, f) => sum + findingWeight(f), 0);
   return blocking || score >= 3 ? "needs_revision" : "pass";
 }
 
@@ -204,7 +205,7 @@ export async function validateText(
   const merged = merge(drafts);
 
   const ranked = merged.sort(
-    (a, b) => levelValue(b.severity) - levelValue(a.severity) || weight(b) - weight(a) || a.start - b.start,
+    (a, b) => levelValue(b.severity) - levelValue(a.severity) || findingWeight(b) - findingWeight(a) || a.start - b.start,
   );
   const limit = Math.max(1, options.maxFindings ?? 40);
   const findings: Finding[] = ranked.slice(0, limit).map((draft, i) => ({

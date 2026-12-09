@@ -6,6 +6,7 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import { conflictingConcepts, normalizeAudience, type AudienceInput } from "./audience.js";
+import { CHANGE_KINDS, COMPARISON_CATEGORIES, compareTexts, type ComparisonResult } from "./compare.js";
 import type { ServerConfig } from "./config.js";
 import { formatGuidelines, writingGuidelines } from "./guidelines.js";
 import {
@@ -124,6 +125,34 @@ const validationOutputShape = {
   durationMs: z.number(),
 };
 
+const passageSchema = z.object({ start: z.number().int(), end: z.number().int(), quote: z.string() });
+
+const comparisonOutputShape = {
+  verdict: z.enum(["no_changes_found", "check_changes"]),
+  summary: z.string(),
+  findings: z.array(
+    z.object({
+      id: z.string(),
+      category: z.enum(COMPARISON_CATEGORIES),
+      change: z.enum(CHANGE_KINDS),
+      severity: level3,
+      confidence: level3,
+      source: passageSchema.nullable(),
+      revision: passageSchema.nullable(),
+      message: z.string(),
+      suggestion: z.string(),
+    }),
+  ),
+  omittedFindings: z.number().int(),
+  stats: z.object({
+    sourceSentences: z.number().int(),
+    revisionSentences: z.number().int(),
+    matchedSourceSentences: z.number().int(),
+    unmatchedSourceSentences: z.number().int(),
+  }),
+  durationMs: z.number(),
+};
+
 const guidelinesOutputShape = {
   readerDescription: z.string(),
   sections: z.array(z.object({ title: z.string(), rules: z.array(z.string()) })),
@@ -137,6 +166,12 @@ Reports unexplained terms and acronyms, terms explained with other unknown terms
 
 The verdict and findings are advice: it is up to you whether and how to revise the text. The check runs locally; the text is not stored or sent anywhere.`;
 
+const COMPARE_DESCRIPTION = `Compares a revised text with its source and reports facts that the rewrite may have lost or changed.
+
+Use it after simplifying or rewriting a text for a reader (for example after validate_text), to check that the revision still says the same thing. It reports: numbers and units that are missing, added or changed, including limits ("at least 12" -> "12"); inline code, code blocks and links that are missing, added or changed; a lost or added negation; requirements that were weakened or strengthened ("must" -> "should", "must not" -> "do not have to", "may" -> "must"); lost conditions ("if", "unless"); changed scope ("all" -> "some", a dropped "only"); and source sentences with no counterpart in the revision. Each finding points at the passage in the source and/or the revision (character offsets), with a severity and a confidence.
+
+It is rule-based and cannot judge paraphrases: a finding means "check this", and no finding does not prove that the meaning is the same. The check runs locally; the texts are not stored or sent anywhere.`;
+
 const GUIDELINES_DESCRIPTION = `Returns short writing instructions for a given reader (subject knowledge, English level, detail level): how to handle terms, explanations, reasoning, language and length. Use it before writing a text for that reader; afterwards check the text with validate_text using the same audience.`;
 
 function formatFinding(result: ValidationResult, index: number): string {
@@ -146,6 +181,22 @@ function formatFinding(result: ValidationResult, index: number): string {
     `   Problem: ${f.message}`,
     `   Suggestion: ${f.suggestion}`,
   ].join("\n");
+}
+
+/** Readable comparison report for clients that do not use structured content. */
+export function formatComparison(result: ComparisonResult): string {
+  const lines = [`Verdict: ${result.verdict}. ${result.summary}`];
+  if (result.findings.length > 0) {
+    lines.push("", "Possible changes (most important first):");
+    for (const f of result.findings) {
+      lines.push(`${f.id} [${f.severity} severity, ${f.confidence} confidence] ${f.category}: ${f.change}`);
+      if (f.source) lines.push(`   Source ${f.source.start}-${f.source.end}: "${f.source.quote}"`);
+      if (f.revision) lines.push(`   Revision ${f.revision.start}-${f.revision.end}: "${f.revision.quote}"`);
+      lines.push(`   Problem: ${f.message}`, `   Suggestion: ${f.suggestion}`);
+    }
+  }
+  if (result.omittedFindings > 0) lines.push(`(${result.omittedFindings} less important finding(s) not shown.)`);
+  return lines.join("\n");
 }
 
 /** Readable report for clients that do not use structured content. */
@@ -175,7 +226,8 @@ export function createServer(deps: ServerDeps): McpServer {
     {
       instructions:
         "Validates whether English texts are understandable for a described reader (subject knowledge, English level, detail level). " +
-        "Call get_writing_guidelines before writing for a reader, and validate_text on the finished text. Results are advice; the caller decides what to change.",
+        "Call get_writing_guidelines before writing for a reader, and validate_text on the finished text. " +
+        "After rewriting a text, compare_texts checks that the revision kept the facts of the source. Results are advice; the caller decides what to change.",
     },
   );
 
@@ -210,6 +262,38 @@ export function createServer(deps: ServerDeps): McpServer {
       });
       return {
         content: [{ type: "text", text: formatValidation(result) }],
+        structuredContent: result as unknown as Record<string, unknown>,
+      };
+    },
+  );
+
+  server.registerTool(
+    "compare_texts",
+    {
+      title: "Compare a revision with its source",
+      description: COMPARE_DESCRIPTION,
+      inputSchema: {
+        source: z.string().min(1).max(config.maxTextChars).describe(`The original text (at most ${config.maxTextChars} characters).`),
+        revision: z
+          .string()
+          .min(1)
+          .max(config.maxTextChars)
+          .describe(`The rewritten text to check against the source (at most ${config.maxTextChars} characters).`),
+        maxFindings: z
+          .number()
+          .int()
+          .min(1)
+          .max(config.maxFindings)
+          .optional()
+          .describe("Maximum number of findings to return, most important first. Default 20."),
+      },
+      outputSchema: comparisonOutputShape,
+      annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+    },
+    async ({ source, revision, maxFindings }) => {
+      const result = compareTexts(source, revision, { maxFindings: maxFindings ?? Math.min(20, config.maxFindings) });
+      return {
+        content: [{ type: "text", text: formatComparison(result) }],
         structuredContent: result as unknown as Record<string, unknown>,
       };
     },
