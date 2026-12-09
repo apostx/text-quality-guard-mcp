@@ -17,7 +17,7 @@ What this validator cannot do, or does only approximately. Read the results with
 ## Terms
 
 - **Without the model**, terms are recognized only by form (acronyms, unusual capitalization, digits) and rarity. Field terms made of common words ("loss function", "sequence number", "survives termination") are mostly missed.
-- **With the model**, these are found much better, but a 2B-parameter model still misses terms (about 15% of the expected terminology issues in the benchmark) and sometimes lists ordinary phrases. Borderline phrases made of everyday words are reported with low severity and confidence.
+- **With the model**, these are found much better, but a 2B-parameter model still misses terms (about 15% of the expected terminology issues in the benchmark) and sometimes lists ordinary phrases. Borderline phrases made of everyday words are reported with low severity and confidence. When such a phrase is part of an explanation ("a honing steel, a long metal rod"), the explanation is reported as using jargon, with high severity: this failed two of the four clean answer-length texts in the held-out benchmark set.
 - An explanation is recognized when it has a typical form (definition, apposition, parenthesis, "called X", acronym expansion, "X decides how ...") or, with the model, when the model points to explaining words that the validator can verify in the text. Unusual ways of explaining can be missed, and an explanation more than one sentence after the first use is reported as too late even if the reader could cope.
 - Whether an explanation is *good* is only checked in one way: whether it uses other terms the reader does not know.
 - Terms in `unknownConcepts` are matched literally, ignoring case and a plural -s. Other forms ("caching" for "cache", "vector-clock" for "vector clock") and synonyms are not matched.
@@ -37,7 +37,7 @@ What this validator cannot do, or does only approximately. Read the results with
 ## Long texts and speed
 
 - The model reads at most `TQG_MODEL_MAX_CHUNKS` parts of about 160 words each (default 8, so about 1,300 words), within `TQG_MODEL_TIME_BUDGET_SECONDS` (default 90). The rest is checked by rules only, and the reliability notes say so.
-- With the model, a short text takes about 3 to 25 seconds on a 4-core CPU, and an answer-length text of 150 to 250 words about 10 to 40 seconds; model calls are processed one at a time, so parallel requests wait for each other. `otherKnowledge` adds one call (about 3 to 4 seconds) per subject. The model is loaded before the time budget starts, so a slow first load does not cut the first check short.
+- With the model, a short text takes about 3 to 25 seconds on a 4-core CPU, and an answer-length text of 120 to 240 words about 8 to 40 seconds; model calls are processed one at a time, so parallel requests wait for each other. `otherKnowledge` adds one call (about 3 to 4 seconds) per subject. The model is loaded before the time budget starts, so a slow first load does not cut the first check short.
 
 ## Comparing a revision with its source
 

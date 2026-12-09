@@ -227,7 +227,7 @@ Configuration comes from whoever starts the server (environment variables or arg
 
 ## Benchmark
 
-`benchmark/` holds 40 annotated cases (20 for development, 20 held out for testing) across subjects, reader profiles and text types, including pairs of the same text for different readers and prompt-injection attempts. The runner can test any MCP server through a small adapter, so other implementations can be measured the same way. See [benchmark/README.md](benchmark/README.md).
+`benchmark/` holds 40 short annotated cases (20 for development, 20 held out for testing) and 16 answer-length ones (8 + 8) across subjects, reader profiles and text types, including pairs of the same text for different readers and prompt-injection attempts. The runner can test any MCP server through a small adapter, so other implementations can be measured the same way. See [benchmark/README.md](benchmark/README.md).
 
 Results on the held-out test cases (details in [docs/BENCHMARK-RESULTS.md](docs/BENCHMARK-RESULTS.md)):
 
@@ -236,12 +236,14 @@ Results on the held-out test cases (details in [docs/BENCHMARK-RESULTS.md](docs/
 | Verdict accuracy | 0.80 | 1.00 |
 | Expected issues found (strict / any group) | 0.50 / 0.56 | 0.87 / 0.91 |
 | Must-not-flag violations | 3 / 40 | 4 / 40 (none changed a verdict) |
-| Medium/high findings on clean texts, per text | 0.13 | 0.13 |
-| Mean time per text | 8 ms | 6.7 s |
+| Medium/high findings on clean texts, per text | 0.13 | 0.00 |
+| Mean time per text | 8 ms | 7.0 s |
+
+On the held-out answer-length texts (8 texts of 120 to 180 words), the verdict is right for 0.88 of them without the model and 0.75 with it. The model finds 0.90 of the expected issues (rules only: 0.50), but it fails two of the four clean texts, because it took everyday words in their explanations for terms the reader does not know ([details](docs/BENCHMARK-RESULTS.md#answer-length-texts)).
 
 The cases were written by the same author as the validator, so these numbers show that the approach works, not how it performs on your texts. Adding your own cases is the best way to find out.
 
-A comparison with the implementation on the `implementation-gpt` branch, on these cases and on that implementation's own examples, is in [benchmark/results/2026-12-08-comparison/README.md](benchmark/results/2026-12-08-comparison/README.md). Most of what it found missing here was then added; the results before and after are in [benchmark/results/2026-12-09-adopted-ideas/README.md](benchmark/results/2026-12-09-adopted-ideas/README.md).
+A comparison with the implementation on the `implementation-gpt` branch, on these cases and on that implementation's own examples, is in [benchmark/results/2026-12-08-comparison/README.md](benchmark/results/2026-12-08-comparison/README.md). Most of what it found missing here was then added; the results before and after are in [benchmark/results/2026-12-09-adopted-ideas/README.md](benchmark/results/2026-12-09-adopted-ideas/README.md). The changes for answer-length texts are measured in [benchmark/results/2026-12-09-real-length/README.md](benchmark/results/2026-12-09-real-length/README.md).
 
 ## Limitations
 

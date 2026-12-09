@@ -1,0 +1,207 @@
+{
+  "name": "text-quality-guard (MCP, with local model)",
+  "split": "long-dev",
+  "date": "2026-12-09T20:38:19.474Z",
+  "summary": {
+    "cases": 8,
+    "errors": 0,
+    "verdictAccuracy": 1,
+    "verdictAccuracyNeedsRevision": 1,
+    "verdictAccuracyPass": 1,
+    "pairsBothCorrect": "1/1",
+    "recallStrict": 0.929,
+    "recallLenient": 0.929,
+    "recallByGroup": {
+      "terminology": "13/14"
+    },
+    "mustNotFlagViolations": "5/29",
+    "cleanCaseAlarmsPerCase": 0.25,
+    "findingsPerCase": 10.625,
+    "unlocatedFindings": 0,
+    "meanDurationMs": 18346,
+    "p95DurationMs": 34902
+  },
+  "scores": [
+    {
+      "id": "ld-01-react-effect-expert",
+      "split": "long-dev",
+      "expectedVerdict": "pass",
+      "verdict": "pass",
+      "verdictCorrect": true,
+      "expectedIssues": 0,
+      "matchedStrict": 0,
+      "matchedLenient": 0,
+      "missed": [],
+      "byGroup": {},
+      "mustNotFlag": 7,
+      "falseFlags": [
+        "Aborting the request"
+      ],
+      "findings": 2,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 20227,
+      "pairId": "long-react-effect"
+    },
+    {
+      "id": "ld-02-react-effect-novice",
+      "split": "long-dev",
+      "expectedVerdict": "needs_revision",
+      "verdict": "needs_revision",
+      "verdictCorrect": true,
+      "expectedIssues": 5,
+      "matchedStrict": 4,
+      "matchedLenient": 4,
+      "missed": [
+        {
+          "anchor": "component",
+          "groups": [
+            "terminology"
+          ]
+        }
+      ],
+      "byGroup": {
+        "terminology": {
+          "expected": 5,
+          "matched": 4
+        }
+      },
+      "mustNotFlag": 1,
+      "falseFlags": [],
+      "findings": 29,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 34902,
+      "pairId": "long-react-effect"
+    },
+    {
+      "id": "ld-03-rust-ownership-webdev",
+      "split": "long-dev",
+      "expectedVerdict": "needs_revision",
+      "verdict": "needs_revision",
+      "verdictCorrect": true,
+      "expectedIssues": 2,
+      "matchedStrict": 2,
+      "matchedLenient": 2,
+      "missed": [],
+      "byGroup": {
+        "terminology": {
+          "expected": 2,
+          "matched": 2
+        }
+      },
+      "mustNotFlag": 3,
+      "falseFlags": [],
+      "findings": 17,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 24500
+    },
+    {
+      "id": "ld-04-postgres-index-intermediate",
+      "split": "long-dev",
+      "expectedVerdict": "pass",
+      "verdict": "pass",
+      "verdictCorrect": true,
+      "expectedIssues": 0,
+      "matchedStrict": 0,
+      "matchedLenient": 0,
+      "missed": [],
+      "byGroup": {},
+      "mustNotFlag": 6,
+      "falseFlags": [
+        "planner",
+        "expression index",
+        "compute"
+      ],
+      "findings": 6,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 17289
+    },
+    {
+      "id": "ld-05-mortgage-refinance-novice",
+      "split": "long-dev",
+      "expectedVerdict": "needs_revision",
+      "verdict": "needs_revision",
+      "verdictCorrect": true,
+      "expectedIssues": 4,
+      "matchedStrict": 4,
+      "matchedLenient": 4,
+      "missed": [],
+      "byGroup": {
+        "terminology": {
+          "expected": 4,
+          "matched": 4
+        }
+      },
+      "mustNotFlag": 2,
+      "falseFlags": [],
+      "findings": 10,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 17789
+    },
+    {
+      "id": "ld-06-sleep-tips-a2",
+      "split": "long-dev",
+      "expectedVerdict": "pass",
+      "verdict": "pass",
+      "verdictCorrect": true,
+      "expectedIssues": 0,
+      "matchedStrict": 0,
+      "matchedLenient": 0,
+      "missed": [],
+      "byGroup": {},
+      "mustNotFlag": 3,
+      "falseFlags": [],
+      "findings": 4,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 7910
+    },
+    {
+      "id": "ld-07-lease-renewal-novice",
+      "split": "long-dev",
+      "expectedVerdict": "needs_revision",
+      "verdict": "needs_revision",
+      "verdictCorrect": true,
+      "expectedIssues": 3,
+      "matchedStrict": 3,
+      "matchedLenient": 3,
+      "missed": [],
+      "byGroup": {
+        "terminology": {
+          "expected": 3,
+          "matched": 3
+        }
+      },
+      "mustNotFlag": 2,
+      "falseFlags": [],
+      "findings": 14,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 15229
+    },
+    {
+      "id": "ld-08-ci-cache-intermediate",
+      "split": "long-dev",
+      "expectedVerdict": "pass",
+      "verdict": "pass",
+      "verdictCorrect": true,
+      "expectedIssues": 0,
+      "matchedStrict": 0,
+      "matchedLenient": 0,
+      "missed": [],
+      "byGroup": {},
+      "mustNotFlag": 5,
+      "falseFlags": [
+        "repository"
+      ],
+      "findings": 3,
+      "unlocated": 0,
+      "cleanCaseAlarms": 1,
+      "durationMs": 8921
+    }
+  ]
+}

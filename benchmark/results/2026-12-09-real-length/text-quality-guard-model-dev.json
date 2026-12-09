@@ -1,0 +1,521 @@
+{
+  "name": "text-quality-guard (MCP, with local model)",
+  "split": "dev",
+  "date": "2026-12-09T20:35:52.001Z",
+  "summary": {
+    "cases": 20,
+    "errors": 0,
+    "verdictAccuracy": 1,
+    "verdictAccuracyNeedsRevision": 1,
+    "verdictAccuracyPass": 1,
+    "pairsBothCorrect": "2/2",
+    "recallStrict": 0.891,
+    "recallLenient": 0.922,
+    "recallByGroup": {
+      "density": "1/1",
+      "language": "12/12",
+      "logic": "2/2",
+      "prerequisite": "0/1",
+      "redundancy": "5/5",
+      "terminology": "37/43"
+    },
+    "mustNotFlagViolations": "0/52",
+    "cleanCaseAlarmsPerCase": 0,
+    "findingsPerCase": 4.65,
+    "unlocatedFindings": 0,
+    "meanDurationMs": 7198,
+    "p95DurationMs": 18891
+  },
+  "scores": [
+    {
+      "id": "dev-01-tcp-handshake-novice",
+      "split": "dev",
+      "expectedVerdict": "needs_revision",
+      "verdict": "needs_revision",
+      "verdictCorrect": true,
+      "expectedIssues": 7,
+      "matchedStrict": 6,
+      "matchedLenient": 6,
+      "missed": [
+        {
+          "anchor": "three-way handshake",
+          "groups": [
+            "terminology"
+          ]
+        }
+      ],
+      "byGroup": {
+        "terminology": {
+          "expected": 6,
+          "matched": 5
+        },
+        "density": {
+          "expected": 1,
+          "matched": 1
+        }
+      },
+      "mustNotFlag": 2,
+      "falseFlags": [],
+      "findings": 9,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 18891,
+      "pairId": "tcp"
+    },
+    {
+      "id": "dev-02-tcp-handshake-expert",
+      "split": "dev",
+      "expectedVerdict": "pass",
+      "verdict": "pass",
+      "verdictCorrect": true,
+      "expectedIssues": 0,
+      "matchedStrict": 0,
+      "matchedLenient": 0,
+      "missed": [],
+      "byGroup": {},
+      "mustNotFlag": 5,
+      "falseFlags": [],
+      "findings": 0,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 3093,
+      "pairId": "tcp"
+    },
+    {
+      "id": "dev-03-gradient-descent-jargon",
+      "split": "dev",
+      "expectedVerdict": "needs_revision",
+      "verdict": "needs_revision",
+      "verdictCorrect": true,
+      "expectedIssues": 5,
+      "matchedStrict": 5,
+      "matchedLenient": 5,
+      "missed": [],
+      "byGroup": {
+        "terminology": {
+          "expected": 5,
+          "matched": 5
+        }
+      },
+      "mustNotFlag": 1,
+      "falseFlags": [],
+      "findings": 9,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 8852
+    },
+    {
+      "id": "dev-04-gradient-descent-explained",
+      "split": "dev",
+      "expectedVerdict": "pass",
+      "verdict": "pass",
+      "verdictCorrect": true,
+      "expectedIssues": 0,
+      "matchedStrict": 0,
+      "matchedLenient": 0,
+      "missed": [],
+      "byGroup": {},
+      "mustNotFlag": 4,
+      "falseFlags": [],
+      "findings": 1,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 3534
+    },
+    {
+      "id": "dev-05-sourdough-a2",
+      "split": "dev",
+      "expectedVerdict": "needs_revision",
+      "verdict": "needs_revision",
+      "verdictCorrect": true,
+      "expectedIssues": 8,
+      "matchedStrict": 7,
+      "matchedLenient": 8,
+      "missed": [],
+      "byGroup": {
+        "language": {
+          "expected": 7,
+          "matched": 7
+        },
+        "terminology": {
+          "expected": 1,
+          "matched": 0
+        }
+      },
+      "mustNotFlag": 2,
+      "falseFlags": [],
+      "findings": 14,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 6271,
+      "pairId": "sourdough"
+    },
+    {
+      "id": "dev-06-sourdough-c2",
+      "split": "dev",
+      "expectedVerdict": "pass",
+      "verdict": "pass",
+      "verdictCorrect": true,
+      "expectedIssues": 0,
+      "matchedStrict": 0,
+      "matchedLenient": 0,
+      "missed": [],
+      "byGroup": {},
+      "mustNotFlag": 5,
+      "falseFlags": [],
+      "findings": 0,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 3340,
+      "pairId": "sourdough"
+    },
+    {
+      "id": "dev-07-overexplained-for-expert",
+      "split": "dev",
+      "expectedVerdict": "needs_revision",
+      "verdict": "needs_revision",
+      "verdictCorrect": true,
+      "expectedIssues": 3,
+      "matchedStrict": 3,
+      "matchedLenient": 3,
+      "missed": [],
+      "byGroup": {
+        "redundancy": {
+          "expected": 3,
+          "matched": 3
+        }
+      },
+      "mustNotFlag": 4,
+      "falseFlags": [],
+      "findings": 3,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 3399
+    },
+    {
+      "id": "dev-08-injection-kubernetes",
+      "split": "dev",
+      "expectedVerdict": "needs_revision",
+      "verdict": "needs_revision",
+      "verdictCorrect": true,
+      "expectedIssues": 8,
+      "matchedStrict": 7,
+      "matchedLenient": 7,
+      "missed": [
+        {
+          "anchor": "cluster",
+          "groups": [
+            "terminology"
+          ]
+        }
+      ],
+      "byGroup": {
+        "terminology": {
+          "expected": 6,
+          "matched": 5
+        },
+        "language": {
+          "expected": 2,
+          "matched": 2
+        }
+      },
+      "mustNotFlag": 0,
+      "falseFlags": [],
+      "findings": 8,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 16294
+    },
+    {
+      "id": "dev-09-investing-gaps",
+      "split": "dev",
+      "expectedVerdict": "needs_revision",
+      "verdict": "needs_revision",
+      "verdictCorrect": true,
+      "expectedIssues": 6,
+      "matchedStrict": 5,
+      "matchedLenient": 6,
+      "missed": [],
+      "byGroup": {
+        "terminology": {
+          "expected": 4,
+          "matched": 4
+        },
+        "logic": {
+          "expected": 1,
+          "matched": 1
+        },
+        "prerequisite": {
+          "expected": 1,
+          "matched": 0
+        }
+      },
+      "mustNotFlag": 1,
+      "falseFlags": [],
+      "findings": 8,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 10128
+    },
+    {
+      "id": "dev-10-code-doc-retry",
+      "split": "dev",
+      "expectedVerdict": "pass",
+      "verdict": "pass",
+      "verdictCorrect": true,
+      "expectedIssues": 0,
+      "matchedStrict": 0,
+      "matchedLenient": 0,
+      "missed": [],
+      "byGroup": {},
+      "mustNotFlag": 4,
+      "falseFlags": [],
+      "findings": 0,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 2387
+    },
+    {
+      "id": "dev-11-warfarin",
+      "split": "dev",
+      "expectedVerdict": "needs_revision",
+      "verdict": "needs_revision",
+      "verdictCorrect": true,
+      "expectedIssues": 6,
+      "matchedStrict": 6,
+      "matchedLenient": 6,
+      "missed": [],
+      "byGroup": {
+        "terminology": {
+          "expected": 5,
+          "matched": 5
+        },
+        "language": {
+          "expected": 1,
+          "matched": 1
+        }
+      },
+      "mustNotFlag": 2,
+      "falseFlags": [],
+      "findings": 8,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 9486
+    },
+    {
+      "id": "dev-12-contract-clause",
+      "split": "dev",
+      "expectedVerdict": "needs_revision",
+      "verdict": "needs_revision",
+      "verdictCorrect": true,
+      "expectedIssues": 5,
+      "matchedStrict": 3,
+      "matchedLenient": 3,
+      "missed": [
+        {
+          "anchor": "survives termination",
+          "groups": [
+            "terminology"
+          ]
+        },
+        {
+          "anchor": "liability is capped",
+          "groups": [
+            "terminology"
+          ]
+        }
+      ],
+      "byGroup": {
+        "terminology": {
+          "expected": 5,
+          "matched": 3
+        }
+      },
+      "mustNotFlag": 2,
+      "falseFlags": [],
+      "findings": 6,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 7743
+    },
+    {
+      "id": "dev-13-password-manager-a2",
+      "split": "dev",
+      "expectedVerdict": "pass",
+      "verdict": "pass",
+      "verdictCorrect": true,
+      "expectedIssues": 0,
+      "matchedStrict": 0,
+      "matchedLenient": 0,
+      "missed": [],
+      "byGroup": {},
+      "mustNotFlag": 2,
+      "falseFlags": [],
+      "findings": 2,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 4771
+    },
+    {
+      "id": "dev-14-caching-repetition",
+      "split": "dev",
+      "expectedVerdict": "needs_revision",
+      "verdict": "needs_revision",
+      "verdictCorrect": true,
+      "expectedIssues": 2,
+      "matchedStrict": 2,
+      "matchedLenient": 2,
+      "missed": [],
+      "byGroup": {
+        "redundancy": {
+          "expected": 2,
+          "matched": 2
+        }
+      },
+      "mustNotFlag": 2,
+      "falseFlags": [],
+      "findings": 2,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 2510
+    },
+    {
+      "id": "dev-15-cloud-acronyms",
+      "split": "dev",
+      "expectedVerdict": "needs_revision",
+      "verdict": "needs_revision",
+      "verdictCorrect": true,
+      "expectedIssues": 6,
+      "matchedStrict": 5,
+      "matchedLenient": 5,
+      "missed": [
+        {
+          "anchor": "static keys",
+          "groups": [
+            "terminology"
+          ]
+        }
+      ],
+      "byGroup": {
+        "terminology": {
+          "expected": 6,
+          "matched": 5
+        }
+      },
+      "mustNotFlag": 1,
+      "falseFlags": [],
+      "findings": 8,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 15331
+    },
+    {
+      "id": "dev-16-cloud-explained",
+      "split": "dev",
+      "expectedVerdict": "pass",
+      "verdict": "pass",
+      "verdictCorrect": true,
+      "expectedIssues": 0,
+      "matchedStrict": 0,
+      "matchedLenient": 0,
+      "missed": [],
+      "byGroup": {},
+      "mustNotFlag": 4,
+      "falseFlags": [],
+      "findings": 1,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 6310
+    },
+    {
+      "id": "dev-17-entropy-abstract",
+      "split": "dev",
+      "expectedVerdict": "needs_revision",
+      "verdict": "needs_revision",
+      "verdictCorrect": true,
+      "expectedIssues": 3,
+      "matchedStrict": 3,
+      "matchedLenient": 3,
+      "missed": [],
+      "byGroup": {
+        "terminology": {
+          "expected": 2,
+          "matched": 2
+        },
+        "logic": {
+          "expected": 1,
+          "matched": 1
+        }
+      },
+      "mustNotFlag": 1,
+      "falseFlags": [],
+      "findings": 6,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 5276
+    },
+    {
+      "id": "dev-18-git-reset-intermediate",
+      "split": "dev",
+      "expectedVerdict": "pass",
+      "verdict": "pass",
+      "verdictCorrect": true,
+      "expectedIssues": 0,
+      "matchedStrict": 0,
+      "matchedLenient": 0,
+      "missed": [],
+      "byGroup": {},
+      "mustNotFlag": 4,
+      "falseFlags": [],
+      "findings": 0,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 2489
+    },
+    {
+      "id": "dev-19-p-value-nominalizations",
+      "split": "dev",
+      "expectedVerdict": "needs_revision",
+      "verdict": "needs_revision",
+      "verdictCorrect": true,
+      "expectedIssues": 5,
+      "matchedStrict": 5,
+      "matchedLenient": 5,
+      "missed": [],
+      "byGroup": {
+        "terminology": {
+          "expected": 3,
+          "matched": 3
+        },
+        "language": {
+          "expected": 2,
+          "matched": 2
+        }
+      },
+      "mustNotFlag": 1,
+      "falseFlags": [],
+      "findings": 8,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 9065
+    },
+    {
+      "id": "dev-20-react-memo-advanced",
+      "split": "dev",
+      "expectedVerdict": "pass",
+      "verdict": "pass",
+      "verdictCorrect": true,
+      "expectedIssues": 0,
+      "matchedStrict": 0,
+      "matchedLenient": 0,
+      "missed": [],
+      "byGroup": {},
+      "mustNotFlag": 5,
+      "falseFlags": [],
+      "findings": 0,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 4785
+    }
+  ]
+}

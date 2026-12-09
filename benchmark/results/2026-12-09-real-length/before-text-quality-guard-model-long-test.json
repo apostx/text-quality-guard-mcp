@@ -1,0 +1,221 @@
+{
+  "name": "text-quality-guard (MCP, with local model)",
+  "split": "long-test",
+  "date": "2026-12-09T20:42:40.308Z",
+  "summary": {
+    "cases": 8,
+    "errors": 0,
+    "verdictAccuracy": 0.75,
+    "verdictAccuracyNeedsRevision": 1,
+    "verdictAccuracyPass": 0.5,
+    "pairsBothCorrect": "1/1",
+    "recallStrict": 0.9,
+    "recallLenient": 0.9,
+    "recallByGroup": {
+      "language": "1/1",
+      "terminology": "17/19"
+    },
+    "mustNotFlagViolations": "6/31",
+    "cleanCaseAlarmsPerCase": 2,
+    "findingsPerCase": 8.5,
+    "unlocatedFindings": 0,
+    "meanDurationMs": 14222,
+    "p95DurationMs": 31099
+  },
+  "scores": [
+    {
+      "id": "lt-01-docker-volumes-intermediate",
+      "split": "long-test",
+      "expectedVerdict": "pass",
+      "verdict": "pass",
+      "verdictCorrect": true,
+      "expectedIssues": 0,
+      "matchedStrict": 0,
+      "matchedLenient": 0,
+      "missed": [],
+      "byGroup": {},
+      "mustNotFlag": 5,
+      "falseFlags": [],
+      "findings": 1,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 14419,
+      "pairId": "long-docker-volumes"
+    },
+    {
+      "id": "lt-02-docker-volumes-novice",
+      "split": "long-test",
+      "expectedVerdict": "needs_revision",
+      "verdict": "needs_revision",
+      "verdictCorrect": true,
+      "expectedIssues": 4,
+      "matchedStrict": 3,
+      "matchedLenient": 3,
+      "missed": [
+        {
+          "anchor": "volume",
+          "groups": [
+            "terminology"
+          ]
+        }
+      ],
+      "byGroup": {
+        "terminology": {
+          "expected": 4,
+          "matched": 3
+        }
+      },
+      "mustNotFlag": 1,
+      "falseFlags": [],
+      "findings": 6,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 13045,
+      "pairId": "long-docker-volumes"
+    },
+    {
+      "id": "lt-03-oauth-pkce-webdev",
+      "split": "long-test",
+      "expectedVerdict": "needs_revision",
+      "verdict": "needs_revision",
+      "verdictCorrect": true,
+      "expectedIssues": 3,
+      "matchedStrict": 3,
+      "matchedLenient": 3,
+      "missed": [],
+      "byGroup": {
+        "terminology": {
+          "expected": 3,
+          "matched": 3
+        }
+      },
+      "mustNotFlag": 6,
+      "falseFlags": [
+        "code verifier",
+        "code challenge"
+      ],
+      "findings": 18,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 31099
+    },
+    {
+      "id": "lt-04-git-rebase-expert",
+      "split": "long-test",
+      "expectedVerdict": "pass",
+      "verdict": "pass",
+      "verdictCorrect": true,
+      "expectedIssues": 0,
+      "matchedStrict": 0,
+      "matchedLenient": 0,
+      "missed": [],
+      "byGroup": {},
+      "mustNotFlag": 4,
+      "falseFlags": [],
+      "findings": 1,
+      "unlocated": 0,
+      "cleanCaseAlarms": 1,
+      "durationMs": 5734
+    },
+    {
+      "id": "lt-05-blood-pressure-patient",
+      "split": "long-test",
+      "expectedVerdict": "needs_revision",
+      "verdict": "needs_revision",
+      "verdictCorrect": true,
+      "expectedIssues": 8,
+      "matchedStrict": 8,
+      "matchedLenient": 8,
+      "missed": [],
+      "byGroup": {
+        "terminology": {
+          "expected": 7,
+          "matched": 7
+        },
+        "language": {
+          "expected": 1,
+          "matched": 1
+        }
+      },
+      "mustNotFlag": 3,
+      "falseFlags": [],
+      "findings": 11,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 13179
+    },
+    {
+      "id": "lt-06-tax-refund-explained",
+      "split": "long-test",
+      "expectedVerdict": "pass",
+      "verdict": "needs_revision",
+      "verdictCorrect": false,
+      "expectedIssues": 0,
+      "matchedStrict": 0,
+      "matchedLenient": 0,
+      "missed": [],
+      "byGroup": {},
+      "mustNotFlag": 5,
+      "falseFlags": [
+        "tax return",
+        "income"
+      ],
+      "findings": 7,
+      "unlocated": 0,
+      "cleanCaseAlarms": 4,
+      "durationMs": 11696
+    },
+    {
+      "id": "lt-07-climate-feedback-novice",
+      "split": "long-test",
+      "expectedVerdict": "needs_revision",
+      "verdict": "needs_revision",
+      "verdictCorrect": true,
+      "expectedIssues": 5,
+      "matchedStrict": 4,
+      "matchedLenient": 4,
+      "missed": [
+        {
+          "anchor": "optical thickness",
+          "groups": [
+            "terminology"
+          ]
+        }
+      ],
+      "byGroup": {
+        "terminology": {
+          "expected": 5,
+          "matched": 4
+        }
+      },
+      "mustNotFlag": 3,
+      "falseFlags": [
+        "greenhouse gas"
+      ],
+      "findings": 17,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 14726
+    },
+    {
+      "id": "lt-08-knife-sharpening-b1",
+      "split": "long-test",
+      "expectedVerdict": "pass",
+      "verdict": "needs_revision",
+      "verdictCorrect": false,
+      "expectedIssues": 0,
+      "matchedStrict": 0,
+      "matchedLenient": 0,
+      "missed": [],
+      "byGroup": {},
+      "mustNotFlag": 4,
+      "falseFlags": [
+        "honing steel"
+      ],
+      "findings": 7,
+      "unlocated": 0,
+      "cleanCaseAlarms": 3,
+      "durationMs": 9878
+    }
+  ]
+}

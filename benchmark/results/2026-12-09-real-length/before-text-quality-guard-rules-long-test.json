@@ -1,0 +1,254 @@
+{
+  "name": "text-quality-guard (MCP, rules only)",
+  "split": "long-test",
+  "date": "2026-12-09T20:27:42.515Z",
+  "summary": {
+    "cases": 8,
+    "errors": 0,
+    "verdictAccuracy": 0.625,
+    "verdictAccuracyNeedsRevision": 0.75,
+    "verdictAccuracyPass": 0.5,
+    "pairsBothCorrect": "0/1",
+    "recallStrict": 0.5,
+    "recallLenient": 0.6,
+    "recallByGroup": {
+      "language": "1/1",
+      "terminology": "9/19"
+    },
+    "mustNotFlagViolations": "3/31",
+    "cleanCaseAlarmsPerCase": 1.5,
+    "findingsPerCase": 5.625,
+    "unlocatedFindings": 0,
+    "meanDurationMs": 20,
+    "p95DurationMs": 109
+  },
+  "scores": [
+    {
+      "id": "lt-01-docker-volumes-intermediate",
+      "split": "long-test",
+      "expectedVerdict": "pass",
+      "verdict": "pass",
+      "verdictCorrect": true,
+      "expectedIssues": 0,
+      "matchedStrict": 0,
+      "matchedLenient": 0,
+      "missed": [],
+      "byGroup": {},
+      "mustNotFlag": 5,
+      "falseFlags": [],
+      "findings": 2,
+      "unlocated": 0,
+      "cleanCaseAlarms": 1,
+      "durationMs": 109,
+      "pairId": "long-docker-volumes"
+    },
+    {
+      "id": "lt-02-docker-volumes-novice",
+      "split": "long-test",
+      "expectedVerdict": "needs_revision",
+      "verdict": "pass",
+      "verdictCorrect": false,
+      "expectedIssues": 4,
+      "matchedStrict": 1,
+      "matchedLenient": 1,
+      "missed": [
+        {
+          "anchor": "container",
+          "groups": [
+            "terminology"
+          ]
+        },
+        {
+          "anchor": "volume",
+          "groups": [
+            "terminology"
+          ]
+        },
+        {
+          "anchor": "bind mount",
+          "groups": [
+            "terminology"
+          ]
+        }
+      ],
+      "byGroup": {
+        "terminology": {
+          "expected": 4,
+          "matched": 1
+        }
+      },
+      "mustNotFlag": 1,
+      "falseFlags": [],
+      "findings": 2,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 6,
+      "pairId": "long-docker-volumes"
+    },
+    {
+      "id": "lt-03-oauth-pkce-webdev",
+      "split": "long-test",
+      "expectedVerdict": "needs_revision",
+      "verdict": "needs_revision",
+      "verdictCorrect": true,
+      "expectedIssues": 3,
+      "matchedStrict": 2,
+      "matchedLenient": 2,
+      "missed": [
+        {
+          "anchor": "refresh token rotation",
+          "groups": [
+            "terminology"
+          ]
+        }
+      ],
+      "byGroup": {
+        "terminology": {
+          "expected": 3,
+          "matched": 2
+        }
+      },
+      "mustNotFlag": 6,
+      "falseFlags": [
+        "JavaScript bundle",
+        "localStorage"
+      ],
+      "findings": 12,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 11
+    },
+    {
+      "id": "lt-04-git-rebase-expert",
+      "split": "long-test",
+      "expectedVerdict": "pass",
+      "verdict": "pass",
+      "verdictCorrect": true,
+      "expectedIssues": 0,
+      "matchedStrict": 0,
+      "matchedLenient": 0,
+      "missed": [],
+      "byGroup": {},
+      "mustNotFlag": 4,
+      "falseFlags": [],
+      "findings": 1,
+      "unlocated": 0,
+      "cleanCaseAlarms": 1,
+      "durationMs": 5
+    },
+    {
+      "id": "lt-05-blood-pressure-patient",
+      "split": "long-test",
+      "expectedVerdict": "needs_revision",
+      "verdict": "needs_revision",
+      "verdictCorrect": true,
+      "expectedIssues": 8,
+      "matchedStrict": 6,
+      "matchedLenient": 7,
+      "missed": [
+        {
+          "anchor": "DASH",
+          "groups": [
+            "terminology"
+          ]
+        }
+      ],
+      "byGroup": {
+        "terminology": {
+          "expected": 7,
+          "matched": 5
+        },
+        "language": {
+          "expected": 1,
+          "matched": 1
+        }
+      },
+      "mustNotFlag": 3,
+      "falseFlags": [],
+      "findings": 10,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 6
+    },
+    {
+      "id": "lt-06-tax-refund-explained",
+      "split": "long-test",
+      "expectedVerdict": "pass",
+      "verdict": "needs_revision",
+      "verdictCorrect": false,
+      "expectedIssues": 0,
+      "matchedStrict": 0,
+      "matchedLenient": 0,
+      "missed": [],
+      "byGroup": {},
+      "mustNotFlag": 5,
+      "falseFlags": [],
+      "findings": 4,
+      "unlocated": 0,
+      "cleanCaseAlarms": 3,
+      "durationMs": 6
+    },
+    {
+      "id": "lt-07-climate-feedback-novice",
+      "split": "long-test",
+      "expectedVerdict": "needs_revision",
+      "verdict": "needs_revision",
+      "verdictCorrect": true,
+      "expectedIssues": 5,
+      "matchedStrict": 1,
+      "matchedLenient": 2,
+      "missed": [
+        {
+          "anchor": "optical thickness",
+          "groups": [
+            "terminology"
+          ]
+        },
+        {
+          "anchor": "longwave",
+          "groups": [
+            "terminology"
+          ]
+        },
+        {
+          "anchor": "shortwave",
+          "groups": [
+            "terminology"
+          ]
+        }
+      ],
+      "byGroup": {
+        "terminology": {
+          "expected": 5,
+          "matched": 1
+        }
+      },
+      "mustNotFlag": 3,
+      "falseFlags": [],
+      "findings": 9,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 8
+    },
+    {
+      "id": "lt-08-knife-sharpening-b1",
+      "split": "long-test",
+      "expectedVerdict": "pass",
+      "verdict": "needs_revision",
+      "verdictCorrect": false,
+      "expectedIssues": 0,
+      "matchedStrict": 0,
+      "matchedLenient": 0,
+      "missed": [],
+      "byGroup": {},
+      "mustNotFlag": 4,
+      "falseFlags": [
+        "honing steel"
+      ],
+      "findings": 5,
+      "unlocated": 0,
+      "cleanCaseAlarms": 1,
+      "durationMs": 6
+    }
+  ]
+}
