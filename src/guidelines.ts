@@ -46,8 +46,11 @@ function termRules(audience: Audience): string[] {
 }
 
 function explanationRules(audience: Audience): string[] {
-  if (audience.subjectLevel === "advanced" || audience.subjectLevel === "expert") return [];
+  const opening =
+    'Name the topic in the first sentence. Do not start with "This" or "It" for something the text has not named yet.';
+  if (audience.subjectLevel === "advanced" || audience.subjectLevel === "expert") return [opening];
   const rules = [
+    opening,
     "Explain a term with words the reader already knows. Never explain a term with another term that the reader does not know.",
     "Put the explanation where the term first appears (in the same sentence or the next one), not later.",
     "For an acronym, write out what it stands for and say in plain words what the thing is or does.",
@@ -155,6 +158,9 @@ export function formatGuidelines(guidelines: WritingGuidelines): string {
     for (const rule of section.rules) lines.push(`- ${rule}`);
     lines.push("");
   }
-  lines.push("After writing, check the text with the validate_text tool, using the same audience.");
+  lines.push(
+    "After writing, check the text with the validate_text tool, using the same audience.",
+    "If you rewrote an existing text, also check the revision against the original with compare_texts.",
+  );
   return lines.join("\n");
 }
