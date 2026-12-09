@@ -3,7 +3,7 @@
  * de-duplicated and ranked in validate.ts.
  */
 import { isKnownConcept, languageProfile, normalizeTermKey, subjectProfile } from "../audience.js";
-import { wordZipf } from "../lexicon/frequency.js";
+import { rawZipf, wordZipf } from "../lexicon/frequency.js";
 import {
   CAUSAL_OPENERS,
   CLAUSE_WORDS,
@@ -17,7 +17,7 @@ import {
   STOPWORDS,
   VAGUE_WORDS,
 } from "../lexicon/phrases.js";
-import type { DocumentModel, Sentence } from "../text/segment.js";
+import type { DocumentModel, Sentence, Token } from "../text/segment.js";
 import type { Audience, Level3 } from "../types.js";
 import { findDefinitionSentences } from "./definitions.js";
 import { stem, type FindingDraft } from "./draft.js";
@@ -446,6 +446,142 @@ export function clarityFindings({ doc, audience, terms }: RuleContext): FindingD
     }
   }
   return drafts;
+}
+
+// ---------------------------------------------------------------- clarity: a text that opens with a reference
+
+const SINGULAR_REFERENTS = new Set(["this", "that", "it"]);
+const PLURAL_REFERENTS = new Set(["these", "those", "they"]);
+const OPENING_ADVERBS = new Set(
+  "also then only just now still really usually often always never simply therefore thus actually basically mainly mostly sometimes typically generally largely greatly even already automatically quickly".split(
+    " ",
+  ),
+);
+const SINGULAR_AUXILIARIES = new Set("is was has does did will would can could may might should must".split(" "));
+const PLURAL_AUXILIARIES = new Set("are were have do did will would can could may might should must".split(" "));
+/** Verbs that, after "These", "Those" or "They" (base form) or "This", "That" or "It" (with -s), show a reference. */
+const OPENING_VERBS = `mean make allow enable ensure provide improve reduce require help let give show explain cause lead happen
+  work keep prevent avoid include change add remove apply affect cover save speed slow solve fix create increase decrease
+  lower raise protect stop start run use need take become store send contain support handle describe represent return
+  produce check read write load call follow determine control define replace remove simplify facilitate optimize
+  streamline enhance boost guarantee eliminate minimize maximize mitigate resolve manage automate`
+  .split(/\s+/)
+  .filter(Boolean);
+const PLURAL_VERBS = new Set(OPENING_VERBS);
+function thirdPerson(verb: string): string {
+  if (verb === "do") return "does";
+  if (/[^aeiou]y$/.test(verb)) return `${verb.slice(0, -1)}ies`;
+  if (/(?:s|x|z|ch|sh)$/.test(verb)) return `${verb}es`;
+  return `${verb}s`;
+}
+const SINGULAR_VERBS = new Set(OPENING_VERBS.map(thirdPerson));
+/** Past forms that are rarely an adjective before a noun ("This made it possible"). */
+const PAST_VERBS = new Set("made meant led took gave became kept got brought went came found ran broke".split(" "));
+/** Words that, after a past form in -ed, show it is a verb ("This allowed us"), not an adjective ("This improved version"). */
+const PAST_FOLLOWERS = new Set(
+  "us them me you him her it everything nothing something all a an the this that these those our their your my his its to in on at by for from with into because when after before so and but or".split(
+    " ",
+  ),
+);
+/** Nouns in -s that often follow "This" ("This news", "This sports car"); not verbs. */
+const NOUNS_ENDING_IN_S = new Set(
+  "news series species lens sales sports settings savings earnings goods arms systems operations communications customs clothes jeans headquarters premises odds thanks whereabouts diabetes".split(
+    " ",
+  ),
+);
+/** After "It", these start an impersonal sentence ("It seems that ...") or a reply ("It depends"), not a reference. */
+const IMPERSONAL_IT_VERBS = new Set(
+  "seems appears looks sounds feels turns happens follows remains matters pays depends says occurs takes costs makes helps means".split(
+    " ",
+  ),
+);
+/** After "They", these usually mean people in general ("They say ..."). */
+const GENERIC_THEY_VERBS = new Set(["say", "said", "call", "called"]);
+/** "This is a guide to ..." refers to the text itself. */
+const SELF_REFERENCE_NOUNS = new Set(
+  "guide tutorial document page article post introduction overview summary explanation list note readme example walkthrough reference chapter section answer".split(
+    " ",
+  ),
+);
+
+/** A word in -s whose base form is an English word: after a singular "This" it is a verb ("This facilitates"). */
+function looksLikeThirdPersonVerb(word: string): boolean {
+  if (word.length < 4 || !word.endsWith("s") || NOUNS_ENDING_IN_S.has(word)) return false;
+  if (/(?:ss|us|is|ics|ous|as|os|ys)$/.test(word)) return false;
+  const bases = [word.slice(0, -1)];
+  if (word.endsWith("es")) bases.push(word.slice(0, -2));
+  if (word.endsWith("ies")) bases.push(`${word.slice(0, -3)}y`);
+  return bases.some((base) => rawZipf(base) >= 2.5);
+}
+
+function looksLikePastVerb(word: string, following: Token | undefined): boolean {
+  if (PAST_VERBS.has(word)) return true;
+  if (word.length < 5 || !word.endsWith("ed") || word.endsWith("eed")) return false;
+  return following === undefined || (following.kind === "word" && PAST_FOLLOWERS.has(following.lower));
+}
+
+/** The verb after the opening word, if the opening word is used as the subject of that verb. */
+function openingVerb(tokens: Token[], singular: boolean, pronounIt: boolean): Token | null {
+  let index = 1;
+  while (index < tokens.length - 1 && index <= 2 && OPENING_ADVERBS.has(tokens[index]!.lower)) index++;
+  const verb = tokens[index];
+  if (!verb || verb.kind !== "word" || verb.isCapitalized || verb.isMixedCase || verb.hasDigit) return null;
+  const word = verb.lower;
+  // "That depends on ...": the typical start of a reply to a question.
+  if (word.startsWith("depend")) return null;
+  const following = tokens.slice(index + 1, index + 3);
+  if (pronounIt) {
+    // "It is easy to ...", "It will take a while": an auxiliary after "It" is too often impersonal to judge.
+    if (SINGULAR_AUXILIARIES.has(word) || IMPERSONAL_IT_VERBS.has(word)) return null;
+    return SINGULAR_VERBS.has(word) || looksLikeThirdPersonVerb(word) || looksLikePastVerb(word, following[0]) ? verb : null;
+  }
+  if (singular) {
+    if (SINGULAR_AUXILIARIES.has(word) || SINGULAR_VERBS.has(word) || looksLikePastVerb(word, following[0])) return verb;
+    // "This sports car is fast": a noun in -s followed by its own verb.
+    if (following.some((token) => SINGULAR_AUXILIARIES.has(token.lower))) return null;
+    return looksLikeThirdPersonVerb(word) ? verb : null;
+  }
+  if (GENERIC_THEY_VERBS.has(word)) return null;
+  return PLURAL_AUXILIARIES.has(word) || PLURAL_VERBS.has(word) || looksLikePastVerb(word, following[0]) ? verb : null;
+}
+
+/**
+ * A text whose first sentence starts with "This", "It" or "They" used for something the text never named
+ * ("This enables faster processing."). Texts that start with a heading are not checked: the heading names the topic.
+ */
+export function openingReferenceFindings({ doc }: RuleContext): FindingDraft[] {
+  const sentence = doc.sentences[0];
+  if (!sentence || sentence.isHeading) return [];
+  // "1. This step ..." in a numbered list: skip the list number.
+  const tokens = sentence.isListItem && sentence.tokens[0]?.kind === "number" ? sentence.tokens.slice(1) : sentence.tokens;
+  const first = tokens[0];
+  if (!first || first.kind !== "word") return [];
+  const opener = first.lower;
+  const singular = SINGULAR_REFERENTS.has(opener);
+  if (!singular && !PLURAL_REFERENTS.has(opener)) return [];
+  const verb = openingVerb(tokens, singular, opener === "it");
+  if (!verb) return [];
+  const sentenceText = doc.text.masked.slice(sentence.start, sentence.end).trim();
+  // "These are the steps:" points forward to what follows; "That is, ..." means "in other words".
+  if (sentenceText.endsWith(":")) return [];
+  if ((opener === "these" || opener === "those") && doc.sentences[1]?.isListItem) return [];
+  const afterVerb = doc.text.masked.slice(verb.end, sentence.end);
+  if (opener === "that" && verb.lower === "is" && /^\s*,/.test(afterVerb)) return [];
+  // "This is a short guide to ...": the text names itself.
+  const next = tokens.slice(tokens.indexOf(verb) + 1, tokens.indexOf(verb) + 5).map((token) => token.lower);
+  if (/^(?:a|an|the|this|our|my)$/.test(next[0] ?? "") && next.slice(1).some((word) => SELF_REFERENCE_NOUNS.has(word))) return [];
+  return [
+    {
+      category: "unclear_reference",
+      severity: "high",
+      confidence: "medium",
+      source: "rules",
+      start: first.start,
+      end: first.end,
+      message: `The text starts with "${first.text}", but it never says what "${first.text}" refers to, so the reader does not know what the text is about.`,
+      suggestion: `Name the thing in the first sentence (for example "Caching speeds up ..." instead of "${first.text} speeds up ..."). If the text answers a question or continues another text the reader has, ignore this.`,
+    },
+  ];
 }
 
 // ---------------------------------------------------------------- logic

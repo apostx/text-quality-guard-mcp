@@ -54,6 +54,7 @@ export const CATEGORY_GROUP = {
   missing_prerequisite: "prerequisite",
   missing_logical_connection: "logic",
   unclear_explanation: "clarity",
+  unclear_reference: "clarity",
   missing_example: "clarity",
   unnecessary_complexity: "clarity",
   difficult_word: "language",

@@ -10,6 +10,7 @@ import {
   densityFindings,
   languageFindings,
   logicFindings,
+  openingReferenceFindings,
   redundancyFindings,
   terminologyFindings,
   unnecessaryExplanationFindings,
@@ -195,6 +196,7 @@ export async function validateText(
     ...densityFindings(context),
     ...languageFindings(context),
     ...clarityFindings(context),
+    ...openingReferenceFindings(context),
     ...logicFindings(context),
     ...redundancyFindings(context),
   ];

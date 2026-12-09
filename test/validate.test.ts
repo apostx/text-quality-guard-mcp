@@ -138,3 +138,45 @@ describe("terms the reader is declared not to know", () => {
     expect(result.findings.map((f) => f.quote)).toContain("blue widget");
   });
 });
+
+describe("a text that starts by referring to something it does not name", () => {
+  const reader = { subjectLevel: "beginner" as const, languageLevel: "B2" as const };
+  const flagged = async (text: string) =>
+    (await validateText(text, reader, rulesOnly)).findings.filter((f) => f.category === "unclear_reference");
+
+  it("flags an opening This, It or They used as the subject", async () => {
+    for (const text of [
+      "This enables faster processing.",
+      "This facilitates the work.",
+      "It stores every result in memory.",
+      "They store the data in a cache.",
+      "This allowed us to ship faster.",
+    ]) {
+      const findings = await flagged(text);
+      expect(findings, text).toHaveLength(1);
+      expect(findings[0]).toMatchObject({ severity: "high", confidence: "medium", start: 0, group: "clarity" });
+    }
+    const result = await validateText("This enables faster processing.", reader, rulesOnly);
+    expect(result.verdict).toBe("needs_revision");
+  });
+
+  it("leaves other openings alone", async () => {
+    for (const text of [
+      "This guide explains how caching works.",
+      "This is a short introduction to caching.",
+      "This change improves startup time.",
+      "This sports car is fast.",
+      "This improved version is faster.",
+      "It is important to back up your files.",
+      "It seems that the cache is cold.",
+      "That depends on the size of the file.",
+      "That is, the cache is cold.",
+      "They say caching is hard.",
+      "These are the steps:\n\n1. Open the app.",
+      "# Caching\n\nThis speeds up reads.",
+      "Caching keeps results. This speeds up reads.",
+    ]) {
+      expect(await flagged(text), text).toEqual([]);
+    }
+  });
+});
