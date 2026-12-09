@@ -6,16 +6,19 @@
  * Terms come from two sources:
  * - rules: acronyms, mixed-case names, words with digits, rare nouns, extended
  *   with typical head nouns ("SYN packet");
- * - the optional local model: terms with a specialization rating (1-5).
+ * - the optional local model: terms with a specialization rating (1-5);
+ * - the caller: terms the reader is declared not to know (`unknownConcepts`).
  */
 import { isKnownConcept, normalizeTermKey, subjectProfile } from "../audience.js";
 import { EVERYDAY_WORDS } from "../lexicon/everyday.js";
 import { wordZipf } from "../lexicon/frequency.js";
+import { STOPWORDS } from "../lexicon/phrases.js";
 import type { DocumentModel, Token } from "../text/segment.js";
 import type { Audience, Level3 } from "../types.js";
 import { explanationAt, findDefinitionSentences, type Explanation } from "./definitions.js";
 
-export type TermSignal = "acronym" | "name" | "code_like" | "rare_word" | "phrase" | "model";
+/** "declared": the caller listed the term in `unknownConcepts`. */
+export type TermSignal = "acronym" | "name" | "code_like" | "rare_word" | "phrase" | "model" | "declared";
 
 export interface TermOccurrence {
   start: number;
@@ -214,8 +217,13 @@ function hasOpaqueSignal(term: Term): boolean {
   return term.signals.has("acronym") || term.signals.has("code_like") || term.signals.has("name");
 }
 
+/** The caller said the reader does not know this term. */
+export function isDeclaredUnknown(term: Term): boolean {
+  return term.signals.has("declared");
+}
+
 function isTransparent(term: Term): boolean {
-  if (hasOpaqueSignal(term)) return false;
+  if (hasOpaqueSignal(term) || isDeclaredUnknown(term)) return false;
   const words = term.text.match(/[A-Za-z][A-Za-z'’]*/g) ?? [];
   return words.length > 0 && words.every((w) => wordZipf(w) >= 4.0);
 }
@@ -223,6 +231,12 @@ function isTransparent(term: Term): boolean {
 function decide(term: Term, audience: Audience): void {
   const profile = subjectProfile(audience);
   term.transparent = isTransparent(term);
+  if (isDeclaredUnknown(term)) {
+    term.known = false;
+    term.needsExplanation = true;
+    term.confidence = "high";
+    return;
+  }
   if (term.known) {
     term.needsExplanation = false;
     term.confidence = "high";
@@ -283,6 +297,10 @@ export function analyzeTerms(doc: DocumentModel, audience: Audience, modelTerms:
   };
 
   for (const candidate of ruleCandidates(doc, audience)) add(candidate.text, candidate.signal);
+  // Terms the caller declared unknown are matched literally (never as patterns); function words are ignored.
+  for (const concept of audience.unknownConcepts) {
+    if (!STOPWORDS.has(concept.toLowerCase())) add(concept, "declared");
+  }
   if (modelTerms) {
     for (const modelTerm of modelTerms) {
       // "multi-factor authentication (MFA)" is two terms.
@@ -294,7 +312,8 @@ export function analyzeTerms(doc: DocumentModel, audience: Audience, modelTerms:
     // Words missing from the frequency list ("hyperparameter") are strong signals too.
     for (const [key, term] of terms) {
       if (term.signals.has("model")) continue;
-      const strong = term.signals.has("acronym") || term.signals.has("code_like") || term.zipf === 0;
+      const strong =
+        term.signals.has("acronym") || term.signals.has("code_like") || term.signals.has("declared") || term.zipf === 0;
       if (!strong) terms.delete(key);
     }
   }

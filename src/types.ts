@@ -28,6 +28,8 @@ export interface Audience {
   subject?: string;
   /** Terms the reader already knows; they never need an explanation. */
   knownConcepts: string[];
+  /** Terms the reader does not know, whatever their level; every one needs an explanation. */
+  unknownConcepts: string[];
   /** Knowledge in other subjects, e.g. an expert web developer reading about medicine. */
   otherKnowledge: KnowledgeArea[];
 }

@@ -104,3 +104,37 @@ describe("validateText (rules only)", () => {
     expect({ ...a, durationMs: 0 }).toEqual({ ...b, durationMs: 0 });
   });
 });
+
+describe("terms the reader is declared not to know", () => {
+  const expert = { subjectLevel: "expert" as const, languageLevel: "C1" as const };
+
+  it("reports them even for an expert when the text does not explain them", async () => {
+    const result = await validateText("The blue widget stores a file.", { ...expert, unknownConcepts: ["blue widget"] }, rulesOnly);
+    const finding = result.findings.find((f) => f.category === "unexplained_term");
+    expect(finding).toMatchObject({ quote: "blue widget", severity: "high", confidence: "high" });
+    expect(result.verdict).toBe("needs_revision");
+  });
+
+  it("accepts an explanation and does not call it unnecessary", async () => {
+    const text = "A blue widget is a small box that keeps files safe. The blue widget stores a file.";
+    const result = await validateText(text, { ...expert, unknownConcepts: ["blue widget"] }, rulesOnly);
+    expect(result.findings.filter((f) => f.group === "terminology" || f.group === "redundancy")).toEqual([]);
+  });
+
+  it("matches them literally and skips code", async () => {
+    const plus = await validateText("Use a+b carefully.", { ...expert, unknownConcepts: ["a+b", "(.*)+$"] }, rulesOnly);
+    expect(plus.findings.map((f) => f.quote)).toEqual(["a+b"]);
+    const code = await validateText("Set `a+b` to 2.", { ...expert, unknownConcepts: ["a+b"] }, rulesOnly);
+    expect(code.findings).toEqual([]);
+  });
+
+  it("treats a term listed as both known and unknown as unknown", async () => {
+    const result = await validateText(
+      "The blue widget stores a file.",
+      { ...expert, knownConcepts: ["Blue widgets"], unknownConcepts: ["blue widget"] },
+      rulesOnly,
+    );
+    expect(result.audience.knownConcepts).toEqual([]);
+    expect(result.findings.map((f) => f.quote)).toContain("blue widget");
+  });
+});

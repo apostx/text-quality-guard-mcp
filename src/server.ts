@@ -5,7 +5,7 @@
  */
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
-import { normalizeAudience, type AudienceInput } from "./audience.js";
+import { conflictingConcepts, normalizeAudience, type AudienceInput } from "./audience.js";
 import type { ServerConfig } from "./config.js";
 import { formatGuidelines, writingGuidelines } from "./guidelines.js";
 import {
@@ -47,11 +47,28 @@ const audienceSchema = z
       .max(200)
       .optional()
       .describe("Terms the reader already knows; they are never reported as unexplained."),
+    unknownConcepts: z
+      .array(z.string().max(LABEL_MAX))
+      .max(200)
+      .optional()
+      .describe(
+        "Terms the reader does not know, whatever their level; each use must be explained. Matched literally (case and plural -s ignored).",
+      ),
     otherKnowledge: z
       .array(z.object({ subject: z.string().max(LABEL_MAX), level: z.enum(SUBJECT_LEVELS) }))
       .max(20)
       .optional()
       .describe("Knowledge in other subjects, e.g. a web developer reading about medicine."),
+  })
+  .superRefine((audience, ctx) => {
+    const both = conflictingConcepts(audience.knownConcepts, audience.unknownConcepts);
+    if (both.length > 0) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["unknownConcepts"],
+        message: `A term cannot be both known and unknown to the reader: ${both.slice(0, 5).join(", ")}.`,
+      });
+    }
   })
   .describe("The reader the text is written for. Every field is optional.");
 
@@ -81,6 +98,7 @@ const validationOutputShape = {
     detailLevel: z.enum(DETAIL_LEVELS),
     subject: z.string().optional(),
     knownConcepts: z.array(z.string()),
+    unknownConcepts: z.array(z.string()),
     otherKnowledge: z.array(z.object({ subject: z.string(), level: z.enum(SUBJECT_LEVELS) })),
   }),
   findings: z.array(findingSchema),

@@ -124,6 +124,11 @@ function readerKnowledgeRules(audience: Audience): string[] {
   if (audience.knownConcepts.length > 0) {
     rules.push(`The reader already knows these terms; do not explain them: ${audience.knownConcepts.slice(0, 40).join(", ")}.`);
   }
+  if (audience.unknownConcepts.length > 0) {
+    rules.push(
+      `The reader does not know these terms, whatever their level: explain each at its first use, or avoid it: ${audience.unknownConcepts.slice(0, 40).join(", ")}.`,
+    );
+  }
   for (const area of audience.otherKnowledge.slice(0, 10)) {
     if (area.level === "none" || area.level === "beginner") continue;
     rules.push(`The reader knows ${area.subject} (${area.level}); comparisons from that area can help.`);
@@ -138,7 +143,7 @@ export function writingGuidelines(audience: Audience): WritingGuidelines {
     { title: "Reasoning", rules: reasoningRules(audience) },
     { title: "Language", rules: languageRules(audience) },
     { title: "Density and length", rules: densityAndLengthRules(audience) },
-    { title: "What the reader already knows", rules: readerKnowledgeRules(audience) },
+    { title: "What the reader knows and does not know", rules: readerKnowledgeRules(audience) },
   ].filter((section) => section.rules.length > 0);
   return { audience, readerDescription: describeAudience(audience), sections };
 }

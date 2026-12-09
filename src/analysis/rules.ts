@@ -21,7 +21,7 @@ import type { DocumentModel, Sentence } from "../text/segment.js";
 import type { Audience, Level3 } from "../types.js";
 import { findDefinitionSentences } from "./definitions.js";
 import { stem, type FindingDraft } from "./draft.js";
-import { findOccurrences, type Term } from "./terms.js";
+import { findOccurrences, isDeclaredUnknown, type Term } from "./terms.js";
 
 export interface RuleContext {
   doc: DocumentModel;
@@ -87,15 +87,16 @@ export function terminologyFindings({ doc, audience, terms }: RuleContext): Find
     const first = term.occurrences[0]!;
     const source = term.signals.has("model") ? (term.signals.size > 1 ? "rules+model" : "model") : "rules";
     const margin = term.rating !== undefined ? term.rating - subjectProfile(audience).explainFromRating : null;
+    const declared = isDeclaredUnknown(term);
     // A borderline term made of everyday words ("random passwords") can usually be worked out.
-    const borderlineTransparent = term.transparent && (margin === null || margin < 1);
-    const severity: Level3 = borderlineTransparent
-      ? "low"
-      : margin !== null
-        ? margin >= 1
-          ? "high"
-          : "medium"
-        : term.signals.has("acronym") && isBasicReader(audience)
+    const borderlineTransparent = !declared && term.transparent && (margin === null || margin < 1);
+    // An acronym a basic reader needs explained cannot be worked out from its letters, whatever the model's rating.
+    const opaqueForBasicReader = term.signals.has("acronym") && isBasicReader(audience);
+    const severity: Level3 = declared
+      ? "high"
+      : borderlineTransparent
+        ? "low"
+        : (margin !== null && margin >= 1) || opaqueForBasicReader
           ? "high"
           : "medium";
     const confidence: Level3 = borderlineTransparent ? "low" : term.confidence;
@@ -117,7 +118,9 @@ export function terminologyFindings({ doc, audience, terms }: RuleContext): Find
         end: first.end,
         message: host
           ? `"${term.text}" is used to explain "${host.text}", but the reader does not know it and the text never explains it.`
-          : `"${term.text}" is a term this reader probably does not know, and the text never explains it.`,
+          : declared
+            ? `The reader does not know "${term.text}" (it is listed as unknown to them), and the text never explains it.`
+            : `"${term.text}" is a term this reader probably does not know, and the text never explains it.`,
         suggestion: term.signals.has("acronym")
           ? `Write out what "${term.text}" stands for and say in plain words what it is, the first time it appears.`
           : `Explain "${term.text}" in plain words the first time it appears, or replace it with an everyday description.`,
@@ -175,6 +178,8 @@ export function unnecessaryExplanationFindings({ doc, audience, terms }: RuleCon
   for (const definition of findDefinitionSentences(doc)) {
     const key = normalizeTermKey(definition.subject);
     const term = terms.find((t) => t.key === key || key.endsWith(` ${t.key}`) || t.key.endsWith(` ${key}`));
+    // The caller said the reader does not know this term: its explanation is needed.
+    if (term && isDeclaredUnknown(term)) continue;
     const known = isKnownConcept(audience, definition.subject) || (term?.known ?? false);
     let confidence: Level3 | null = null;
     let reason = "";

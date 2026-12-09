@@ -12,6 +12,7 @@ export const DEFAULT_AUDIENCE: Audience = {
   languageLevel: "B2",
   detailLevel: "standard",
   knownConcepts: [],
+  unknownConcepts: [],
   otherKnowledge: [],
 };
 
@@ -21,6 +22,7 @@ export interface AudienceInput {
   detailLevel?: DetailLevel;
   subject?: string;
   knownConcepts?: string[];
+  unknownConcepts?: string[];
   otherKnowledge?: KnowledgeArea[];
 }
 
@@ -32,12 +34,22 @@ function cleanLabel(value: string): string {
   return value.replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim().slice(0, MAX_LABEL);
 }
 
+function cleanConcepts(values: string[] | undefined): string[] {
+  return [...new Set((values ?? []).map(cleanLabel).filter(Boolean))].slice(0, MAX_CONCEPTS);
+}
+
+/** Concepts listed both as known and as unknown (compared like terms: case and plural "s" ignored). */
+export function conflictingConcepts(known: string[] | undefined, unknown: string[] | undefined): string[] {
+  const unknownKeys = new Set(cleanConcepts(unknown).map(normalizeTermKey));
+  return cleanConcepts(known).filter((concept) => unknownKeys.has(normalizeTermKey(concept)));
+}
+
 export function normalizeAudience(input: AudienceInput | undefined): Audience {
   const subject = input?.subject ? cleanLabel(input.subject) : undefined;
-  const knownConcepts = [...new Set((input?.knownConcepts ?? []).map(cleanLabel).filter(Boolean))].slice(
-    0,
-    MAX_CONCEPTS,
-  );
+  const unknownConcepts = cleanConcepts(input?.unknownConcepts);
+  // A concept declared unknown wins over the same concept declared known (the server rejects such input).
+  const unknownKeys = new Set(unknownConcepts.map(normalizeTermKey));
+  const knownConcepts = cleanConcepts(input?.knownConcepts).filter((concept) => !unknownKeys.has(normalizeTermKey(concept)));
   const otherKnowledge = (input?.otherKnowledge ?? [])
     .map((area) => ({ subject: cleanLabel(area.subject), level: area.level }))
     .filter((area) => area.subject)
@@ -48,6 +60,7 @@ export function normalizeAudience(input: AudienceInput | undefined): Audience {
     detailLevel: input?.detailLevel ?? DEFAULT_AUDIENCE.detailLevel,
     ...(subject ? { subject } : {}),
     knownConcepts,
+    unknownConcepts,
     otherKnowledge,
   };
 }
@@ -152,6 +165,9 @@ export function describeAudience(audience: Audience): string {
   }
   if (audience.knownConcepts.length > 0) {
     parts.push(`Already known terms: ${audience.knownConcepts.slice(0, 40).join(", ")}.`);
+  }
+  if (audience.unknownConcepts.length > 0) {
+    parts.push(`Terms the reader does not know: ${audience.unknownConcepts.slice(0, 40).join(", ")}.`);
   }
   return parts.join(" ");
 }

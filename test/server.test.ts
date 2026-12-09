@@ -58,6 +58,12 @@ describe("MCP server", () => {
       arguments: { text: "Hello world.", audience: { subjectLevel: "guru" } },
     });
     expect(badLevel.isError).toBe(true);
+    const conflict = await client.callTool({
+      name: "validate_text",
+      arguments: { text: "Hello world.", audience: { knownConcepts: ["cache"], unknownConcepts: ["Caches"] } },
+    });
+    expect(conflict.isError).toBe(true);
+    expect(JSON.stringify(conflict.content)).toContain("both known and unknown");
   });
 
   it("returns writing guidelines and a prompt for a reader", async () => {
@@ -69,6 +75,11 @@ describe("MCP server", () => {
     const text = (guidelines.content as Array<{ text: string }>)[0]!.text;
     expect(text).toContain("knows nothing about \"investing\"");
     expect(text).toContain("under about 14 words");
+    const unknown = await client.callTool({
+      name: "get_writing_guidelines",
+      arguments: { audience: { subjectLevel: "expert", unknownConcepts: ["vector clock"] } },
+    });
+    expect((unknown.content as Array<{ text: string }>)[0]!.text).toMatch(/does not know these terms.*vector clock/);
     const prompts = await client.listPrompts();
     expect(prompts.prompts.map((p) => p.name)).toEqual(["write-for-reader"]);
     const prompt = await client.getPrompt({ name: "write-for-reader", arguments: { subjectLevel: "expert", languageLevel: "C2" } });
