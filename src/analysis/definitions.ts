@@ -155,6 +155,12 @@ export function explanationAt(
 }
 
 const PRONOUN_SUBJECT = /^(?:this|that|these|those|it|they|there|here|he|she|we|you|i|which|what|who|each|every|all|both|some|one)$/i;
+/**
+ * Subjects whose "means" states a consequence, not a definition: an action with its object
+ * ("Aborting the request means that ...") or a change ("A higher rate means ...").
+ */
+const CONSEQUENCE_SUBJECT =
+  /^(?:[a-z]+ing\s+(?:the|a|an|this|that|these|those|your|my|our|their|its|his|her|it|them|every|each|all|some|any|no)\b|(?:more|less|fewer|higher|lower|larger|smaller|bigger|faster|slower|longer|shorter|greater)\b)/i;
 
 /**
  * Sentences that define something at their start, whatever the subject is.
@@ -175,7 +181,7 @@ export function findDefinitionSentences(doc: DocumentModel): DefinitionSentence[
     if (!match || !match[1]) continue;
     const subject = match[1];
     const firstWord = subject.split(/\s+/)[0] ?? "";
-    if (PRONOUN_SUBJECT.test(firstWord)) continue;
+    if (PRONOUN_SUBJECT.test(firstWord) || CONSEQUENCE_SUBJECT.test(subject)) continue;
     // "is" must introduce a noun phrase, "like", "when" ... (not an adjective: "The process is remarkably forgiving").
     const rest = text.slice(match[0].length);
     const verb = match[0].slice(match[0].lastIndexOf(" ", match[0].length - 2)).trim().toLowerCase();

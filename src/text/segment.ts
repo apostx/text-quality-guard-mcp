@@ -68,6 +68,8 @@ const TOKEN_PATTERN = new RegExp(
 );
 
 const sentenceSegmenter = new Intl.Segmenter("en", { granularity: "sentence" });
+/** The end of a sentence followed by a sentence that starts with inline code. */
+const CODE_SENTENCE_START = new RegExp(`[.!?]["')\\]]*\\s+(?=${CODE_CHAR})`, "g");
 
 interface Block {
   start: number;
@@ -152,9 +154,23 @@ function sentenceRanges(masked: string, block: Block): Array<[number, number]> {
   for (const segment of sentenceSegmenter.segment(text)) {
     raw.push([block.start + segment.index, block.start + segment.index + segment.segment.length]);
   }
+  // The segmenter does not see a sentence that starts with inline code ("... `node_modules`. `npm ci` runs ..."):
+  // split there too, unless the period belongs to an abbreviation.
+  const split: Array<[number, number]> = [];
+  for (const [rangeStart, rangeEnd] of raw) {
+    let from = rangeStart;
+    for (const match of masked.slice(rangeStart, rangeEnd).matchAll(CODE_SENTENCE_START)) {
+      const cut = rangeStart + (match.index ?? 0) + match[0].length;
+      const before = masked.slice(from, cut);
+      if (NON_FINAL_ABBREVIATIONS.test(before) || ABBREVIATIONS.test(before)) continue;
+      split.push([from, cut]);
+      from = cut;
+    }
+    split.push([from, rangeEnd]);
+  }
   // Merge segments that were split after an abbreviation ("e.g. this").
   const merged: Array<[number, number]> = [];
-  for (const range of raw) {
+  for (const range of split) {
     const previous = merged[merged.length - 1];
     if (previous) {
       const before = masked.slice(previous[0], previous[1]);

@@ -16,7 +16,7 @@ import {
   unnecessaryExplanationFindings,
   type RuleContext,
 } from "./analysis/rules.js";
-import { analyzeTerms, applyModelExplanations } from "./analysis/terms.js";
+import { analyzeTerms, applyModelExplanations, isDeclaredUnknown } from "./analysis/terms.js";
 import type { ModelAnalysis, ModelAnalyzer, ModelBudget } from "./model/analyzer.js";
 import { buildDocument } from "./text/segment.js";
 import {
@@ -113,12 +113,19 @@ function modelIssueDrafts(analysis: ModelAnalysis, existing: FindingDraft[]): Fi
 }
 
 /**
+ * Low-severity findings count by how dense they are: the score was calibrated on texts of up to about this many
+ * words, and a longer text collects more small hints without being harder to read.
+ */
+const LOW_SEVERITY_REFERENCE_WORDS = 100;
+
+/**
  * "needs_revision" when there is a likely high-severity problem, or when the weighted findings
  * add up to about two medium-severity problems (one medium problem alone still passes).
  */
-function decideVerdict(findings: Finding[]): Verdict {
+export function decideVerdict(findings: ReadonlyArray<Pick<Finding, "severity" | "confidence">>, words: number): Verdict {
   const blocking = findings.some((f) => f.severity === "high" && f.confidence !== "low");
-  const score = findings.reduce((sum, f) => sum + findingWeight(f), 0);
+  const lowScale = Math.min(1, LOW_SEVERITY_REFERENCE_WORDS / Math.max(1, words));
+  const score = findings.reduce((sum, f) => sum + findingWeight(f) * (f.severity === "low" ? lowScale : 1), 0);
   return blocking || score >= 3 ? "needs_revision" : "pass";
 }
 
@@ -148,6 +155,7 @@ export async function validateText(
   const wantModel = (options.useModel ?? "auto") === "auto";
   if (wantModel && deps.model && doc.sentences.length > 0) {
     try {
+      await deps.model.prepare();
       budget = deps.model.createBudget(options.signal);
       analysis = await deps.model.analyze(doc, audience, budget);
       reliability.model = deps.model.modelName;
@@ -174,6 +182,38 @@ export async function validateText(
   }
 
   const terms = analyzeTerms(doc, audience, analysis?.terms ?? null);
+  if (analysis && deps.model && budget && audience.otherKnowledge.some((area) => area.level !== "none")) {
+    // Terms of this subject that the reader may know from another subject ("compiler" for a web developer).
+    const asked = terms.filter((t) => t.needsExplanation && !t.explanation && !isDeclaredUnknown(t));
+    if (asked.length > 0) {
+      try {
+        const check = await deps.model.checkOtherKnowledge(
+          audience.subject,
+          audience.otherKnowledge,
+          asked.map((t) => t.text),
+          budget,
+        );
+        const knownFrom: string[] = [];
+        for (const term of asked) {
+          const area = check.known.get(term.text);
+          if (area === undefined) continue;
+          term.knownFrom = area;
+          term.needsExplanation = false;
+          knownFrom.push(`"${term.text}" (${area})`);
+        }
+        if (knownFrom.length > 0) {
+          const listed = knownFrom.slice(0, 10).join(", ") + (knownFrom.length > 10 ? `, and ${knownFrom.length - 10} more` : "");
+          reliability.notes.push(`Not reported because the reader probably knows them from another subject: ${listed}.`);
+        }
+        reliability.notes.push(...check.notes);
+        if (check.incomplete) reliability.level = "medium";
+      } catch (error) {
+        reliability.notes.push(
+          `The local model could not check what the reader knows from other subjects (${error instanceof Error ? error.message : "unknown error"}).`,
+        );
+      }
+    }
+  }
   if (analysis && deps.model && budget) {
     // Terms the rules found no explanation for: maybe the text explains them in other words.
     const queries = terms
@@ -223,9 +263,8 @@ export async function validateText(
     ...(draft.terms ? { terms: draft.terms } : {}),
   }));
   const omittedFindings = Math.max(0, ranked.length - findings.length);
-  const verdict = decideVerdict(ranked.map((d) => ({ severity: d.severity, confidence: d.confidence }) as Finding));
-
   const metrics = computeMetrics(doc, audience, terms);
+  const verdict = decideVerdict(ranked, metrics.words);
   if (metrics.words < 15) {
     reliability.level = "low";
     reliability.notes.push("The text is very short; there is little evidence to judge it.");

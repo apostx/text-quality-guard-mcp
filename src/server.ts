@@ -59,7 +59,9 @@ const audienceSchema = z
       .array(z.object({ subject: z.string().max(LABEL_MAX), level: z.enum(SUBJECT_LEVELS) }))
       .max(20)
       .optional()
-      .describe("Knowledge in other subjects, e.g. a web developer reading about medicine."),
+      .describe(
+        "Knowledge in other subjects, e.g. a web developer reading about Rust. With the local model, terms the reader knows from these subjects are not reported.",
+      ),
   })
   .superRefine((audience, ctx) => {
     const both = conflictingConcepts(audience.knownConcepts, audience.unknownConcepts);

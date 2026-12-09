@@ -281,6 +281,14 @@ const SUBJECT_PRONOUNS = new Set(["i", "you", "we", "they", "he", "she", "it"]);
 /** Words before a base-form verb: "to tolerate", "can tolerate". */
 const VERB_MARKERS = new Set("to can could will would may might must should shall do does did not never".split(" "));
 
+/** Metric prefixes: a reader who knows "seconds" understands "milliseconds". */
+const UNIT_PREFIX = /^(?:milli|micro|nano|centi|kilo|mega|giga|tera)(?=[a-z]{3})/;
+
+function isUnitCompound(lower: string, rareZipf: number): boolean {
+  const prefix = UNIT_PREFIX.exec(lower);
+  return prefix !== null && wordZipf(lower.slice(prefix[0].length)) >= rareZipf;
+}
+
 /**
  * A rare word used as a noun ("The quorum ...", "each node", "Replication keeps ..."): for a reader who knows the
  * field, such nouns are its terms, not hard vocabulary. Verbs and adjectives ("The quorum tolerates ...") still count.
@@ -305,8 +313,16 @@ export function languageFindings({ doc, audience, terms }: RuleContext): Finding
   const handled: Array<{ start: number; end: number }> = [];
   // Readers who know the field know its terms, even when their English is basic.
   const knowsField = audience.subjectLevel === "advanced" || audience.subjectLevel === "expert";
+  // A term of the field (rated 3 or more) that the model expects this reader to know, or that they know from another
+  // subject, is part of their field's vocabulary, not a hard English word for them ("sequential scan" for a reader
+  // who works with databases). Below B2, a reader may know the field in their own language without knowing its
+  // English words ("ambient temperature" for a baker with basic English).
+  const readsFieldEnglish = ["B2", "C1", "C2"].includes(audience.languageLevel);
   for (const term of terms) {
-    if (knowsField || term.needsExplanation || term.known || term.explanation) {
+    const knownFieldTerm =
+      readsFieldEnglish &&
+      ((term.rating !== undefined && term.rating >= 3 && !term.needsExplanation) || term.knownFrom !== undefined);
+    if (knowsField || knownFieldTerm || term.needsExplanation || term.known || term.explanation) {
       for (const o of term.occurrences) handled.push(o);
     }
   }
@@ -328,7 +344,7 @@ export function languageFindings({ doc, audience, terms }: RuleContext): Finding
       if (isHandled(word.start, word.end) || isKnownConcept(audience, lower)) continue;
       if (knowsField && looksLikeSubjectNoun(sentence.words, index)) continue;
       const zipf = wordZipf(lower);
-      if (zipf >= profile.rareZipf) continue;
+      if (zipf >= profile.rareZipf || isUnitCompound(lower, profile.rareZipf)) continue;
       // Words missing from the frequency list are very rare words, field jargon or typos.
       // Readers who know the field probably know its jargon.
       const unknown = zipf === 0;
@@ -370,7 +386,8 @@ export function languageFindings({ doc, audience, terms }: RuleContext): Finding
   for (const sentence of doc.sentences) {
     if (sentence.isHeading) continue;
     const words = sentence.wordCount;
-    const masked = doc.text.masked.slice(sentence.start, sentence.end);
+    // A parenthesis is one aside, whatever it lists: "Subscriptions (WebSocket, listeners, intervals) need ...".
+    const masked = doc.text.masked.slice(sentence.start, sentence.end).replace(/\([^()]*\)/g, "()");
     const clauses =
       sentence.words.filter((w) => CLAUSE_WORDS.has(w.lower)).length +
       (masked.match(/[;:—–]|\s-\s|\(/g)?.length ?? 0) +
@@ -378,9 +395,12 @@ export function languageFindings({ doc, audience, terms }: RuleContext): Finding
     const tooLong = words > profile.maxSentenceWords;
     const tooComplex = clauses > profile.maxClauses && words > profile.maxSentenceWords * 0.7;
     if (!tooLong && !tooComplex) continue;
+    // The limits are "about" values: a sentence a few words over is a hint, not a problem.
+    const severity: Level3 =
+      words > profile.maxSentenceWords * 1.5 ? "high" : words > profile.maxSentenceWords * 1.25 ? "medium" : "low";
     drafts.push({
       category: "complex_sentence",
-      severity: words > profile.maxSentenceWords * 1.5 ? "high" : tooLong ? "medium" : "low",
+      severity,
       confidence: "high",
       source: "rules",
       start: sentence.start,

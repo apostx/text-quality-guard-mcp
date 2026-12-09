@@ -48,6 +48,8 @@ Other case sets live in `external/`: `external/implementation-gpt/` holds the ot
 
 `cases/dev/` (20 cases) may be used while developing a validator. `cases/test/` (20 cases) is held out: look at the results, not at the cases, until you are done tuning. The cases cover 30+ subjects and different readers (subject knowledge `none` to `expert`, English `A1` to `C2`, all detail levels), text types (explanations, how-tos, reference docs, analyses, code docs), pairs of the same text for different readers (`pairId`), texts that are fine for their reader, and texts that contain prompt-injection attempts.
 
+These main cases are short (median about 40 words), so they also test reports on single sentences. `cases/long-dev/` and `cases/long-test/` (8 cases each) are answer-length texts of 120 to 240 words with headings, lists and inline code, as an assistant writes them; about half are about programming, the others about personal finance, tenancy law, health, climate science and knife sharpening. Each set has a pair of the same text for two readers, a reader with knowledge in another subject (`otherKnowledge`), and clean texts with a few slightly long sentences, as natural texts have them. `long-test` is held out like `test`. Run them with `--cases benchmark/cases/long-dev` or `--cases benchmark/cases/long-test`.
+
 Each case is a JSON file:
 
 ```json
@@ -125,10 +127,12 @@ If an implementation has no verdict, return `null` (verdict accuracy is then 0 f
 
 ## Adding cases
 
-`scripts/generate-benchmark-cases.py` generates all case files and checks that every anchor occurs in its text. To add a case, add it there and regenerate:
+`scripts/generate-benchmark-cases.py` generates the main cases (`dev` and `test`) and checks that every anchor occurs in its text. To add a main case, add it there and regenerate:
 
 ```bash
-rm -rf benchmark/cases && python3 scripts/generate-benchmark-cases.py benchmark/cases
+rm -rf benchmark/cases/dev benchmark/cases/test && python3 scripts/generate-benchmark-cases.py benchmark/cases
 ```
+
+The long cases are kept as JSON files: edit them directly, then check them with `--check-cases --cases <directory>`.
 
 Cases are clearest when the problem is unambiguous for the stated reader. Add a pair (`pairId`) when the same text should get different verdicts for different readers.

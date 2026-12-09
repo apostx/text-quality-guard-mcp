@@ -39,6 +39,8 @@ export interface Term {
   /** Specialization rating from the local model (1 everyday .. 5 specialist). */
   rating?: number;
   known: boolean;
+  /** Another subject the reader knows this term from (their other knowledge, judged by the local model). */
+  knownFrom?: string;
   /** Made of everyday words only ("random passwords"): the reader can probably work out the meaning. */
   transparent: boolean;
   needsExplanation: boolean;

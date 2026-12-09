@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { validateText } from "../src/validate.js";
+import { decideVerdict, validateText } from "../src/validate.js";
 import type { ValidationResult } from "../src/types.js";
 
 const rulesOnly = { model: null, modelUnavailableReason: "no local model configured" };
@@ -57,6 +57,37 @@ describe("validateText (rules only)", () => {
     const c2 = await validateText(text, { subjectLevel: "beginner", languageLevel: "C2" }, rulesOnly);
     expect(a2.findings.map((f) => f.category)).toContain("complex_sentence");
     expect(c2.findings.map((f) => f.category)).not.toContain("complex_sentence");
+  });
+
+  it("grades long sentences by how far they exceed the limit", async () => {
+    const words = "the team checks each new build before it goes out to users and fixes any small problem that shows up during those quick tests in our office every single morning for about ten minutes".split(" ");
+    const severity = async (count: number) => {
+      const result = await validateText(`${words.slice(0, count).join(" ")}.`, { subjectLevel: "beginner", languageLevel: "B2" }, rulesOnly);
+      return result.findings.filter((f) => f.category === "complex_sentence").map((f) => f.severity);
+    };
+    // B2: about 22 words.
+    expect(await severity(21)).toEqual([]);
+    expect(await severity(24)).toEqual(["low"]);
+    expect(await severity(28)).toEqual(["medium"]);
+    expect(await severity(34)).toEqual(["high"]);
+  });
+
+  it("counts a parenthesis as one aside, however many items it lists", async () => {
+    const text = "Subscriptions (WebSocket connections, event listeners, intervals, timers) need a cleanup step when the component goes away.";
+    const result = await validateText(text, { subjectLevel: "beginner", languageLevel: "B1" }, rulesOnly);
+    expect(result.findings.map((f) => f.category)).not.toContain("complex_sentence");
+  });
+
+  it("counts small hints by how dense they are, and real problems by their number", () => {
+    const hints = Array.from({ length: 8 }, () => ({ severity: "low", confidence: "high" }) as const);
+    expect(decideVerdict(hints, 80)).toBe("needs_revision");
+    expect(decideVerdict(hints, 400)).toBe("pass");
+    const problems = [
+      { severity: "medium", confidence: "high" },
+      { severity: "medium", confidence: "high" },
+    ] as const;
+    expect(decideVerdict(problems, 400)).toBe("needs_revision");
+    expect(decideVerdict([{ severity: "high", confidence: "medium" }], 1000)).toBe("needs_revision");
   });
 
   it("reports filler phrases and plain-language alternatives", async () => {
@@ -212,6 +243,14 @@ describe("plain-language words and hard words", () => {
     const result = await validateText("The constructor sets the name of the user.", b1, rulesOnly);
     expect(result.findings.map((f) => f.suggestion).join(" ")).not.toContain("native code");
     expect(result.findings.filter((f) => f.suggestion.startsWith("Use \"")).map((f) => f.quote)).toEqual([]);
+  });
+
+  it("reads a metric prefix on a common word as easy", async () => {
+    const result = await validateText("The page loads in 300 milliseconds and weighs 40 kilobytes.", { ...b1, languageLevel: "B2" }, rulesOnly);
+    const quotes = result.findings.map((f) => f.quote);
+    expect(quotes).not.toContain("milliseconds");
+    // "bytes" itself is a rare word for this reader.
+    expect(quotes).toContain("kilobytes");
   });
 
   it("does not call the subject nouns of an expert reader hard words, but still reports general ones", async () => {

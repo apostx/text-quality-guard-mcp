@@ -69,7 +69,7 @@ export class LocalModel {
     }
   }
 
-  private async load(): Promise<LoadedState> {
+  private async loadState(): Promise<LoadedState> {
     const lib = await import("node-llama-cpp");
     const llama = await lib.getLlama({
       gpu: this.config.gpu ? "auto" : false,
@@ -89,12 +89,18 @@ export class LocalModel {
 
   private ensureLoaded(): Promise<LoadedState> {
     if (!this.state) {
-      this.state = this.load().catch((error: unknown) => {
+      this.state = this.loadState().catch((error: unknown) => {
         this.state = null;
         throw error;
       });
     }
     return this.state;
+  }
+
+  /** Loads the model now instead of at the first completion. */
+  async preload(): Promise<void> {
+    await this.ensureLoaded();
+    this.touch();
   }
 
   private touch(): void {

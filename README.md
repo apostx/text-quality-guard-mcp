@@ -29,12 +29,12 @@ Each finding has the exact passage (with character offsets), the problem for thi
 | density | `information_density` (too many new terms in one sentence) |
 | redundancy | `unnecessary_explanation` (explaining what the reader knows), `repetition`, `filler_phrase` |
 
-The result also has a verdict (`pass` or `needs_revision`), simple text metrics, and a reliability statement that says which checks ran and how far the result can be trusted.
+The result also has a verdict (`pass` or `needs_revision`; low-severity findings count by how dense they are, so a long text does not fail on many small hints), simple text metrics, and a reliability statement that says which checks ran and how far the result can be trusted.
 
 ## How it works
 
 1. **Rules** (always on, milliseconds): word familiarity from a word-frequency list (mapped to CEFR levels), acronym and term detection, detection of the ways texts explain terms (definitions, appositions, parentheses, "called X", acronym expansions), sentence complexity, plain-language checks, repetition and filler, a first sentence that refers to something the text never names, and simple signals for missing reasoning steps.
-2. **Local model** (optional, recommended): a small language model runs inside the server process on the CPU (through [node-llama-cpp](https://github.com/withcatai/node-llama-cpp)). It does two narrow tasks: it lists the terms of the text with a specialization rating (1 = everyday to 5 = specialist), and it says whether the text explains a term in other words ("you need your password and a code from your phone" explains multi-factor authentication). Its answers are forced into a fixed format by a grammar, and every answer is checked against the text: invented terms and quotes are dropped, and a passage that merely uses a term is not accepted as its explanation.
+2. **Local model** (optional, recommended): a small language model runs inside the server process on the CPU (through [node-llama-cpp](https://github.com/withcatai/node-llama-cpp)). It does narrow tasks: it lists the terms of the text with a specialization rating (1 = everyday to 5 = specialist); it says whether the text explains a term in other words ("you need your password and a code from your phone" explains multi-factor authentication); and when the reader knows other subjects, it says which of the terms they know from those ("compiler" for a web developer reading about Rust). Its answers are forced into a fixed format by a grammar, and every answer is checked against the text: invented terms and quotes are dropped, and a passage that merely uses a term is not accepted as its explanation.
 
 Without a model the server still works, but finds about half of the terminology problems it finds with the model (see [Benchmark](#benchmark)).
 
@@ -128,7 +128,7 @@ For one project only, copy it to `.claude/skills/` in that project instead. A te
 | `audience.subject` | string | The subject, e.g. `"computer networking"`. Improves the model's term ratings. |
 | `audience.knownConcepts` | string[] | Terms the reader knows; never reported as unexplained. |
 | `audience.unknownConcepts` | string[] | Terms the reader does not know, whatever their level: each is reported (high severity) until the text explains it. Matched literally, ignoring case and a plural -s. A term cannot be in both lists. |
-| `audience.otherKnowledge` | `{subject, level}[]` | Knowledge in other subjects (used in the guidelines). |
+| `audience.otherKnowledge` | `{subject, level}[]` | Knowledge in other subjects, e.g. a web developer reading about Rust. With the local model, terms the reader knows from these subjects ("compiler") are not reported; without it, this is only used in the guidelines. |
 | `useModel` | `auto`, `never` | `never` gives a fast rules-only check. Default `auto`. |
 | `maxFindings` | integer | Findings to return, most important first. Default 20. |
 

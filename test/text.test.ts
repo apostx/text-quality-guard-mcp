@@ -26,6 +26,19 @@ describe("segmentation", () => {
     ]);
   });
 
+  it("starts a new sentence at inline code after a full stop", () => {
+    const sentences = (text: string) => buildDocument(text).sentences.map((s) => s.text.trim());
+    expect(sentences("Commit the lockfile with `node_modules` ignored. `npm ci` then installs the same versions.")).toEqual([
+      "Commit the lockfile with `node_modules` ignored.",
+      "`npm ci` then installs the same versions.",
+    ]);
+    expect(sentences("Run it again (see `README.md`). `make test` checks the rest.")).toEqual([
+      "Run it again (see `README.md`).",
+      "`make test` checks the rest.",
+    ]);
+    expect(sentences("Use a clean install, e.g. `npm ci`, in CI.")).toEqual(["Use a clean install, e.g. `npm ci`, in CI."]);
+  });
+
   it("masks code, URLs and HTML so they are not analyzed as prose", () => {
     const text = "Run `kubectl get pods` first.\n\n```\nSELECT * FROM users;\n```\n\nSee https://example.com/a-b and <b>this</b>.";
     const doc = buildDocument(text);
@@ -58,5 +71,12 @@ describe("explanations of terms", () => {
     const doc = buildDocument("A database is an organized collection of data. It is fast. The process is remarkably forgiving.");
     const subjects = findDefinitionSentences(doc).map((d) => d.subject);
     expect(subjects).toEqual(["database"]);
+  });
+
+  it("does not take a consequence for a definition", () => {
+    const doc = buildDocument(
+      "Aborting the request means that the old response is ignored. More memory means fewer page faults. A mutex is a lock that one thread holds at a time.",
+    );
+    expect(findDefinitionSentences(doc).map((d) => d.subject)).toEqual(["mutex"]);
   });
 });
