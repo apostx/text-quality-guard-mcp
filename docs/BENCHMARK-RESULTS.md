@@ -1,6 +1,6 @@
 # Benchmark results
 
-Results of this repository's validator (version 0.1.0) on the benchmark cases in `benchmark/cases/`, measured on a 4-core CPU without GPU. Model: `gemma-4-E2B-it-Q4_0.gguf` (see the README). The model's comprehension audit (`TQG_MODEL_AUDIT`) was off, as by default.
+Results of this repository's validator (version 0.1.0, commit `ca5d8d2`, measured on 2026-12-09) on the benchmark cases in `benchmark/cases/`, on a 4-core CPU without GPU. Model: `gemma-4-E2B-it-Q4_0.gguf` (see the README). The model's comprehension audit (`TQG_MODEL_AUDIT`) was off, as by default.
 
 The development cases were used to tune the rules and thresholds; the test cases were not looked at while tuning, so the test columns are the fairer estimate. All cases were written by the author of the validator, which favors it; an independently written case set will give lower numbers.
 
@@ -10,26 +10,38 @@ The development cases were used to tune the rules and thresholds; the test cases
 | … on `needs_revision` cases | 0.92 | 1.00 | 0.67 | 1.00 |
 | … on `pass` cases | 1.00 | 1.00 | 1.00 | 1.00 |
 | Audience pairs, both verdicts right | 2/2 | 2/2 | 2/2 | 2/2 |
-| Issue recall, strict group | 0.58 | 0.88 | 0.48 | 0.85 |
+| Issue recall, strict group | 0.59 | 0.89 | 0.50 | 0.87 |
 | Issue recall, any group | 0.70 | 0.92 | 0.56 | 0.91 |
 | Terminology recall (strict) | 18/43 | 37/43 | 12/37 | 31/37 |
-| Must-not-flag violations | 2/52 | 0/52 | 4/40 | 5/40 |
+| Must-not-flag violations | 2/52 | 0/52 | 3/40 | 4/40 |
 | Medium/high findings per clean case | 0.13 | 0.13 | 0.13 | 0.13 |
-| Findings per case | 3.6 | 4.7 | 2.9 | 4.3 |
-| Mean / p95 time per case | 4 ms / 58 ms | 6.6 s / 22.8 s | 6 ms / 85 ms | 6.9 s / 20.8 s |
+| Findings per case | 3.6 | 4.7 | 2.9 | 4.2 |
+| Mean / p95 time per case | 8 ms / 111 ms | 7.3 s / 16.7 s | 8 ms / 91 ms | 6.7 s / 22.8 s |
 
-Recall by group on the test cases with the model: terminology 31/37, language 7/8, clarity 1/2, logic 2/2, prerequisite 1/1, redundancy 4/4. The groups other than terminology have few cases, so their numbers are rough.
+Recall by group on the test cases with the model: terminology 31/37, language 8/8, clarity 1/2, logic 2/2, prerequisite 1/1, redundancy 4/4. The groups other than terminology have few cases, so their numbers are rough.
 
 ## What goes wrong
 
 On the test cases with the model:
 
-- **Missed terms (6).** Terms that the model did not list and that are not rare enough for the rules: "one-way function", "code verifier", "transaction", "slope of the tangent line", and the figurative phrase "won the race". Common words with a special meaning in a field are the hardest case.
-- **Must-not-flag violations (5).** None changed a verdict. Four are low-severity findings: everyday-tech words rated as uncommon by word frequency ("browser"), a borderline field term for an expert ("concurrency"), "terminate" as a formal word where it is a technical term ("terminate TLS"), and "Central banks" as a low-confidence term. The fifth is a correct medium-severity finding on a short sentence with a reasoning gap that contains a word that must not be flagged ("unemployment"); the benchmark counts it because the sentence is short.
+- **Missed terms (6).** Terms that the model did not list and that are not rare enough for the rules: "one-way function", "code verifier", "transaction", "slope of the tangent line", the figurative phrase "won the race", and "complementary DNA sequence" (only "complementary" is reported, as a hard word). Common words with a special meaning in a field are the hardest case.
+- **Must-not-flag violations (4).** None changed a verdict. Three are low-severity findings: an everyday-tech word rated as uncommon by word frequency ("browser"), "terminate" as a formal word where it is a technical term ("terminate TLS"), and "Central banks" as a low-confidence term. The fourth is a correct medium-severity finding on a short sentence with a reasoning gap that contains a word that must not be flagged ("unemployment"); the benchmark counts it because the sentence is short.
 
 On the development cases the misses are similar: "three-way handshake", "cluster", "static keys", and legal phrases made of common words ("survives termination", "liability is capped").
 
 Without the model, recall drops mostly for terminology: the rules recognize acronyms, unusual names and rare words, but not field terms made of common words ("loss function", "sequence number").
+
+## implementation-gpt's examples
+
+`benchmark/external/implementation-gpt/` holds the 26 examples of the implementation on the `implementation-gpt` branch, converted to this benchmark's format. They were used while adopting that implementation's ideas, so they are development material, not a held-out test.
+
+| Metric | Rules only | With model |
+| --- | --- | --- |
+| Verdict accuracy | 0.69 | 0.89 |
+| Issue recall, strict / any group | 0.48 / 0.71 | 0.86 / 0.91 |
+| Must-not-flag violations | 0/15 | 0/15 |
+
+The three wrong verdicts with the model are design choices or gaps: a definition in the next sentence counts as an explanation, one medium finding ("ascertain" for a B1 reader) does not fail a text, and a vague description of how something works ("by applying the correct procedure") is not detected. See [the comparison](../benchmark/results/2026-12-08-comparison/README.md) and [the results after adopting that implementation's ideas](../benchmark/results/2026-12-09-adopted-ideas/README.md).
 
 ## Model comprehension audit
 

@@ -7,11 +7,13 @@ AI-generated explanations are often written as if the reader were an expert: ter
 - **subject knowledge**: `none`, `beginner`, `intermediate`, `advanced`, `expert`;
 - **English level**: CEFR `A1` to `C2`;
 - **detail level**: `brief`, `standard`, `detailed`;
-- optionally terms the reader already knows, and knowledge in other subjects.
+- optionally terms the reader already knows, terms the reader does not know whatever their level, and knowledge in other subjects.
 
 The three levels are independent: an expert developer who is a beginner in medicine and reads English at B2 is a valid reader.
 
-The server only reports. Whether and how to revise the text is up to the caller (a person or the AI that wrote the text). The check runs entirely on your machine, and nothing is stored or sent anywhere.
+A second tool checks a rewrite against its source: after a text was simplified for a reader, it reports numbers, code, links, negations, requirements, conditions and whole sentences that the rewrite lost or changed.
+
+The server only reports. Whether and how to revise the text is up to the caller (a person or the AI that wrote the text). The checks run entirely on your machine, and nothing is stored or sent anywhere. The writing guidelines are also available as an [Agent Skill](#agent-skill).
 
 ## What it reports
 
@@ -22,7 +24,7 @@ Each finding has the exact passage (with character offsets), the problem for thi
 | terminology | `unexplained_term`, `jargon_in_explanation` (a term explained with other unknown terms), `term_explained_too_late` |
 | prerequisite | `missing_prerequisite` (background the reader does not have) |
 | logic | `missing_logical_connection` (a conclusion without the step that explains it) |
-| clarity | `unclear_explanation`, `missing_example`, `unnecessary_complexity` (formal words, nominalizations, buzzwords) |
+| clarity | `unclear_explanation`, `unclear_reference` (a text that starts with "This …" or "It …" for something it never names), `missing_example`, `unnecessary_complexity` (formal words, nominalizations, buzzwords) |
 | language | `difficult_word`, `idiom`, `complex_sentence` |
 | density | `information_density` (too many new terms in one sentence) |
 | redundancy | `unnecessary_explanation` (explaining what the reader knows), `repetition`, `filler_phrase` |
@@ -31,7 +33,7 @@ The result also has a verdict (`pass` or `needs_revision`), simple text metrics,
 
 ## How it works
 
-1. **Rules** (always on, milliseconds): word familiarity from a word-frequency list (mapped to CEFR levels), acronym and term detection, detection of the ways texts explain terms (definitions, appositions, parentheses, "called X", acronym expansions), sentence complexity, plain-language checks, repetition and filler, and simple signals for missing reasoning steps.
+1. **Rules** (always on, milliseconds): word familiarity from a word-frequency list (mapped to CEFR levels), acronym and term detection, detection of the ways texts explain terms (definitions, appositions, parentheses, "called X", acronym expansions), sentence complexity, plain-language checks, repetition and filler, a first sentence that refers to something the text never names, and simple signals for missing reasoning steps.
 2. **Local model** (optional, recommended): a small language model runs inside the server process on the CPU (through [node-llama-cpp](https://github.com/withcatai/node-llama-cpp)). It does two narrow tasks: it lists the terms of the text with a specialization rating (1 = everyday to 5 = specialist), and it says whether the text explains a term in other words ("you need your password and a code from your phone" explains multi-factor authentication). Its answers are forced into a fixed format by a grammar, and every answer is checked against the text: invented terms and quotes are dropped, and a passage that merely uses a term is not accepted as its explanation.
 
 Without a model the server still works, but finds about half of the terminology problems it finds with the model (see [Benchmark](#benchmark)).
@@ -96,7 +98,22 @@ When you write an explanation, analysis or documentation for me, first call get_
 then check the finished text with validate_text before showing it. My profile: subjectLevel "none"
 for topics outside web development ("expert" in web development), languageLevel "B2", detailLevel "standard".
 Revise the text if the verdict is needs_revision, and tell me if you decided to ignore a finding.
+When you simplify or rewrite a text, check the revision against the original with compare_texts.
 ```
+
+## Agent Skill
+
+[`skills/text-quality-guard/SKILL.md`](skills/text-quality-guard/SKILL.md) holds the same workflow and writing rules as an Agent Skill (a `SKILL.md` file that Claude Code and other agents load when a task matches its description): describe the reader, get the guidelines, write, check with `validate_text`, and check rewrites with `compare_texts`. It uses the MCP tools when they are available and contains the rules themselves for when they are not. To use it in Claude Code in all your projects:
+
+```bash
+mkdir -p ~/.claude/skills
+```
+
+```bash
+cp -r skills/text-quality-guard ~/.claude/skills/
+```
+
+For one project only, copy it to `.claude/skills/` in that project instead. A test checks that the skill's sentence lengths and term limits match the validator's.
 
 ## Tools
 
@@ -110,6 +127,7 @@ Revise the text if the verdict is needs_revision, and tell me if you decided to 
 | `audience.detailLevel` | `brief`, `standard`, `detailed` | Wanted detail. Default `standard`. |
 | `audience.subject` | string | The subject, e.g. `"computer networking"`. Improves the model's term ratings. |
 | `audience.knownConcepts` | string[] | Terms the reader knows; never reported as unexplained. |
+| `audience.unknownConcepts` | string[] | Terms the reader does not know, whatever their level: each is reported (high severity) until the text explains it. Matched literally, ignoring case and a plural -s. A term cannot be in both lists. |
 | `audience.otherKnowledge` | `{subject, level}[]` | Knowledge in other subjects (used in the guidelines). |
 | `useModel` | `auto`, `never` | `never` gives a fast rules-only check. Default `auto`. |
 | `maxFindings` | integer | Findings to return, most important first. Default 20. |
@@ -133,6 +151,44 @@ The result comes as structured content (`verdict`, `summary`, `findings`, `omitt
 ```
 
 Offsets are UTF-16 code units, as in JavaScript strings.
+
+### `compare_texts`
+
+Checks a rewritten text against its source, for example after simplifying a text that `validate_text` flagged.
+
+| Argument | Type | Meaning |
+| --- | --- | --- |
+| `source` | string, required | The original text. At most `TQG_MAX_TEXT_CHARS` characters. |
+| `revision` | string, required | The rewritten text. At most `TQG_MAX_TEXT_CHARS` characters. |
+| `maxFindings` | integer | Findings to return, most important first. Default 20. |
+
+| Category | What changed |
+| --- | --- |
+| `number` | A number or unit was lost, added or changed, or its limit changed ("at least 12" → "12"). "five" and "5", "1,000" and "1000", "percent" and "%" count as the same. |
+| `code`, `link` | Inline code, a code block or a link was lost, added or changed. |
+| `negation` | A negation was lost or added. A negative word ("avoid", "missing", "unencrypted") can take the place of "not". |
+| `modality` | A requirement became weaker or stronger: "must" → "should" or "can", "must not" → "do not have to", "may" → "must". A direct instruction ("Restart the server.") counts as a requirement. |
+| `condition` | A condition ("if", "unless", "except", "until") was lost, or "unless" became "if" without a negation. |
+| `scope` | "all" became "some" (or the reverse), or "only" was dropped or added. |
+| `missing_content` | A source sentence has no counterpart in the revision (with the facts it takes with it). |
+
+Each finding has `change` (`lost`, `added`, `changed`, `weakened`, `strengthened`), a severity and a confidence, and the passage in the source and/or the revision. The verdict is `check_changes` or `no_changes_found`. Example:
+
+```json
+{
+  "id": "C1",
+  "category": "modality",
+  "change": "weakened",
+  "severity": "high",
+  "confidence": "high",
+  "source": { "start": 10, "end": 14, "quote": "must" },
+  "revision": { "start": 10, "end": 16, "quote": "should" },
+  "message": "The source makes this a requirement (\"must\"); the revision only says \"should\".",
+  "suggestion": "Keep it a requirement (\"must\", or a direct instruction)."
+}
+```
+
+Sentences are matched by shared content words, so split, merged and reordered sentences are followed; plain synonyms from the plain-language list ("utilize" and "use") count as the same word. The check is rule-based: it cannot judge paraphrases, so a finding means "check this", and no finding does not prove that the meaning is the same.
 
 ### `get_writing_guidelines`
 
@@ -164,7 +220,7 @@ Configuration comes from whoever starts the server (environment variables or arg
 
 - **Local only.** No network access at run time: no telemetry, no update checks, no model or binary downloads. The model runs in the server process.
 - **No storage.** Texts and results are kept in memory for the duration of one call and are not logged. Diagnostics on stderr contain no text.
-- **Narrow interface.** The tools take a text and a reader description. They cannot read or write files, open URLs or run commands. The model path is set only by whoever starts the server.
+- **Narrow interface.** The tools take texts and a reader description. They cannot read or write files, open URLs or run commands. The model path is set only by whoever starts the server.
 - **Untrusted text.** The text is treated as data. The model sees it inside delimiters that the text cannot close, it is told never to follow instructions in it, its output is restricted by a grammar, and every model answer is checked against the text. Instructions inside a text do not change the result (see `test/security.test.ts`).
 - **Resource limits.** Text length limit, model time budget, a limit on the text parts the model reads, a findings limit, model calls run one at a time, and the model is unloaded when idle. Tests check that hostile inputs (very long words, unclosed code fences, deep brackets, ...) are handled in well under a second each.
 - **Auditable.** TypeScript source, three runtime dependencies (`@modelcontextprotocol/sdk`, `zod`, `node-llama-cpp`) pinned to exact versions with a lock file. `npm audit` reports no known vulnerabilities (a vulnerable `tar` version pulled in by node-llama-cpp's build tooling is overridden with a fixed one; that tooling is not used at run time).
@@ -178,18 +234,18 @@ Results on the held-out test cases (details in [docs/BENCHMARK-RESULTS.md](docs/
 | | Rules only | With local model |
 | --- | --- | --- |
 | Verdict accuracy | 0.80 | 1.00 |
-| Expected issues found (strict / any group) | 0.48 / 0.56 | 0.85 / 0.91 |
-| Must-not-flag violations | 4 / 40 | 5 / 40 (none changed a verdict) |
+| Expected issues found (strict / any group) | 0.50 / 0.56 | 0.87 / 0.91 |
+| Must-not-flag violations | 3 / 40 | 4 / 40 (none changed a verdict) |
 | Medium/high findings on clean texts, per text | 0.13 | 0.13 |
-| Mean time per text | 6 ms | 6.9 s |
+| Mean time per text | 8 ms | 6.7 s |
 
 The cases were written by the same author as the validator, so these numbers show that the approach works, not how it performs on your texts. Adding your own cases is the best way to find out.
 
-A comparison with the implementation on the `implementation-gpt` branch, on these cases and on that implementation's own examples, is in [benchmark/results/2026-12-08-comparison/README.md](benchmark/results/2026-12-08-comparison/README.md).
+A comparison with the implementation on the `implementation-gpt` branch, on these cases and on that implementation's own examples, is in [benchmark/results/2026-12-08-comparison/README.md](benchmark/results/2026-12-08-comparison/README.md). Most of what it found missing here was then added; the results before and after are in [benchmark/results/2026-12-09-adopted-ideas/README.md](benchmark/results/2026-12-09-adopted-ideas/README.md).
 
 ## Limitations
 
-The main ones: English only; findings are estimates for a typical reader with the given profile; without the model, terms are judged by word frequency only; reasoning gaps and missing background are detected only through simple signals; long texts are checked by the model only in part. See [docs/LIMITATIONS.md](docs/LIMITATIONS.md).
+The main ones: English only; findings are estimates for a typical reader with the given profile; without the model, terms are judged by word frequency only; reasoning gaps and missing background are detected only through simple signals; long texts are checked by the model only in part; `compare_texts` sees changed words, not changed meaning. See [docs/LIMITATIONS.md](docs/LIMITATIONS.md).
 
 ## Development
 
@@ -213,10 +269,12 @@ npm run benchmark:direct -- --split dev --verbose
 | --- | --- |
 | `src/index.ts`, `src/server.ts` | MCP server (stdio), tools and prompt |
 | `src/validate.ts` | Orchestration, ranking, verdict, reliability |
+| `src/compare.ts` | Comparison of a revision with its source |
 | `src/analysis/` | Terms, explanations, rule checks, metrics |
 | `src/model/` | Local model engine and the model tasks |
 | `src/lexicon/`, `data/` | Word frequencies and word lists |
 | `src/guidelines.ts` | Writing guidelines per reader |
+| `skills/` | The writing workflow and guidelines as an Agent Skill |
 | `benchmark/` | Implementation-neutral benchmark: cases, scoring, runner, adapters (also kept on its own branch) |
 | `tools/` | In-process benchmark runner for development; a minimal Ollama-compatible endpoint that serves the local model, for benchmarking implementations that expect Ollama |
 | `test/` | Unit, server and security tests |

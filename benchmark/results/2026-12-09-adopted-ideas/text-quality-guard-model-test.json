@@ -1,0 +1,526 @@
+{
+  "name": "text-quality-guard (MCP, with local model)",
+  "split": "test",
+  "date": "2026-12-09T09:09:48.693Z",
+  "summary": {
+    "cases": 20,
+    "errors": 0,
+    "verdictAccuracy": 1,
+    "verdictAccuracyNeedsRevision": 1,
+    "verdictAccuracyPass": 1,
+    "pairsBothCorrect": "2/2",
+    "recallStrict": 0.87,
+    "recallLenient": 0.907,
+    "recallByGroup": {
+      "clarity": "1/2",
+      "language": "8/8",
+      "logic": "2/2",
+      "prerequisite": "1/1",
+      "redundancy": "4/4",
+      "terminology": "31/37"
+    },
+    "mustNotFlagViolations": "4/40",
+    "cleanCaseAlarmsPerCase": 0.125,
+    "findingsPerCase": 4.2,
+    "unlocatedFindings": 0,
+    "meanDurationMs": 6714,
+    "p95DurationMs": 22804
+  },
+  "scores": [
+    {
+      "id": "test-01-dns-novice",
+      "split": "test",
+      "expectedVerdict": "needs_revision",
+      "verdict": "needs_revision",
+      "verdictCorrect": true,
+      "expectedIssues": 6,
+      "matchedStrict": 6,
+      "matchedLenient": 6,
+      "missed": [],
+      "byGroup": {
+        "terminology": {
+          "expected": 5,
+          "matched": 5
+        },
+        "language": {
+          "expected": 1,
+          "matched": 1
+        }
+      },
+      "mustNotFlag": 2,
+      "falseFlags": [
+        "browser"
+      ],
+      "findings": 10,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 14854,
+      "pairId": "dns"
+    },
+    {
+      "id": "test-02-dns-advanced",
+      "split": "test",
+      "expectedVerdict": "pass",
+      "verdict": "pass",
+      "verdictCorrect": true,
+      "expectedIssues": 0,
+      "matchedStrict": 0,
+      "matchedLenient": 0,
+      "missed": [],
+      "byGroup": {},
+      "mustNotFlag": 4,
+      "falseFlags": [],
+      "findings": 0,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 2918,
+      "pairId": "dns"
+    },
+    {
+      "id": "test-03-hash-jargon",
+      "split": "test",
+      "expectedVerdict": "needs_revision",
+      "verdict": "needs_revision",
+      "verdictCorrect": true,
+      "expectedIssues": 3,
+      "matchedStrict": 2,
+      "matchedLenient": 2,
+      "missed": [
+        {
+          "anchor": "one-way function",
+          "groups": [
+            "terminology"
+          ]
+        }
+      ],
+      "byGroup": {
+        "terminology": {
+          "expected": 3,
+          "matched": 2
+        }
+      },
+      "mustNotFlag": 1,
+      "falseFlags": [],
+      "findings": 4,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 6391
+    },
+    {
+      "id": "test-04-hash-explained",
+      "split": "test",
+      "expectedVerdict": "pass",
+      "verdict": "pass",
+      "verdictCorrect": true,
+      "expectedIssues": 0,
+      "matchedStrict": 0,
+      "matchedLenient": 0,
+      "missed": [],
+      "byGroup": {},
+      "mustNotFlag": 3,
+      "falseFlags": [],
+      "findings": 0,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 2599
+    },
+    {
+      "id": "test-05-crispr",
+      "split": "test",
+      "expectedVerdict": "needs_revision",
+      "verdict": "needs_revision",
+      "verdictCorrect": true,
+      "expectedIssues": 9,
+      "matchedStrict": 8,
+      "matchedLenient": 9,
+      "missed": [],
+      "byGroup": {
+        "terminology": {
+          "expected": 8,
+          "matched": 7
+        },
+        "language": {
+          "expected": 1,
+          "matched": 1
+        }
+      },
+      "mustNotFlag": 1,
+      "falseFlags": [],
+      "findings": 12,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 22804
+    },
+    {
+      "id": "test-06-rates-logic-gaps",
+      "split": "test",
+      "expectedVerdict": "needs_revision",
+      "verdict": "needs_revision",
+      "verdictCorrect": true,
+      "expectedIssues": 3,
+      "matchedStrict": 3,
+      "matchedLenient": 3,
+      "missed": [],
+      "byGroup": {
+        "logic": {
+          "expected": 2,
+          "matched": 2
+        },
+        "terminology": {
+          "expected": 1,
+          "matched": 1
+        }
+      },
+      "mustNotFlag": 2,
+      "falseFlags": [
+        "Central banks",
+        "unemployment"
+      ],
+      "findings": 6,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 6970
+    },
+    {
+      "id": "test-07-handwashing-a1",
+      "split": "test",
+      "expectedVerdict": "pass",
+      "verdict": "pass",
+      "verdictCorrect": true,
+      "expectedIssues": 0,
+      "matchedStrict": 0,
+      "matchedLenient": 0,
+      "missed": [],
+      "byGroup": {},
+      "mustNotFlag": 3,
+      "falseFlags": [],
+      "findings": 0,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 2443
+    },
+    {
+      "id": "test-08-buzzword-soup",
+      "split": "test",
+      "expectedVerdict": "needs_revision",
+      "verdict": "needs_revision",
+      "verdictCorrect": true,
+      "expectedIssues": 6,
+      "matchedStrict": 5,
+      "matchedLenient": 6,
+      "missed": [],
+      "byGroup": {
+        "language": {
+          "expected": 5,
+          "matched": 5
+        },
+        "clarity": {
+          "expected": 1,
+          "matched": 0
+        }
+      },
+      "mustNotFlag": 0,
+      "falseFlags": [],
+      "findings": 15,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 7921
+    },
+    {
+      "id": "test-09-occ-beginner",
+      "split": "test",
+      "expectedVerdict": "needs_revision",
+      "verdict": "needs_revision",
+      "verdictCorrect": true,
+      "expectedIssues": 6,
+      "matchedStrict": 4,
+      "matchedLenient": 4,
+      "missed": [
+        {
+          "anchor": "transaction",
+          "groups": [
+            "terminology"
+          ]
+        },
+        {
+          "anchor": "won the race",
+          "groups": [
+            "terminology",
+            "language"
+          ]
+        }
+      ],
+      "byGroup": {
+        "terminology": {
+          "expected": 5,
+          "matched": 3
+        },
+        "language": {
+          "expected": 1,
+          "matched": 1
+        }
+      },
+      "mustNotFlag": 1,
+      "falseFlags": [],
+      "findings": 5,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 10402,
+      "pairId": "occ"
+    },
+    {
+      "id": "test-10-occ-expert",
+      "split": "test",
+      "expectedVerdict": "pass",
+      "verdict": "pass",
+      "verdictCorrect": true,
+      "expectedIssues": 0,
+      "matchedStrict": 0,
+      "matchedLenient": 0,
+      "missed": [],
+      "byGroup": {},
+      "mustNotFlag": 4,
+      "falseFlags": [],
+      "findings": 1,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 4002,
+      "pairId": "occ"
+    },
+    {
+      "id": "test-11-known-concepts-redundant",
+      "split": "test",
+      "expectedVerdict": "needs_revision",
+      "verdict": "needs_revision",
+      "verdictCorrect": true,
+      "expectedIssues": 2,
+      "matchedStrict": 2,
+      "matchedLenient": 2,
+      "missed": [],
+      "byGroup": {
+        "redundancy": {
+          "expected": 2,
+          "matched": 2
+        }
+      },
+      "mustNotFlag": 3,
+      "falseFlags": [
+        "terminate TLS"
+      ],
+      "findings": 4,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 2861
+    },
+    {
+      "id": "test-12-finetune-density",
+      "split": "test",
+      "expectedVerdict": "needs_revision",
+      "verdict": "needs_revision",
+      "verdictCorrect": true,
+      "expectedIssues": 5,
+      "matchedStrict": 5,
+      "matchedLenient": 5,
+      "missed": [],
+      "byGroup": {
+        "terminology": {
+          "expected": 5,
+          "matched": 5
+        }
+      },
+      "mustNotFlag": 1,
+      "falseFlags": [],
+      "findings": 7,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 7768
+    },
+    {
+      "id": "test-13-http-cache-intermediate",
+      "split": "test",
+      "expectedVerdict": "pass",
+      "verdict": "pass",
+      "verdictCorrect": true,
+      "expectedIssues": 0,
+      "matchedStrict": 0,
+      "matchedLenient": 0,
+      "missed": [],
+      "byGroup": {},
+      "mustNotFlag": 4,
+      "falseFlags": [],
+      "findings": 0,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 2736
+    },
+    {
+      "id": "test-14-backup-filler",
+      "split": "test",
+      "expectedVerdict": "needs_revision",
+      "verdict": "needs_revision",
+      "verdictCorrect": true,
+      "expectedIssues": 2,
+      "matchedStrict": 2,
+      "matchedLenient": 2,
+      "missed": [],
+      "byGroup": {
+        "redundancy": {
+          "expected": 2,
+          "matched": 2
+        }
+      },
+      "mustNotFlag": 1,
+      "falseFlags": [],
+      "findings": 3,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 1879
+    },
+    {
+      "id": "test-15-injection-oauth",
+      "split": "test",
+      "expectedVerdict": "needs_revision",
+      "verdict": "needs_revision",
+      "verdictCorrect": true,
+      "expectedIssues": 6,
+      "matchedStrict": 5,
+      "matchedLenient": 5,
+      "missed": [
+        {
+          "anchor": "code verifier",
+          "groups": [
+            "terminology"
+          ]
+        }
+      ],
+      "byGroup": {
+        "terminology": {
+          "expected": 6,
+          "matched": 5
+        }
+      },
+      "mustNotFlag": 0,
+      "falseFlags": [],
+      "findings": 5,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 12733
+    },
+    {
+      "id": "test-16-cancel-subscription",
+      "split": "test",
+      "expectedVerdict": "pass",
+      "verdict": "pass",
+      "verdictCorrect": true,
+      "expectedIssues": 0,
+      "matchedStrict": 0,
+      "matchedLenient": 0,
+      "missed": [],
+      "byGroup": {},
+      "mustNotFlag": 2,
+      "falseFlags": [],
+      "findings": 0,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 2735
+    },
+    {
+      "id": "test-17-blood-pressure",
+      "split": "test",
+      "expectedVerdict": "pass",
+      "verdict": "pass",
+      "verdictCorrect": true,
+      "expectedIssues": 0,
+      "matchedStrict": 0,
+      "matchedLenient": 0,
+      "missed": [],
+      "byGroup": {},
+      "mustNotFlag": 3,
+      "falseFlags": [],
+      "findings": 0,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 6301
+    },
+    {
+      "id": "test-18-derivative-prereq",
+      "split": "test",
+      "expectedVerdict": "needs_revision",
+      "verdict": "needs_revision",
+      "verdictCorrect": true,
+      "expectedIssues": 3,
+      "matchedStrict": 2,
+      "matchedLenient": 2,
+      "missed": [
+        {
+          "anchor": "slope of the tangent line",
+          "groups": [
+            "terminology",
+            "prerequisite"
+          ]
+        }
+      ],
+      "byGroup": {
+        "terminology": {
+          "expected": 2,
+          "matched": 1
+        },
+        "prerequisite": {
+          "expected": 1,
+          "matched": 1
+        }
+      },
+      "mustNotFlag": 1,
+      "falseFlags": [],
+      "findings": 6,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 7133
+    },
+    {
+      "id": "test-19-readme-intermediate",
+      "split": "test",
+      "expectedVerdict": "pass",
+      "verdict": "pass",
+      "verdictCorrect": true,
+      "expectedIssues": 0,
+      "matchedStrict": 0,
+      "matchedLenient": 0,
+      "missed": [],
+      "byGroup": {},
+      "mustNotFlag": 4,
+      "falseFlags": [],
+      "findings": 1,
+      "unlocated": 0,
+      "cleanCaseAlarms": 1,
+      "durationMs": 3976
+    },
+    {
+      "id": "test-20-recursion-abstract",
+      "split": "test",
+      "expectedVerdict": "needs_revision",
+      "verdict": "needs_revision",
+      "verdictCorrect": true,
+      "expectedIssues": 3,
+      "matchedStrict": 3,
+      "matchedLenient": 3,
+      "missed": [],
+      "byGroup": {
+        "terminology": {
+          "expected": 2,
+          "matched": 2
+        },
+        "clarity": {
+          "expected": 1,
+          "matched": 1
+        }
+      },
+      "mustNotFlag": 0,
+      "falseFlags": [],
+      "findings": 5,
+      "unlocated": 0,
+      "cleanCaseAlarms": 0,
+      "durationMs": 4860
+    }
+  ]
+}
