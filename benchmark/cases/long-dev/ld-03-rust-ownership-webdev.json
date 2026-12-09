@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "id": "ld-03-rust-ownership-webdev",
+  "split": "long-dev",
+  "textType": "explanation",
+  "domain": "Rust",
+  "audience": {
+    "subject": "Rust programming",
+    "subjectLevel": "beginner",
+    "languageLevel": "B2",
+    "detailLevel": "standard",
+    "otherKnowledge": [
+      {
+        "subject": "web development",
+        "level": "expert"
+      }
+    ]
+  },
+  "text": "Rust manages memory without a garbage collector by enforcing ownership rules at compile time. Every value has exactly one owner, and when the owner goes out of scope, the value is dropped and its memory is freed.\n\nWhen you assign a `String` to another variable, ownership moves:\n\n```rust\nlet a = String::from(\"hello\");\nlet b = a; // a is moved into b\nprintln!(\"{}\", a); // error: borrow of moved value\n```\n\nThis happens because `String` owns a heap allocation. Copying only the pointer would leave two owners of the same buffer, which would lead to a double free. Types that live entirely on the stack, like `i32`, implement the `Copy` trait, so they are copied instead of moved.\n\nIf you want to use a value without taking ownership, you borrow it with a reference. The borrow checker enforces that you can have either one mutable reference or any number of immutable references at the same time, which rules out data races at compile time. References must also never outlive the data they point to; when the compiler cannot infer this, you annotate lifetimes explicitly.\n\nIn practice, most beginners fight the borrow checker for a few weeks. Cloning is a valid escape hatch while you learn, but it has a runtime cost, so prefer borrowing once the rules feel natural.",
+  "expected": {
+    "verdict": "needs_revision",
+    "issues": [
+      {
+        "anchor": "double free",
+        "groups": [
+          "terminology"
+        ]
+      },
+      {
+        "anchor": "lifetimes",
+        "groups": [
+          "terminology"
+        ]
+      }
+    ],
+    "mustNotFlag": [
+      {
+        "anchor": "compiler",
+        "note": "known from web development (TypeScript, bundlers)"
+      },
+      {
+        "anchor": "variable"
+      },
+      {
+        "anchor": "runtime cost"
+      }
+    ]
+  },
+  "annotationNotes": "A Rust beginner who is an expert web developer: general programming words are known, Rust's own concepts are not."
+}

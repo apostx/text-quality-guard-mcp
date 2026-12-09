@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "lt-08-knife-sharpening-b1",
+  "split": "long-test",
+  "textType": "how-to",
+  "domain": "cooking",
+  "audience": {
+    "subject": "cooking",
+    "subjectLevel": "none",
+    "languageLevel": "B1",
+    "detailLevel": "standard"
+  },
+  "text": "A sharp knife is safer than a dull one, because it does not slip off the food. You can keep your knife sharp with a whetstone, a flat stone that you use with water.\n\n1. Put the stone in water for ten minutes, until no more bubbles come out.\n2. Place it on a wet towel, so it does not move.\n3. Hold the knife at a small angle to the stone, about the height of two coins under the back of the blade.\n4. Push the blade across the stone, from the back to the tip, ten times. Then turn the knife and do the same on the other side.\n5. Wash the knife and dry it well.\n\nMost home cooks only need to do this every two or three months. Between sharpening sessions, use a honing steel, a long metal rod, before you cook. It does not remove metal. It only straightens the thin edge of the blade, which bends a little every time you cut.",
+  "expected": {
+    "verdict": "pass",
+    "issues": [],
+    "mustNotFlag": [
+      {
+        "anchor": "whetstone",
+        "note": "explained in place"
+      },
+      {
+        "anchor": "honing steel",
+        "note": "explained in place"
+      },
+      {
+        "anchor": "blade"
+      },
+      {
+        "anchor": "towel"
+      }
+    ]
+  },
+  "annotationNotes": "Simple instructions for a B1 reader."
+}

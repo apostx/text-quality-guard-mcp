@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "id": "lt-05-blood-pressure-patient",
+  "split": "long-test",
+  "textType": "advice",
+  "domain": "medicine",
+  "audience": {
+    "subject": "medicine",
+    "subjectLevel": "none",
+    "languageLevel": "B1",
+    "detailLevel": "standard"
+  },
+  "text": "Your blood pressure readings show stage 1 hypertension: your systolic pressure is usually between 130 and 139 mmHg, and your diastolic pressure is between 80 and 89 mmHg. Because your 10-year ASCVD risk is below 10%, we will start with lifestyle changes rather than medication.\n\nTry to reduce your sodium intake to less than 1,500 mg a day and follow the DASH diet. Aim for at least 150 minutes of moderate aerobic activity every week. Limit alcohol, and if you smoke, we can talk about ways to stop.\n\nPlease measure your blood pressure at home twice a day for one week before your next appointment. Sit quietly for five minutes first, and keep your arm at the level of your heart. Write down every reading.\n\nIf your readings stay above 130/80 mmHg after three months, we may add an ACE inhibitor.",
+  "expected": {
+    "verdict": "needs_revision",
+    "issues": [
+      {
+        "anchor": "stage 1 hypertension",
+        "groups": [
+          "terminology"
+        ]
+      },
+      {
+        "anchor": "systolic",
+        "groups": [
+          "terminology"
+        ]
+      },
+      {
+        "anchor": "diastolic",
+        "groups": [
+          "terminology"
+        ]
+      },
+      {
+        "anchor": "ASCVD",
+        "groups": [
+          "terminology"
+        ]
+      },
+      {
+        "anchor": "sodium intake",
+        "groups": [
+          "terminology",
+          "language"
+        ]
+      },
+      {
+        "anchor": "DASH diet",
+        "groups": [
+          "terminology"
+        ]
+      },
+      {
+        "anchor": "ACE inhibitor",
+        "groups": [
+          "terminology"
+        ]
+      },
+      {
+        "anchor": "Your blood pressure readings show stage 1 hypertension: your systolic pressure is usually between 130 and 139 mmHg, and your diastolic pressure is between 80 and 89 mmHg.",
+        "groups": [
+          "language",
+          "density"
+        ]
+      }
+    ],
+    "mustNotFlag": [
+      {
+        "anchor": "blood pressure"
+      },
+      {
+        "anchor": "alcohol"
+      },
+      {
+        "anchor": "appointment"
+      }
+    ]
+  },
+  "annotationNotes": "A doctor's summary for a patient with B1 English and no medical knowledge."
+}

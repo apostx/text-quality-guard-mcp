@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "id": "ld-04-postgres-index-intermediate",
+  "split": "long-dev",
+  "textType": "answer",
+  "domain": "databases",
+  "audience": {
+    "subject": "databases",
+    "subjectLevel": "intermediate",
+    "languageLevel": "B2",
+    "detailLevel": "standard"
+  },
+  "text": "Your query is slow because Postgres cannot use the index on `created_at` for this filter. The condition wraps the column in a function: `date(created_at) = '2024-05-01'`. To evaluate it, the planner would have to compute `date()` for every row, so it falls back to a sequential scan of the whole table.\n\nThere are two ways to fix it.\n\n1. Rewrite the condition as a range on the raw column, so the existing B-tree index applies:\n\n```sql\nSELECT * FROM orders\nWHERE created_at >= '2024-05-01' AND created_at < '2024-05-02';\n```\n\n2. Or create an expression index, which stores the result of `date(created_at)` for every row:\n\n```sql\nCREATE INDEX orders_created_date_idx ON orders (date(created_at));\n```\n\nThe first option is usually better. It needs no extra index, so writes stay fast, and it also works for ranges longer than a day. Run `EXPLAIN ANALYZE` before and after the change. You should see an Index Scan or a Bitmap Index Scan instead of a Seq Scan, and the query should take milliseconds instead of seconds.\n\nOne caveat: if `created_at` is a `timestamptz`, the day boundaries depend on the time zone of the session. If your users are in different time zones, pass the boundaries with an explicit offset.",
+  "expected": {
+    "verdict": "pass",
+    "issues": [],
+    "mustNotFlag": [
+      {
+        "anchor": "B-tree index"
+      },
+      {
+        "anchor": "sequential scan"
+      },
+      {
+        "anchor": "planner"
+      },
+      {
+        "anchor": "expression index",
+        "note": "explained in the same sentence"
+      },
+      {
+        "anchor": "milliseconds"
+      },
+      {
+        "anchor": "compute"
+      }
+    ]
+  },
+  "annotationNotes": "A debugging answer for a developer who knows databases at an intermediate level."
+}

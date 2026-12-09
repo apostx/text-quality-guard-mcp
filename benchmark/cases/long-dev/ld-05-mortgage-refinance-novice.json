@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "id": "ld-05-mortgage-refinance-novice",
+  "split": "long-dev",
+  "textType": "advice",
+  "domain": "personal finance",
+  "audience": {
+    "subject": "personal finance",
+    "subjectLevel": "none",
+    "languageLevel": "B2",
+    "detailLevel": "standard"
+  },
+  "text": "Refinancing makes sense when the savings from a lower rate outweigh the closing costs before you plan to sell or pay off the loan. To check this, divide the total closing costs by the monthly savings to get your break-even point in months.\n\nFor example, if refinancing costs $4,000 and lowers your monthly payment by $200, you break even after 20 months. If you expect to stay in the home for at least two more years, refinancing pays off.\n\nKeep in mind that a new 30-year loan restarts amortization, so even with a lower rate you may pay more interest over the life of the loan. Ask the lender for a loan estimate and compare the APR, not just the interest rate, because the APR includes most fees. If you have an adjustable-rate mortgage that is about to reset, locking in a fixed rate can also reduce your risk, even if the savings are small.",
+  "expected": {
+    "verdict": "needs_revision",
+    "issues": [
+      {
+        "anchor": "closing costs",
+        "groups": [
+          "terminology"
+        ]
+      },
+      {
+        "anchor": "amortization",
+        "groups": [
+          "terminology"
+        ]
+      },
+      {
+        "anchor": "APR",
+        "groups": [
+          "terminology"
+        ]
+      },
+      {
+        "anchor": "adjustable-rate mortgage",
+        "groups": [
+          "terminology"
+        ]
+      }
+    ],
+    "mustNotFlag": [
+      {
+        "anchor": "monthly payment"
+      },
+      {
+        "anchor": "break-even point",
+        "note": "explained by how to compute it"
+      }
+    ]
+  },
+  "annotationNotes": "Advice from someone who knows the field, for a reader who has never dealt with a mortgage."
+}

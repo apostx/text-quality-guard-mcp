@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "ld-06-sleep-tips-a2",
+  "split": "long-dev",
+  "textType": "advice",
+  "domain": "health",
+  "audience": {
+    "subject": "health",
+    "subjectLevel": "none",
+    "languageLevel": "A2",
+    "detailLevel": "standard"
+  },
+  "text": "Good sleep helps your body and your mind. Most adults need seven to nine hours of sleep every night. Here are some simple ways to sleep better.\n\n- Go to bed and get up at the same time every day, also on the weekend.\n- Do not drink coffee or tea after lunch. They can keep you awake for many hours.\n- Stop using your phone one hour before bed. The bright light tells your brain that it is still day.\n- Keep your bedroom dark, quiet and a little cool.\n- If you cannot sleep after twenty minutes, get up. Read a book in another room, and go back to bed when you feel tired.\n\nSome people still sleep badly after a few weeks. If this happens to you, talk to your doctor. Bad sleep can have a medical cause, and a doctor can help you find it.",
+  "expected": {
+    "verdict": "pass",
+    "issues": [],
+    "mustNotFlag": [
+      {
+        "anchor": "coffee"
+      },
+      {
+        "anchor": "bedroom"
+      },
+      {
+        "anchor": "doctor"
+      }
+    ]
+  },
+  "annotationNotes": "Simple advice for an A2 reader. Three sentences have 15 or 16 words (A2: about 14); their structure is simple."
+}

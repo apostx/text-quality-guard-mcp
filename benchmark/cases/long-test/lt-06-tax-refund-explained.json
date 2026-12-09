@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "id": "lt-06-tax-refund-explained",
+  "split": "long-test",
+  "textType": "explanation",
+  "domain": "personal finance",
+  "audience": {
+    "subject": "personal finance",
+    "subjectLevel": "none",
+    "languageLevel": "B2",
+    "detailLevel": "standard"
+  },
+  "text": "A tax refund is money the government pays back to you because you paid more tax during the year than you actually owed.\n\nHere is how that happens. Your employer takes a part of every paycheck and sends it to the tax office for you. This amount is only an estimate, based on your salary. At the end of the year, you fill in a tax return. This is a form where you list all your income and the costs you are allowed to subtract, for example some work expenses or donations. The tax office then calculates the exact amount you owe.\n\nIf your employer sent more than that amount, you get the difference back as a refund. If it sent less, you have to pay the rest.\n\nA refund is not extra income, and it is not a reward. It is your own money that you lent to the government for free. That is why some people adjust what their employer holds back, so that they keep more of their pay each month instead of waiting for a refund.",
+  "expected": {
+    "verdict": "pass",
+    "issues": [],
+    "mustNotFlag": [
+      {
+        "anchor": "tax refund",
+        "note": "explained in the first sentence"
+      },
+      {
+        "anchor": "tax return",
+        "note": "explained in the next sentence"
+      },
+      {
+        "anchor": "employer"
+      },
+      {
+        "anchor": "paycheck"
+      },
+      {
+        "anchor": "income"
+      }
+    ]
+  },
+  "annotationNotes": "A plain explanation for a reader without financial knowledge."
+}

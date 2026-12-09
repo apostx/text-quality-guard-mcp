@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "id": "ld-01-react-effect-expert",
+  "split": "long-dev",
+  "textType": "answer",
+  "domain": "React",
+  "audience": {
+    "subject": "web development",
+    "subjectLevel": "expert",
+    "languageLevel": "B2",
+    "detailLevel": "standard"
+  },
+  "text": "## Why your effect runs twice\n\nIn development, React 18's Strict Mode mounts every component, unmounts it, and mounts it again. It does this on purpose: if your effect does not clean up after itself, the second mount exposes the bug before it reaches production.\n\nThe fix is to return a cleanup function from the effect:\n\n```js\nuseEffect(() => {\n  const controller = new AbortController();\n  fetch(`/api/users/${id}`, { signal: controller.signal })\n    .then((res) => res.json())\n    .then(setUser)\n    .catch((err) => {\n      if (err.name !== 'AbortError') setError(err);\n    });\n  return () => controller.abort();\n}, [id]);\n```\n\nReact calls the cleanup before the effect runs again and when the component unmounts. Aborting the request means that a slow response for an old `id` can no longer overwrite the state for the new one. This also fixes the race condition you would otherwise get when the user switches quickly between profiles.\n\nA few things to keep in mind:\n\n- Do not suppress the double run with a ref flag. It hides the missing cleanup instead of fixing it, and the bug comes back with Fast Refresh.\n- Subscriptions (WebSocket, `addEventListener`, intervals) need the same pattern: subscribe in the effect, unsubscribe in the cleanup.\n- If you only need to fetch data, consider a library such as TanStack Query or your framework's data loader. They handle caching, deduplication and cancellation for you.\n\nIn production builds, Strict Mode does not double-mount, so users never see the second request.",
+  "expected": {
+    "verdict": "pass",
+    "issues": [],
+    "mustNotFlag": [
+      {
+        "anchor": "Strict Mode"
+      },
+      {
+        "anchor": "cleanup function"
+      },
+      {
+        "anchor": "race condition"
+      },
+      {
+        "anchor": "Fast Refresh"
+      },
+      {
+        "anchor": "deduplication"
+      },
+      {
+        "anchor": "TanStack Query"
+      },
+      {
+        "anchor": "Aborting the request",
+        "note": "a consequence, not an explanation of the term"
+      }
+    ]
+  },
+  "pairId": "long-react-effect",
+  "annotationNotes": "A typical answer for an expert: standard terms, one code block, a list. A few sentences are slightly over 22 words; none is hard to follow."
+}

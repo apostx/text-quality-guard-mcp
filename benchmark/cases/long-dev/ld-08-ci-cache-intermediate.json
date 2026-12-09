@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "ld-08-ci-cache-intermediate",
+  "split": "long-dev",
+  "textType": "how-to",
+  "domain": "software development",
+  "audience": {
+    "subject": "software development",
+    "subjectLevel": "intermediate",
+    "languageLevel": "B2",
+    "detailLevel": "standard"
+  },
+  "text": "## Speed up your CI with dependency caching\n\nEvery run of your workflow downloads all npm packages again, which takes about two minutes. GitHub Actions can cache them between runs.\n\n1. Add the cache option to the `setup-node` step:\n\n```yaml\n- uses: actions/setup-node@v4\n  with:\n    node-version: 22\n    cache: npm\n```\n\n2. Make sure your repository contains `package-lock.json`. The action uses a hash of this file as the cache key, so the cache is rebuilt only when your dependencies change.\n\n3. Push the change and run the workflow twice. The first run still installs everything and saves the cache. The second run should restore it and finish much faster.\n\nThe cache stores npm's download folder, not `node_modules`. `npm ci` still runs on every job, but it reads the packages from disk instead of the network. If a build fails after you upgrade a package, delete the cache in the Actions tab under Caches and run the workflow again.\n\nCaches that are not used for seven days are deleted automatically, so you do not need to clean them up yourself.",
+  "expected": {
+    "verdict": "pass",
+    "issues": [],
+    "mustNotFlag": [
+      {
+        "anchor": "workflow"
+      },
+      {
+        "anchor": "cache key"
+      },
+      {
+        "anchor": "dependencies"
+      },
+      {
+        "anchor": "repository"
+      },
+      {
+        "anchor": "hash"
+      }
+    ]
+  },
+  "annotationNotes": "A how-to for a developer who knows the basics of CI."
+}

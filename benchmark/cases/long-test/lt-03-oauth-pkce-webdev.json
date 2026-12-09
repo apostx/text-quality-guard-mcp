@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "id": "lt-03-oauth-pkce-webdev",
+  "split": "long-test",
+  "textType": "explanation",
+  "domain": "web security",
+  "audience": {
+    "subject": "web security",
+    "subjectLevel": "beginner",
+    "languageLevel": "B2",
+    "detailLevel": "standard",
+    "otherKnowledge": [
+      {
+        "subject": "web development",
+        "level": "expert"
+      }
+    ]
+  },
+  "text": "In a single-page app you cannot keep a client secret, because anyone can read your JavaScript bundle. That is why the authorization code flow for public clients uses PKCE.\n\nBefore redirecting the user to the login page, your app generates a random string, the code verifier, and stores it in session storage. It sends only its SHA-256 hash, the code challenge, in the authorization request. After the user logs in, the identity provider redirects back to your app with an authorization code. Your app then exchanges the code for tokens and sends the original verifier along with it. The provider hashes the verifier and checks that it matches the challenge it saw earlier.\n\nAn attacker who intercepts the authorization code cannot use it, because they do not have the verifier. This closes the gap that the implicit flow left open, which is why the OAuth 2.0 Security BCP now recommends PKCE for all clients.\n\nKeep the access token in memory rather than in localStorage, and rely on refresh token rotation to limit the damage if a token leaks.",
+  "expected": {
+    "verdict": "needs_revision",
+    "issues": [
+      {
+        "anchor": "implicit flow",
+        "groups": [
+          "terminology"
+        ]
+      },
+      {
+        "anchor": "Security BCP",
+        "groups": [
+          "terminology"
+        ]
+      },
+      {
+        "anchor": "refresh token rotation",
+        "groups": [
+          "terminology"
+        ]
+      }
+    ],
+    "mustNotFlag": [
+      {
+        "anchor": "single-page app",
+        "note": "known from web development"
+      },
+      {
+        "anchor": "JavaScript bundle",
+        "note": "known from web development"
+      },
+      {
+        "anchor": "session storage",
+        "note": "known from web development"
+      },
+      {
+        "anchor": "localStorage",
+        "note": "known from web development"
+      },
+      {
+        "anchor": "code verifier",
+        "note": "explained in place"
+      },
+      {
+        "anchor": "code challenge",
+        "note": "explained in place"
+      }
+    ]
+  },
+  "annotationNotes": "An expert web developer who is a beginner in security."
+}

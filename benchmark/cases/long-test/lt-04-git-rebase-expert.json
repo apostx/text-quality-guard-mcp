@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "lt-04-git-rebase-expert",
+  "split": "long-test",
+  "textType": "how-to",
+  "domain": "git",
+  "audience": {
+    "subject": "software development",
+    "subjectLevel": "expert",
+    "languageLevel": "B2",
+    "detailLevel": "brief"
+  },
+  "text": "To clean up your branch before the review, run an interactive rebase onto `main`:\n\n```bash\ngit fetch origin\ngit rebase -i origin/main\n```\n\nIn the editor, change `pick` to `fixup` for the commits you want to fold into the previous one, and to `reword` for the messages you want to edit. If a conflict stops the rebase, fix the files, stage them, and run `git rebase --continue`.\n\nBecause the rebase rewrites the commit hashes, a normal push will be rejected. Use `git push --force-with-lease`: it refuses to overwrite the remote branch if someone else pushed to it in the meantime.\n\nIf something goes wrong, `git reflog` shows where your branch pointed before the rebase, and `git reset --hard <hash>` takes you back.",
+  "expected": {
+    "verdict": "pass",
+    "issues": [],
+    "mustNotFlag": [
+      {
+        "anchor": "interactive rebase"
+      },
+      {
+        "anchor": "commit hashes"
+      },
+      {
+        "anchor": "remote branch"
+      },
+      {
+        "anchor": "conflict"
+      }
+    ]
+  },
+  "annotationNotes": "A short how-to for an experienced developer."
+}

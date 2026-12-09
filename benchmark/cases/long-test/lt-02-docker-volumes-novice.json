@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "id": "lt-02-docker-volumes-novice",
+  "split": "long-test",
+  "textType": "answer",
+  "domain": "Docker",
+  "audience": {
+    "subject": "software development",
+    "subjectLevel": "none",
+    "languageLevel": "B2",
+    "detailLevel": "standard"
+  },
+  "text": "## Why your database is empty after `docker compose down`\n\nA container's file system lives only as long as the container. When you run `docker compose down`, Compose removes the containers, and every file that Postgres wrote inside them is gone. To keep the data, store it in a volume.\n\nAdd a named volume to your `compose.yaml`:\n\n```yaml\nservices:\n  db:\n    image: postgres:16\n    volumes:\n      - db-data:/var/lib/postgresql/data\nvolumes:\n  db-data:\n```\n\nDocker now keeps the database files in `db-data`, outside the container. You can stop, remove and recreate the container, and the data stays.\n\nTwo things often surprise people:\n\n- `docker compose down -v` also deletes named volumes. Use it only when you really want a clean database.\n- A bind mount (`./data:/var/lib/postgresql/data`) works too, but the files then belong to the user inside the container. On Linux this can cause permission errors on your host.\n\nTo back up the volume, run `pg_dump` in the container and save the output on your host. Copying the raw files while Postgres is running can give you a broken backup.",
+  "expected": {
+    "verdict": "needs_revision",
+    "issues": [
+      {
+        "anchor": "container",
+        "groups": [
+          "terminology"
+        ]
+      },
+      {
+        "anchor": "store it in a volume",
+        "groups": [
+          "terminology"
+        ]
+      },
+      {
+        "anchor": "bind mount",
+        "groups": [
+          "terminology"
+        ]
+      },
+      {
+        "anchor": "Postgres",
+        "groups": [
+          "terminology"
+        ]
+      }
+    ],
+    "mustNotFlag": [
+      {
+        "anchor": "database"
+      }
+    ]
+  },
+  "pairId": "long-docker-volumes",
+  "annotationNotes": "The same answer for a reader who does not develop software."
+}

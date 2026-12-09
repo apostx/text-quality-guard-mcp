@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "id": "lt-07-climate-feedback-novice",
+  "split": "long-test",
+  "textType": "explanation",
+  "domain": "climate science",
+  "audience": {
+    "subject": "climate science",
+    "subjectLevel": "none",
+    "languageLevel": "B2",
+    "detailLevel": "standard"
+  },
+  "text": "Doubling the CO2 concentration on its own would warm the planet by only about 1.2 °C. The rest of the expected warming comes from feedbacks. The strongest is the water vapour feedback: a warmer atmosphere holds more water vapour, which is itself a greenhouse gas, so it amplifies the initial warming. The ice-albedo feedback works in a similar way, because melting sea ice exposes darker ocean that absorbs more sunlight.\n\nCloud feedbacks are the largest source of uncertainty. Depending on their altitude and optical thickness, clouds can either trap outgoing longwave radiation or reflect incoming shortwave radiation, and models disagree about the net effect.\n\nTaken together, these processes give an equilibrium climate sensitivity of about 3 °C, with a likely range of 2.5 to 4 °C. The IPCC uses this range to project warming under different emission scenarios.",
+  "expected": {
+    "verdict": "needs_revision",
+    "issues": [
+      {
+        "anchor": "optical thickness",
+        "groups": [
+          "terminology"
+        ]
+      },
+      {
+        "anchor": "longwave radiation",
+        "groups": [
+          "terminology"
+        ]
+      },
+      {
+        "anchor": "shortwave radiation",
+        "groups": [
+          "terminology"
+        ]
+      },
+      {
+        "anchor": "equilibrium climate sensitivity",
+        "groups": [
+          "terminology"
+        ]
+      },
+      {
+        "anchor": "IPCC",
+        "groups": [
+          "terminology"
+        ]
+      }
+    ],
+    "mustNotFlag": [
+      {
+        "anchor": "greenhouse gas"
+      },
+      {
+        "anchor": "sea ice"
+      },
+      {
+        "anchor": "sunlight"
+      }
+    ]
+  },
+  "annotationNotes": "A summary in a scientist's words for a reader without scientific background."
+}
