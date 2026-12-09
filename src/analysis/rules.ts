@@ -4,6 +4,7 @@
  */
 import { isKnownConcept, languageProfile, normalizeTermKey, subjectProfile } from "../audience.js";
 import { rawZipf, wordZipf } from "../lexicon/frequency.js";
+import { findInflected, inflectOptions } from "../lexicon/inflect.js";
 import {
   CAUSAL_OPENERS,
   CLAUSE_WORDS,
@@ -21,7 +22,7 @@ import type { DocumentModel, Sentence, Token } from "../text/segment.js";
 import type { Audience, Level3 } from "../types.js";
 import { findDefinitionSentences } from "./definitions.js";
 import { stem, type FindingDraft } from "./draft.js";
-import { findOccurrences, isDeclaredUnknown, type Term } from "./terms.js";
+import { findOccurrences, isDeclaredUnknown, isLikelyNoun, type Term } from "./terms.js";
 
 export interface RuleContext {
   doc: DocumentModel;
@@ -33,6 +34,16 @@ function list(items: string[]): string {
   const quoted = items.map((t) => `"${t}"`);
   if (quoted.length <= 1) return quoted.join("");
   return `${quoted.slice(0, -1).join(", ")} and ${quoted[quoted.length - 1]}`;
+}
+
+/** The plain alternative of a formal word or of its inflected form ("facilitates" -> "helps / makes easier"). */
+function plainAlternative(lower: string): { base: string; plain: string } | undefined {
+  const hit = findInflected(lower, (base) => (Object.hasOwn(PLAIN_ALTERNATIVES, base) ? PLAIN_ALTERNATIVES[base] : undefined));
+  return hit && { base: hit.base, plain: inflectOptions(hit.value, hit.inflection) };
+}
+
+function isVagueWord(lower: string): boolean {
+  return findInflected(lower, (base) => (VAGUE_WORDS.has(base) ? true : undefined)) !== undefined;
 }
 
 function isBasicReader(audience: Audience): boolean {
@@ -265,12 +276,37 @@ export function densityFindings({ doc, audience, terms }: RuleContext): FindingD
 
 // ---------------------------------------------------------------- language
 
+const ADJECTIVE_ENDING = /(?:ed|al|ic|ive|ous|ful|able|ible|ent|ant|less|ary|ory|ish|ar)$/;
+const SUBJECT_PRONOUNS = new Set(["i", "you", "we", "they", "he", "she", "it"]);
+/** Words before a base-form verb: "to tolerate", "can tolerate". */
+const VERB_MARKERS = new Set("to can could will would may might must should shall do does did not never".split(" "));
+
+/**
+ * A rare word used as a noun ("The quorum ...", "each node", "Replication keeps ..."): for a reader who knows the
+ * field, such nouns are its terms, not hard vocabulary. Verbs and adjectives ("The quorum tolerates ...") still count.
+ */
+function looksLikeSubjectNoun(words: Sentence["words"], index: number): boolean {
+  const word = words[index]!;
+  if (!isLikelyNoun(word.lower)) return false;
+  const previous = words[index - 1];
+  if (!previous || word.start - previous.end > 3) return true;
+  const before = previous.lower;
+  if (VERB_MARKERS.has(before) || SUBJECT_PRONOUNS.has(before)) return false;
+  // An -s form after a noun is a verb ("quorum tolerates"); after a function word or an adjective it is a plural noun.
+  if (word.lower.endsWith("s") && !word.lower.endsWith("ss")) {
+    return STOPWORDS.has(before) || ADJECTIVE_ENDING.test(before);
+  }
+  return true;
+}
+
 export function languageFindings({ doc, audience, terms }: RuleContext): FindingDraft[] {
   const drafts: FindingDraft[] = [];
   const profile = languageProfile(audience);
   const handled: Array<{ start: number; end: number }> = [];
+  // Readers who know the field know its terms, even when their English is basic.
+  const knowsField = audience.subjectLevel === "advanced" || audience.subjectLevel === "expert";
   for (const term of terms) {
-    if (term.needsExplanation || term.known || term.explanation) {
+    if (knowsField || term.needsExplanation || term.known || term.explanation) {
       for (const o of term.occurrences) handled.push(o);
     }
   }
@@ -283,13 +319,14 @@ export function languageFindings({ doc, audience, terms }: RuleContext): Finding
   // Difficult words.
   const reported = new Set<string>();
   for (const sentence of doc.sentences) {
-    for (const word of sentence.words) {
+    for (const [index, word] of sentence.words.entries()) {
       if (word.isAllCaps || word.isMixedCase || word.hasDigit) continue;
       if (word.isCapitalized && !word.sentenceInitial) continue;
       if (word.text.length < 3) continue;
       const lower = word.lower.replace(/'s$/, "");
-      if (reported.has(lower) || PLAIN_ALTERNATIVES[lower] || VAGUE_WORDS.has(lower)) continue;
+      if (reported.has(lower) || plainAlternative(lower) || isVagueWord(lower)) continue;
       if (isHandled(word.start, word.end) || isKnownConcept(audience, lower)) continue;
+      if (knowsField && looksLikeSubjectNoun(sentence.words, index)) continue;
       const zipf = wordZipf(lower);
       if (zipf >= profile.rareZipf) continue;
       // Words missing from the frequency list are very rare words, field jargon or typos.
@@ -368,19 +405,23 @@ export function clarityFindings({ doc, audience, terms }: RuleContext): FindingD
   for (const sentence of doc.sentences) {
     for (const word of sentence.words) {
       const lower = word.lower;
-      const plain = audience.languageLevel === "C2" ? undefined : PLAIN_ALTERNATIVES[lower];
-      if (plain) {
+      const alternative = audience.languageLevel === "C2" ? undefined : plainAlternative(lower);
+      if (alternative) {
+        // For this reader the formal word is also hard to understand, not only stiff.
+        const hard = wordZipf(lower) < languageProfile(audience).rareZipf;
         drafts.push({
-          category: "unnecessary_complexity",
+          category: hard ? "difficult_word" : "unnecessary_complexity",
           severity: plainSeverity,
           confidence: "medium",
           source: "rules",
           start: word.start,
           end: word.end,
-          message: `"${word.text}" is more formal and harder than needed.`,
-          suggestion: `Use "${plain}" instead.`,
+          message: hard
+            ? `"${word.text}" is an uncommon word for a ${audience.languageLevel} English reader, and a plainer word says the same.`
+            : `"${word.text}" is more formal and harder than needed.`,
+          suggestion: `Use "${alternative.plain}" instead.`,
         });
-      } else if (VAGUE_WORDS.has(lower)) {
+      } else if (isVagueWord(lower)) {
         drafts.push({
           category: "unnecessary_complexity",
           severity: plainSeverity,

@@ -180,3 +180,45 @@ describe("a text that starts by referring to something it does not name", () => 
     }
   });
 });
+
+describe("plain-language words and hard words", () => {
+  const b1 = { subjectLevel: "beginner" as const, languageLevel: "B1" as const };
+
+  it("offers the plain word in the matching form for inflected formal words", async () => {
+    const cases: Array<[string, string, string]> = [
+      ["The tool facilitates the work.", "facilitates", 'Use "helps / makes easier" instead.'],
+      ["We utilized a cache.", "utilized", 'Use "used" instead.'],
+      ["We ascertained the cause.", "ascertained", 'Use "found out" instead.'],
+      ["The script terminates early.", "terminates", 'Use "ends / stops" instead.'],
+      ["The new methodologies help.", "methodologies", 'Use "methods" instead.'],
+    ];
+    for (const [text, quote, suggestion] of cases) {
+      const result = await validateText(text, b1, rulesOnly);
+      const findings = result.findings.filter((f) => f.quote === quote);
+      expect(findings, text).toHaveLength(1);
+      expect(findings[0], text).toMatchObject({ suggestion });
+    }
+  });
+
+  it("calls a formal word hard for a reader with basic English and only stiff for an advanced one", async () => {
+    const text = "The tool facilitates the work.";
+    const basic = await validateText(text, { ...b1, languageLevel: "A2" }, rulesOnly);
+    expect(basic.findings.find((f) => f.quote === "facilitates")).toMatchObject({ category: "difficult_word", severity: "medium" });
+    const advanced = await validateText(text, { ...b1, languageLevel: "C1" }, rulesOnly);
+    expect(advanced.findings.find((f) => f.quote === "facilitates")).toMatchObject({ category: "unnecessary_complexity", severity: "low" });
+  });
+
+  it("does not treat names of built-in object properties as formal words", async () => {
+    const result = await validateText("The constructor sets the name of the user.", b1, rulesOnly);
+    expect(result.findings.map((f) => f.suggestion).join(" ")).not.toContain("native code");
+    expect(result.findings.filter((f) => f.suggestion.startsWith("Use \"")).map((f) => f.quote)).toEqual([]);
+  });
+
+  it("does not call the subject nouns of an expert reader hard words, but still reports general ones", async () => {
+    const text = "The quorum tolerates one failure. Replication keeps a copy on each node.";
+    const expert = await validateText(text, { subjectLevel: "expert", languageLevel: "B1" }, rulesOnly);
+    expect(expert.findings.map((f) => f.quote)).toEqual(["tolerates"]);
+    const beginner = await validateText(text, b1, rulesOnly);
+    expect(beginner.findings.map((f) => f.quote)).toEqual(expect.arrayContaining(["quorum", "Replication", "node"]));
+  });
+});

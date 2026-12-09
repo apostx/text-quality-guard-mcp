@@ -88,3 +88,14 @@ describe("model layer (fake model)", () => {
     expect(result.reliability.notes.join(" ")).toMatch(/time|model/i);
   });
 });
+
+describe("model terms around an acronym", () => {
+  it("keeps the finding on the acronym when the model returns it with function words", async () => {
+    const { model } = fakeModel((prompt) => (prompt.includes("Rate how specialized") ? "Use the XYZ | 2\nEND" : "END"));
+    const analyzer = new ModelAnalyzer(model, { maxChunks: 8, timeBudgetMs: 10_000, chunkWords: 160, audit: false });
+    const result = await validateText("Use the XYZ when a request fails.", { subjectLevel: "none", languageLevel: "B1" }, { model: analyzer });
+    const finding = result.findings.find((f) => f.category === "unexplained_term");
+    expect(finding).toMatchObject({ quote: "XYZ", severity: "high" });
+    expect(result.verdict).toBe("needs_revision");
+  });
+});

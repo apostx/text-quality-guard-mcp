@@ -72,7 +72,7 @@ const HEAD_NOUNS = new Set(
 /** Word endings typical of adjectives, verbs and adverbs: such rare words are vocabulary, not terms. */
 const NON_NOUN_ENDING = /(?:ous|ful|ive|able|ible|less|ly|ed|ing|ize|izes|ise|ises|ify|ifies|ish)$/;
 
-function isLikelyNoun(lower: string): boolean {
+export function isLikelyNoun(lower: string): boolean {
   return !NON_NOUN_ENDING.test(lower);
 }
 
@@ -265,6 +265,22 @@ function decide(term: Term, audience: Audience): void {
 }
 
 /**
+ * "Use the XYZ" from the model is the acronym "XYZ" with function words around it: a finding on the whole phrase
+ * would hide the acronym. Returns the text of the strong rule candidate, or the input unchanged.
+ */
+function trimToStrongCandidate(text: string, terms: Map<string, Term>): string {
+  const key = normalizeTermKey(text);
+  for (const term of terms.values()) {
+    if (term.key === key || !(term.signals.has("acronym") || term.signals.has("code_like"))) continue;
+    const index = ` ${key} `.indexOf(` ${term.key} `);
+    if (index < 0) continue;
+    const rest = `${key.slice(0, index)} ${key.slice(index + term.key.length)}`.split(" ").filter(Boolean);
+    if (rest.length > 0 && rest.every((word) => STOPWORDS.has(word))) return term.text;
+  }
+  return text;
+}
+
+/**
  * Builds the term list. Model terms (if any) decide familiarity; rule candidates
  * that the model saw but did not list are dropped unless they are strong signals.
  */
@@ -306,7 +322,12 @@ export function analyzeTerms(doc: DocumentModel, audience: Audience, modelTerms:
       // "multi-factor authentication (MFA)" is two terms.
       const pair = /^(.+?)\s*\(([^()]+)\)$/.exec(modelTerm.text.trim());
       const parts = pair ? [pair[1]!, pair[2]!] : [modelTerm.text];
-      for (const part of parts) add(part, "model", modelTerm.rating);
+      for (const part of parts) {
+        const trimmed = trimToStrongCandidate(part, terms);
+        // The rating of "Use the XYZ" is mostly about its function words: the acronym keeps the rules' judgment.
+        if (trimmed !== part) add(trimmed, "model");
+        else add(part, "model", modelTerm.rating);
+      }
     }
     // Rule candidates the model did not confirm: keep strong signals only, as rules-only decisions.
     // Words missing from the frequency list ("hyperparameter") are strong signals too.
