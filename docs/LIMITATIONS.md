@@ -47,6 +47,12 @@ What this validator cannot do, or does only approximately. Read the results with
 - Added numbers, code and links have medium severity, so one alone does not change the verdict: rewrites for a reader often add examples, but an added fact can also be invented.
 - There is no benchmark for this tool yet; it is tested with hand-written pairs (`test/compare.test.ts`).
 
+## The skill over MCP
+
+- Only clients that support the MCP Skills extension get the skill from the server. Other clients need the copy described in the README.
+- The skill is guidance for the AI that writes the text. Whether a client loads it, and whether the AI follows it, is up to them; the validator checks the result either way.
+- The SDK marks the way an extension is attached to a server as experimental, so a later SDK version may need a change in `src/server.ts`.
+
 ## Benchmark
 
 - The 40 main benchmark cases and the 16 long cases were written by the same author as the validator, and the development halves were used for tuning. The held-out test results are more honest but still likely optimistic. The annotations mark only clear-cut problems.

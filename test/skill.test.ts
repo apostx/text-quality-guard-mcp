@@ -3,13 +3,13 @@ import { describe, expect, it } from "vitest";
 import { LANGUAGE_PROFILES, SUBJECT_PROFILES } from "../src/audience.js";
 import { LANGUAGE_LEVELS } from "../src/types.js";
 
-const skill = readFileSync(new URL("../skills/text-quality-guard/SKILL.md", import.meta.url), "utf8");
+const skill = readFileSync(new URL("../skills/write-for-reader/SKILL.md", import.meta.url), "utf8");
 
 describe("Agent Skill", () => {
   it("has the frontmatter an Agent Skill needs", () => {
     const front = /^---\nname: ([a-z0-9-]+)\ndescription: (.+)\n---\n/.exec(skill);
     expect(front).not.toBeNull();
-    expect(front![1]).toBe("text-quality-guard");
+    expect(front![1]).toBe("write-for-reader");
     expect(front![2]!.length).toBeLessThanOrEqual(1024);
   });
 

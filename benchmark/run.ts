@@ -9,8 +9,8 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { basename, dirname, isAbsolute, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { Client } from "@modelcontextprotocol/sdk/client/index.js";
-import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
+import { Client } from "@modelcontextprotocol/client";
+import { StdioClientTransport } from "@modelcontextprotocol/client/stdio";
 import {
   checkCases,
   formatSummary,
@@ -84,7 +84,6 @@ async function runWithMcp(adapter: Adapter, cases: BenchmarkCase[], verbose: boo
       try {
         const result = await client.callTool(
           { name: adapter.toolName, arguments: adapter.toArguments(testCase) },
-          undefined,
           { timeout: adapter.timeoutMs ?? 300_000 },
         );
         normalized = adapter.fromResult(result, testCase);

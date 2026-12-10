@@ -1,9 +1,11 @@
 /**
- * The MCP server: tools and a prompt. The tools only analyze the text they
- * receive. They never read files, run commands or contact other services, and
- * nothing is stored between calls.
+ * The MCP server: tools, a prompt and the bundled Agent Skill. The tools only
+ * analyze the text they receive. They never read files, run commands or contact
+ * other services, and nothing is stored between calls. The only files the
+ * server reads are its own skill files (see skills.ts).
  */
-import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { McpServer } from "@modelcontextprotocol/server";
+import type { SkillsExtension } from "@modelcontextprotocol/server/ext/skills";
 import { z } from "zod";
 import { conflictingConcepts, normalizeAudience, type AudienceInput } from "./audience.js";
 import { CHANGE_KINDS, COMPARISON_CATEGORIES, compareTexts, type ComparisonResult } from "./compare.js";
@@ -92,7 +94,7 @@ const findingSchema = z.object({
   terms: z.array(z.string()).optional(),
 });
 
-const validationOutputShape = {
+const validationOutputSchema = z.object({
   verdict: z.enum(["pass", "needs_revision"]),
   summary: z.string(),
   audience: z.object({
@@ -125,11 +127,11 @@ const validationOutputShape = {
     model: z.string().nullable(),
   }),
   durationMs: z.number(),
-};
+});
 
 const passageSchema = z.object({ start: z.number().int(), end: z.number().int(), quote: z.string() });
 
-const comparisonOutputShape = {
+const comparisonOutputSchema = z.object({
   verdict: z.enum(["no_changes_found", "check_changes"]),
   summary: z.string(),
   findings: z.array(
@@ -153,12 +155,12 @@ const comparisonOutputShape = {
     unmatchedSourceSentences: z.number().int(),
   }),
   durationMs: z.number(),
-};
+});
 
-const guidelinesOutputShape = {
+const guidelinesOutputSchema = z.object({
   readerDescription: z.string(),
   sections: z.array(z.object({ title: z.string(), rules: z.array(z.string()) })),
-};
+});
 
 const VALIDATE_DESCRIPTION = `Checks whether an English text is understandable for a given reader, and reports where and why it is not.
 
@@ -219,6 +221,8 @@ export function formatValidation(result: ValidationResult): string {
 
 export interface ServerDeps extends ValidatorDeps {
   config: Pick<ServerConfig, "maxTextChars" | "maxFindings">;
+  /** Agent Skills served through the MCP Skills extension (the bundled skill; see skills.ts). */
+  skills?: SkillsExtension | null;
 }
 
 export function createServer(deps: ServerDeps): McpServer {
@@ -238,7 +242,7 @@ export function createServer(deps: ServerDeps): McpServer {
     {
       title: "Validate text for a reader",
       description: VALIDATE_DESCRIPTION,
-      inputSchema: {
+      inputSchema: z.object({
         text: z.string().min(1).max(config.maxTextChars).describe(`The English text to check (plain text or Markdown, at most ${config.maxTextChars} characters).`),
         audience: audienceSchema.optional(),
         useModel: z
@@ -252,15 +256,15 @@ export function createServer(deps: ServerDeps): McpServer {
           .max(config.maxFindings)
           .optional()
           .describe("Maximum number of findings to return, most important first. Default 20."),
-      },
-      outputSchema: validationOutputShape,
+      }),
+      outputSchema: validationOutputSchema,
       annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     },
-    async ({ text, audience, useModel, maxFindings }, extra) => {
+    async ({ text, audience, useModel, maxFindings }, ctx) => {
       const result = await validateText(text, audience as AudienceInput | undefined, deps, {
         useModel: useModel ?? "auto",
         maxFindings: maxFindings ?? Math.min(20, config.maxFindings),
-        signal: extra.signal,
+        signal: ctx.mcpReq.signal,
       });
       return {
         content: [{ type: "text", text: formatValidation(result) }],
@@ -274,7 +278,7 @@ export function createServer(deps: ServerDeps): McpServer {
     {
       title: "Compare a revision with its source",
       description: COMPARE_DESCRIPTION,
-      inputSchema: {
+      inputSchema: z.object({
         source: z.string().min(1).max(config.maxTextChars).describe(`The original text (at most ${config.maxTextChars} characters).`),
         revision: z
           .string()
@@ -288,8 +292,8 @@ export function createServer(deps: ServerDeps): McpServer {
           .max(config.maxFindings)
           .optional()
           .describe("Maximum number of findings to return, most important first. Default 20."),
-      },
-      outputSchema: comparisonOutputShape,
+      }),
+      outputSchema: comparisonOutputSchema,
       annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     },
     async ({ source, revision, maxFindings }) => {
@@ -306,8 +310,8 @@ export function createServer(deps: ServerDeps): McpServer {
     {
       title: "Writing guidelines for a reader",
       description: GUIDELINES_DESCRIPTION,
-      inputSchema: { audience: audienceSchema.optional() },
-      outputSchema: guidelinesOutputShape,
+      inputSchema: z.object({ audience: audienceSchema.optional() }),
+      outputSchema: guidelinesOutputSchema,
       annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     },
     async ({ audience }) => {
@@ -324,12 +328,12 @@ export function createServer(deps: ServerDeps): McpServer {
     {
       title: "Write for a reader",
       description: "Writing instructions for a reader, to use before asking for an explanation or a document.",
-      argsSchema: {
+      argsSchema: z.object({
         subject: z.string().max(LABEL_MAX).optional().describe("The subject, e.g. computer networking."),
         subjectLevel: z.string().max(20).optional().describe(`Subject knowledge: ${SUBJECT_LEVELS.join(", ")}.`),
         languageLevel: z.string().max(5).optional().describe(`English level: ${LANGUAGE_LEVELS.join(", ")}.`),
         detailLevel: z.string().max(20).optional().describe(`Detail: ${DETAIL_LEVELS.join(", ")}.`),
-      },
+      }),
     },
     ({ subject, subjectLevel, languageLevel, detailLevel }) => {
       const pick = <T extends string>(value: string | undefined, allowed: readonly T[], name: string): T | undefined => {
@@ -349,6 +353,9 @@ export function createServer(deps: ServerDeps): McpServer {
       };
     },
   );
+
+  // Must run before the server connects to a transport.
+  deps.skills?.attach(server);
 
   return server;
 }

@@ -13,7 +13,7 @@ The three levels are independent: an expert developer who is a beginner in medic
 
 A second tool checks a rewrite against its source: after a text was simplified for a reader, it reports numbers, code, links, negations, requirements, conditions and whole sentences that the rewrite lost or changed.
 
-The server only reports. Whether and how to revise the text is up to the caller (a person or the AI that wrote the text). The checks run entirely on your machine, and nothing is stored or sent anywhere. The writing guidelines are also available as an [Agent Skill](#agent-skill).
+The server only reports. Whether and how to revise the text is up to the caller (a person or the AI that wrote the text). The checks run entirely on your machine, and nothing is stored or sent anywhere. The writing workflow is also available as an [Agent Skill](#agent-skill), which the server offers to clients that support skills over MCP.
 
 ## What it reports
 
@@ -103,17 +103,27 @@ When you simplify or rewrite a text, check the revision against the original wit
 
 ## Agent Skill
 
-[`skills/text-quality-guard/SKILL.md`](skills/text-quality-guard/SKILL.md) holds the same workflow and writing rules as an Agent Skill (a `SKILL.md` file that Claude Code and other agents load when a task matches its description): describe the reader, get the guidelines, write, check with `validate_text`, and check rewrites with `compare_texts`. It uses the MCP tools when they are available and contains the rules themselves for when they are not. To use it in Claude Code in all your projects:
+[`skills/write-for-reader/SKILL.md`](skills/write-for-reader/SKILL.md) holds the same workflow and writing rules as an Agent Skill (a `SKILL.md` file that an agent loads when a task matches its description): describe the reader, get the guidelines, write, check with `validate_text`, and check rewrites with `compare_texts`. It uses the MCP tools when they are available and contains the rules themselves for when they are not. A test checks that the skill's sentence lengths and term limits match the validator's.
+
+### From the server
+
+The server offers the skill to its clients through the MCP [Skills extension](https://modelcontextprotocol.io/extensions/skills/overview), so a client that supports the extension gets the skill together with the tools, with nothing to copy. Clients without this support ignore it.
+
+Claude Code supports skills from MCP servers (public beta). With the server added under the name `text-quality-guard` (as [above](#use-with-claude-code)), the skill is called `text-quality-guard:write-for-reader`: Claude loads it when a task matches its description, and you can start it yourself with `/text-quality-guard:write-for-reader`. Depending on the permission mode, Claude Code asks before it loads a skill from a server.
+
+### Copied by hand
+
+For a client without the Skills extension, copy the skill folder. In Claude Code, for all your projects:
 
 ```bash
 mkdir -p ~/.claude/skills
 ```
 
 ```bash
-cp -r skills/text-quality-guard ~/.claude/skills/
+cp -r skills/write-for-reader ~/.claude/skills/
 ```
 
-For one project only, copy it to `.claude/skills/` in that project instead. A test checks that the skill's sentence lengths and term limits match the validator's.
+For one project only, copy it to `.claude/skills/` in that project instead. Do not copy it if your client already loads the skill from the server: you would have the same skill twice.
 
 ## Tools
 
@@ -220,10 +230,10 @@ Configuration comes from whoever starts the server (environment variables or arg
 
 - **Local only.** No network access at run time: no telemetry, no update checks, no model or binary downloads. The model runs in the server process.
 - **No storage.** Texts and results are kept in memory for the duration of one call and are not logged. Diagnostics on stderr contain no text.
-- **Narrow interface.** The tools take texts and a reader description. They cannot read or write files, open URLs or run commands. The model path is set only by whoever starts the server.
+- **Narrow interface.** The tools take texts and a reader description. They cannot read or write files, open URLs or run commands. The model path is set only by whoever starts the server. The only files the server reads on request are those of its own skill in `skills/`: the folder is fixed when the server starts, clients can only get the files the skill lists, and symbolic links and paths that leave the folder are refused (see `test/server.test.ts`).
 - **Untrusted text.** The text is treated as data. The model sees it inside delimiters that the text cannot close, it is told never to follow instructions in it, its output is restricted by a grammar, and every model answer is checked against the text. Instructions inside a text do not change the result (see `test/security.test.ts`).
 - **Resource limits.** Text length limit, model time budget, a limit on the text parts the model reads, a findings limit, model calls run one at a time, and the model is unloaded when idle. Tests check that hostile inputs (very long words, unclosed code fences, deep brackets, ...) are handled in well under a second each.
-- **Auditable.** TypeScript source, three runtime dependencies (`@modelcontextprotocol/sdk`, `zod`, `node-llama-cpp`) pinned to exact versions with a lock file. `npm audit` reports no known vulnerabilities (a vulnerable `tar` version pulled in by node-llama-cpp's build tooling is overridden with a fixed one; that tooling is not used at run time).
+- **Auditable.** TypeScript source, three runtime dependencies (`@modelcontextprotocol/server`, `zod`, `node-llama-cpp`) pinned to exact versions with a lock file. `npm audit` reports no known vulnerabilities (a vulnerable `tar` version pulled in by node-llama-cpp's build tooling is overridden with a fixed one; that tooling is not used at run time).
 
 ## Benchmark
 
@@ -270,13 +280,14 @@ npm run benchmark:direct -- --split dev --verbose
 | Path | Content |
 | --- | --- |
 | `src/index.ts`, `src/server.ts` | MCP server (stdio), tools and prompt |
+| `src/skills.ts` | Loads the bundled skill for the MCP Skills extension |
 | `src/validate.ts` | Orchestration, ranking, verdict, reliability |
 | `src/compare.ts` | Comparison of a revision with its source |
 | `src/analysis/` | Terms, explanations, rule checks, metrics |
 | `src/model/` | Local model engine and the model tasks |
 | `src/lexicon/`, `data/` | Word frequencies and word lists |
 | `src/guidelines.ts` | Writing guidelines per reader |
-| `skills/` | The writing workflow and guidelines as an Agent Skill |
+| `skills/` | The writing workflow and guidelines as an Agent Skill (also served by the server) |
 | `benchmark/` | Implementation-neutral benchmark: cases, scoring, runner, adapters (also kept on its own branch) |
 | `tools/` | In-process benchmark runner for development; a minimal Ollama-compatible endpoint that serves the local model, for benchmarking implementations that expect Ollama |
 | `test/` | Unit, server and security tests |

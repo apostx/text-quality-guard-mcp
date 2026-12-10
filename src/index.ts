@@ -6,9 +6,10 @@
  *
  * See README.md for the environment variables.
  */
-import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
+import { StdioServerTransport } from "@modelcontextprotocol/server/stdio";
 import { createModel, loadConfig } from "./config.js";
 import { SERVER_NAME, SERVER_VERSION, createServer } from "./server.js";
+import { loadBundledSkills } from "./skills.js";
 
 const HELP = `${SERVER_NAME} ${SERVER_VERSION}: MCP server (stdio) that checks whether English texts are understandable for a given reader.
 
@@ -37,10 +38,18 @@ async function main(): Promise<void> {
   process.stderr.write(
     `[${SERVER_NAME}] ${setup.analyzer ? `local model: ${setup.analyzer.modelName}` : `rules only (${setup.reason})`}\n`,
   );
+  const skills = await loadBundledSkills({
+    onWarning: (message) => process.stderr.write(`[${SERVER_NAME}] skill problem: ${message}\n`),
+  }).catch((error: unknown) => {
+    // The tools work without the skill: report the problem and go on.
+    process.stderr.write(`[${SERVER_NAME}] skills not served: ${error instanceof Error ? error.message : String(error)}\n`);
+    return null;
+  });
   const server = createServer({
     model: setup.analyzer,
     ...(setup.reason ? { modelUnavailableReason: setup.reason } : {}),
     config,
+    skills,
   });
   const shutdown = async () => {
     try {

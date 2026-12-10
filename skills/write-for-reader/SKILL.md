@@ -1,5 +1,5 @@
 ---
-name: text-quality-guard
+name: write-for-reader
 description: Write and check explanations, documentation, analyses and answers so that a specific reader can understand them, and check that a rewrite kept the facts of the original. Use when writing for a described reader (subject knowledge, English level, wanted detail), when simplifying or rewriting a text for someone, or when asked whether a text is understandable. Uses the text-quality-guard MCP tools (get_writing_guidelines, validate_text, compare_texts) when they are available, and works without them.
 ---
 

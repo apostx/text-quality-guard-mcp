@@ -14,7 +14,7 @@ The [comparison of 2026-12-08](../2026-12-08-comparison/README.md) listed what t
 | The model's phrase around an acronym | When the model returns "Use the XYZ", the acronym "XYZ" keeps the rules' finding. An acronym that a reader with no or beginner knowledge needs explained stays high severity, whatever the model's rating. |
 | The expert's own terms | For advanced and expert readers, rare nouns of their field ("the quorum") are no longer reported as hard words, even with a low English level. |
 | Comparing a revision with its source | New tool `compare_texts` (see the [README](../../../README.md#compare_texts)). It is not part of this benchmark; it is tested with hand-written pairs. |
-| The guidelines as an Agent Skill | [`skills/text-quality-guard/SKILL.md`](../../../skills/text-quality-guard/SKILL.md). |
+| The guidelines as an Agent Skill | [`skills/write-for-reader/SKILL.md`](../../../skills/write-for-reader/SKILL.md) (then `skills/text-quality-guard/`). |
 
 Not adopted, on purpose:
 
