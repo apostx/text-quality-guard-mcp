@@ -1,12 +1,13 @@
-# Text Quality Guard — Explanation Planning
+# Text Quality Guard — Explanation Planning (v0.2)
 
-This branch is a skill-only experiment, separate from the MCP validator. It aims to improve how explanations are planned and written, especially when readers lack domain knowledge.
+This branch is a skill-only experiment, separate from the MCP validator. It prioritizes first-pass quality through progressive context construction and direct composition instructions, without mandatory validation or repair loops.
 
 - [SKILL.md](skills/explanation-planning/SKILL.md): the main instructions.
 - [Audience guidance](skills/explanation-planning/references/audience.md): independent knowledge, language, detail and abstraction dimensions.
 - [Patterns](skills/explanation-planning/references/patterns.md): examples and task-specific guidance.
 - [Test plan](tests/TEST_PLAN.md): controlled evaluation with 12 development cases.
-- [Pilot](tests/PILOT.md): same-session illustrative trials and limitations.
+- [Pilot](tests/PILOT.md): original v0.1 same-session illustrative trials and limitations.
+- [v0.2 feedback](tests/FEEDBACK_V02.md): user feedback and design changes.
 
 ## Use
 

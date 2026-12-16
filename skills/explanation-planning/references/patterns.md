@@ -1,23 +1,37 @@
 # Explanation patterns
 
-Adapt to the requested subject; the following examples are illustrative, not facts about any specific project.
+Use these as illustrative writing patterns, not mandatory templates or universal facts. The core skill is sufficient for ordinary tasks.
 
 ## Behavior or system property
 
-Establish the setting and identity relationships, describe the sequence, then explain the outcome and conditions.
+State the phenomenon in meaningful terms; establish the entities and their identity relationships before the sequence. Explain the effect and required conditions. If a concrete setting is only one application, make that scope clear.
 
-Example (eventual consistency):
-"In a system with multiple instances of the same logical database, each instance may hold a copy of the same data. After a write to one instance completes, another instance may still return the old value. In an eventually consistent system, the copies will converge if no further writes occur and the required communication and reconciliation take place."
+Eventual consistency (database example):
+"In systems with multiple instances of the same logical database, each instance may hold a copy of the same data. After a write to one instance completes, another instance may still return the old value. In an eventually consistent system, those copies converge if no further writes occur and the required communication and reconciliation take place."
 
-The database setting is an example, not the definition's full scope. Do not imply that a completed write necessarily guarantees immediate visibility on another instance.
+## Preventing duplicate business effects
+
+Reader-approved opening and example:
+"Idempotency prevents duplicate effects when the same operation is performed multiple times. For example, an application may resend a payment request because it did not receive a response to the first request. If the payment operation is idempotent, processing the same request again will not charge the customer twice."
+
+Scope: idempotency is a property of the intended effect of an operation, not necessarily a separate protection mechanism. It does not prevent repeated execution or require identical responses; logging and other incidental effects may differ. The payment example illustrates the property, not a universal payment implementation guarantee.
+
+Avoid "same result" without identifying the relevant outcome when a response and a state change could reasonably be confused.
+
+## Replacing or improving an existing process
+
+Reader-approved cross-docking pattern:
+"Cross-docking is a logistics method that reduces the need to store goods at a distribution center. In traditional warehousing, incoming goods are stored until they are needed for outgoing shipments. In cross-docking, incoming and outgoing trucks are scheduled around each other so that goods can be transferred between them with little or no storage in between. This reduces storage costs but requires more precise coordination of transportation."
+
+Scope: this describes a typical operation; sorting and short staging may occur, and cost savings depend on circumstances. The key explanation is how coordinating transport reduces the need for inventory storage, not merely that the goods move between vehicles.
 
 ## Database table or field
 
 Start with what the data means from a business perspective. Explain its role in the workflow or its connection to other data. Add supported constraints and details. Do not infer business purpose solely from names or foreign keys.
 
-Hypothetical source: each carrier_bid row links an auction to a transport company and records its offered price. The platform compares bids. Multiple bids can refer to an auction.
+Hypothetical source: each shipment_bid row links an auction to a transport company and records its offered price. The platform compares bids. Multiple bids can refer to an auction.
 
-"Stores the prices offered by transport companies for transport auctions. Each row links an offer to the company that submitted it and the auction it belongs to. The platform uses these offers to compare prices for the same auction; an auction can have multiple offers."
+"Stores the prices that transport companies offer for transport auctions. Each row links one offer to the company that submitted it and the auction it belongs to. The application uses these rows to compare offers for the same auction. An auction can have multiple offers."
 
 Hypothetical source: accepted_at is nullable, set when an operator accepts a shipment request.
 
@@ -29,11 +43,7 @@ Identify what it is or measures and why the distinction matters. Explain relevan
 
 ## Procedure
 
-State the starting conditions and desired result. Name the object of each action and keep steps in execution order. Explain consequences or important limits at the point they matter.
-
-## Comparison
-
-Identify the common purpose or axis of comparison first. Explain the same properties for each option. Avoid comparing a specific implementation to an entire category without stating that distinction.
+State starting conditions and desired result. Name the object of each action and keep steps in execution order. Explain consequences or important limits at the point they matter.
 
 ## Unknown context
 

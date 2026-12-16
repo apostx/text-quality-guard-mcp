@@ -6,6 +6,8 @@ This is a development test suite for the skill-only branch, not the independent 
 
 Run each task twice in fresh sessions with the same model, settings, source, requested output language and audience. Condition A has no extra writing skill. Condition B has the exact SKILL.md, plus any relevant reference file. Keep model version and budgets equal; record whether the skill was actually loaded. Do not let either session see the other output or the grading criteria. Randomize which output is shown first to the reviewer. Run at least three repeats per condition when possible.
 
+Evaluate the first returned explanation only; do not provide feedback, regenerate, or repair before scoring. The skill condition must not request additional review calls. Record prompt and output tokens, reasoning tokens if exposed, total cost if known, latency, and number of calls. Report first-pass acceptance (reader accepts without edits), material factual errors, and cost separately. Compare the compact core skill against the prior version using the same setup if available.
+
 For prompts without an explicit length target, ask for at most 120 words in both conditions. Do not impose equal word counts after the fact. Measure actual words and judge whether added context is useful.
 
 ## Cases
@@ -34,3 +36,7 @@ For a real reader, ask them to paraphrase the behavior or answer case-specific q
 ## Current status
 
 A same-session qualitative pilot is recorded in PILOT.md. It is not a controlled model A/B test. The actual fresh-session experiment remains unrun. No automatic comprehension score or independent validation is claimed.
+
+## v0.2 follow-up
+
+Use fresh topics as holdout probes in addition to the known development cases. Grade whether the opening communicates subject-specific information, whether the affected state is unambiguous, whether an enabling mechanism is present when relevant, and whether the baseline comparison is clear. Do not reward extra length by itself. Existing reader-approved examples are regression references, not held-out evidence. Missing token or cost data must be reported as unavailable. The user feedback is qualitative and specific to the reader; do not claim independent validation.
